@@ -1,5 +1,6 @@
 //! Minecraft CLI argument logic
 use crate::instance::QuickPlayType;
+use crate::launcher::library::LibraryExt;
 use crate::launcher::quick_play_version::QuickPlayServerVersion;
 use crate::launcher::{QuickPlayVersion, parse_rules};
 use crate::state::Credentials;
@@ -8,17 +9,17 @@ use crate::{
     util::{io::IOError, platform::classpath_separator},
 };
 use anyhow::Context;
-use daedalus::minecraft::LoggingConfiguration;
-use daedalus::{
-    get_path_from_artifact,
-    minecraft::{Argument, ArgumentValue, Library, VersionType},
-    modded::SidedDataEntry,
-};
 use dunce::canonicalize;
 use itertools::Itertools;
+use minecraft_meta_manifest::minecraft::LoggingConfiguration;
+use minecraft_meta_manifest::{
+    minecraft::{Argument, ArgumentValue, Library, VersionType},
+    profile::SidedDataEntry,
+    util::get_path_from_artifact,
+};
 use std::io::{BufRead, BufReader, ErrorKind};
 use std::net::SocketAddr;
-use std::{collections::HashMap, path::Path};
+use std::path::Path;
 use uuid::Uuid;
 
 // Replaces the space separator with a newline character, as to not split the arguments
@@ -54,15 +55,11 @@ pub fn get_class_paths(
                 return None;
             }
 
-            if !library.include_in_classpath {
+            if !library.include_in_classpath || library.is_native() {
                 return None;
             }
 
-            Some(get_lib_path(
-                libraries_path,
-                &library.name,
-                library.natives_os_key_and_classifiers(java_arch).is_some(),
-            ))
+            Some(get_lib_path(libraries_path, &library.name, false))
         }))
         .process_results(|iter| {
             iter.unique().join(classpath_separator(java_arch))
@@ -117,6 +114,7 @@ pub fn get_jvm_arguments(
     memory: MemorySettings,
     custom_args: Vec<String>,
     java_arch: &str,
+    java_major_version: u32,
     quick_play_type: &QuickPlayType,
     quick_play_version: QuickPlayVersion,
     log_config: Option<&LoggingConfiguration>,
@@ -195,6 +193,14 @@ pub fn get_jvm_arguments(
         ]);
     }
 
+    if java_major_version >= MIN_JAVA_FOR_BASE64_INTRINSICS_FLAG
+        && !parsed_arguments
+            .iter()
+            .any(|arg| arg == DISABLE_BASE64_INTRINSICS)
+    {
+        parsed_arguments.push(DISABLE_BASE64_INTRINSICS.to_string());
+    }
+
     for arg in custom_args {
         if !arg.is_empty() {
             parsed_arguments.push(arg);
@@ -203,6 +209,10 @@ pub fn get_jvm_arguments(
 
     Ok(parsed_arguments)
 }
+
+// CVE-2026-114938
+const DISABLE_BASE64_INTRINSICS: &str = "-XX:-UseBASE64Intrinsics";
+const MIN_JAVA_FOR_BASE64_INTRINSICS_FLAG: u32 = 17;
 
 fn parse_jvm_argument(
     mut argument: String,
@@ -433,7 +443,7 @@ where
 pub fn get_processor_arguments(
     libraries_path: &Path,
     arguments: &[impl AsRef<str>],
-    data: &HashMap<String, SidedDataEntry>,
+    data: &indexmap::IndexMap<String, SidedDataEntry>,
 ) -> crate::Result<Vec<String>> {
     // We use iterator combinators to make sure that 1 input argument maps
     // to exactly 1 output argument. Otherwise you might get issues that take

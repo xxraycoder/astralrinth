@@ -8,7 +8,7 @@ use discord_rich_presence::{
     activity::{Activity, Assets, Button, Timestamps}, // This code is modified by AstralRinth
     DiscordIpc, DiscordIpcClient,
 };
-use rand::seq::SliceRandom;
+use rand::seq::IndexedRandom;
 use sqlx::SqlitePool;
 use tokio::sync::RwLock;
 
@@ -195,7 +195,7 @@ impl DiscordGuard {
         }
 
 		let selected_phrase =
-			INACTIVE_STATE.choose(&mut rand::thread_rng()).unwrap();
+			INACTIVE_STATE.choose(&mut rand::rng()).unwrap();
 		self.set_activity(selected_phrase, reconnect_if_fail, pool)
 			.await?;
         Ok(())

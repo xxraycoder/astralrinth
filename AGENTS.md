@@ -27,6 +27,8 @@ Read [`STRUCTURE.md`](STRUCTURE.md) for repository architecture, package respons
 - NEVER use `| head -n X` or `| tail -n X` to truncate output
 - IMPORTANT: Run commands directly without pipes when possible
 - IMPORTANT: If you need to limit output, use command-specific flags (e.g. `git log -n 10` instead of `git log | head -10`)
+- Narrow output at the source instead: `grep -m 20`, `sed -n '40,120p' file`, `git diff --stat`, `gh pr diff --name-only`
+- For long build or lint output (`cargo clippy`, `pnpm prepr:*`), redirect it to a file in `$TMPDIR` and search that file for errors
 - ALWAYS read the full output — never pipe through filters
 
 ### General

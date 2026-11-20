@@ -2,9 +2,21 @@ import type { Labrinth } from '@modrinth/api-client'
 
 import type { MiscReviewPanelKey } from '../data/issues'
 
+export type TechReviewNavigationAction =
+	| 'previous-highlight'
+	| 'next-highlight'
+	| 'previous-file'
+	| 'next-file'
+	| 'previous-archive'
+	| 'next-archive'
+	| 'pass-file'
+	| 'fail-file'
+	| 'global-pass-file'
+	| 'global-fail-file'
+
 export interface TechReviewActions {
-	goToTop: () => void
-	goToBottom: () => void
+	available: (action: TechReviewNavigationAction) => boolean
+	run: (action: TechReviewNavigationAction) => void
 }
 
 export type ModerationProjectContext = {
@@ -16,6 +28,25 @@ export type ModerationProjectContext = {
 export type ModerationTechReviewContext = {
 	scope: 'tech-review'
 	actions: TechReviewActions
+}
+
+export type TechReviewFindAction =
+	| 'highlights'
+	| 'select-all'
+	| 'find'
+	| 'close'
+	| 'previous-match'
+	| 'next-match'
+	| 'match-case'
+	| 'whole-word'
+	| 'regex'
+
+export type ModerationTechReviewFindContext = {
+	scope: 'tech-review-find'
+	actions: {
+		available: (action: TechReviewFindAction) => boolean
+		run: (action: TechReviewFindAction) => void
+	}
 }
 
 export type ModerationGlobalContext = {
@@ -40,13 +71,21 @@ export type ModerationProjectReviewContext = {
 }
 
 export type ModerationContext =
+	| ModerationPanelToggleContext
 	| ModerationProjectContext
 	| ModerationTechReviewContext
+	| ModerationTechReviewFindContext
 	| ModerationGlobalContext
 	| ModerationProjectReviewContext
 	| ModerationConversationContext
 	| ModerationReviewActionsContext
 	| ModerationReviewComposerContext
+
+export type ModerationPanelToggleContext = {
+	scope: 'review-panel-toggle'
+	available: (index: number) => boolean
+	toggle: (index: number) => void
+}
 
 export type ModerationConversationContext = {
 	scope: 'review-conversation'
@@ -55,11 +94,13 @@ export type ModerationConversationContext = {
 
 export type ReviewShortcutAction =
 	| 'cycle-conversation'
+	| 'cycle-misc'
 	| 'toggle-icon'
 	| 'new-issue'
 	| 'toggle-left'
 	| 'toggle-right'
 	| 'reveal-right'
+	| 'reveal-conversation'
 	| 'back'
 	| 'next'
 	| 'exit'
@@ -98,6 +139,8 @@ export type BaseKeybindListener<T> = {
 	keybind: KeybindDefinition | KeybindDefinition[] | string | string[]
 	description: string
 	scope: ModerationContext['scope']
+	/** Key combinations that intentionally take priority over another action in this context. */
+	contextualOverrides?: { id: string; keybind: KeybindDefinition | string }[]
 	enabled?: (ctx: T) => boolean
 	action: (ctx: T) => void
 }
@@ -115,8 +158,14 @@ export type KeybindProjectReviewListener = BaseKeybindListener<ModerationProject
 	scope: 'project-review'
 }
 export type KeybindListener =
+	| (BaseKeybindListener<ModerationPanelToggleContext> & {
+			scope: 'review-panel-toggle'
+	  })
 	| KeybindProjectListener
 	| KeybindTechReviewListener
+	| (BaseKeybindListener<ModerationTechReviewFindContext> & {
+			scope: 'tech-review-find'
+	  })
 	| KeybindGlobalListener
 	| KeybindProjectReviewListener
 	| (BaseKeybindListener<ModerationConversationContext> & {
@@ -160,6 +209,9 @@ export function matchesKeybind(event: KeybindEvent, keybind: KeybindDefinition |
 		: event.ctrlKey === !!def.ctrl && event.metaKey === !!def.meta
 	return (
 		(event.key.toLowerCase() === def.key.toLowerCase() ||
+			((event.shiftKey || event.altKey) &&
+				/^[1-9]$/.test(def.key) &&
+				event.code === `Digit${def.key}`) ||
 			(event.altKey && /^[a-z]$/i.test(def.key) && event.code === `Key${def.key.toUpperCase()}`)) &&
 		!!modifiersMatch &&
 		event.shiftKey === (def.shift ?? false) &&
@@ -187,9 +239,11 @@ export function keybindsOverlap(left: KeybindDefinition, right: KeybindDefinitio
 export function toKeybindDefinition(event: KeyboardEvent): KeybindDefinition {
 	return {
 		key:
-			event.altKey && /^Key[A-Z]$/.test(event.code)
-				? event.code.slice(3).toLowerCase()
-				: event.key.toLowerCase(),
+			(event.shiftKey || event.altKey) && /^Digit[1-9]$/.test(event.code)
+				? event.code.slice(-1)
+				: event.altKey && /^Key[A-Z]$/.test(event.code)
+					? event.code.slice(3).toLowerCase()
+					: event.key.toLowerCase(),
 		ctrl: event.ctrlKey,
 		shift: event.shiftKey,
 		alt: event.altKey,

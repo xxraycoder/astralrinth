@@ -233,6 +233,7 @@ const availableRows = rows.filter((row) => isSyncedOptionAvailable(row.option))
 
 const overviewQuery = useQuery(
 	computed(() => ({
+		networkMode: 'always' as const,
 		queryKey: ['instance-synced-options', instance.value.id],
 		queryFn: () => get_synced_options_overview(instance.value.id),
 	})),
@@ -558,7 +559,9 @@ function resolveHotbars(resolution: SyncedOptionJoinResolution) {
 			</template>
 		</NewModal>
 
-		<div class="flex items-center justify-between gap-4">
+		<div
+			class="flex items-center justify-between gap-4 border-0 border-b border-solid border-surface-5 pb-6"
+		>
 			<p class="m-0 text-secondary">
 				{{ formatMessage(messages.sharedSettingsDescription) }}
 			</p>

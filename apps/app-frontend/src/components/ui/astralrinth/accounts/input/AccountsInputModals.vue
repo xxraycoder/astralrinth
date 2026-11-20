@@ -19,9 +19,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-	(event: 'submit-offline'): void
+	(event: 'submit-offline' | 'login-microsoft'): void
 	(event: 'update:offlinePlayerName', value: string): void
-	(event: 'login-microsoft'): void
 	(event: 'login-external', provider: ExternalAuthProvider): void
 }>()
 

@@ -2,39 +2,6 @@
   "action.no-permission": {
     "defaultMessage": "ليس لديك صلاحية."
   },
-  "affiliate.create.button": {
-    "defaultMessage": "إنشاء رابط تسويق بالعمولة"
-  },
-  "affiliate.create.header": {
-    "defaultMessage": "إنشاء رمز تسويق بالعمولة جديد"
-  },
-  "affiliate.create.title.description": {
-    "defaultMessage": "أعطِ رابط الإحالة الخاص بك اسمًا حتى تعرف من أين يأتي الناس!"
-  },
-  "affiliate.create.title.label": {
-    "defaultMessage": "عنوان رابط الإحالة"
-  },
-  "affiliate.create.title.placeholder": {
-    "defaultMessage": "مثل اليوتيوب"
-  },
-  "affiliate.create.user.description": {
-    "defaultMessage": "اسم المستخدم الذي سيتم من خلاله إنشاء رمز الإحالة الخاص بـ"
-  },
-  "affiliate.create.user.placeholder": {
-    "defaultMessage": "أدخل اسم المستخدم..."
-  },
-  "affiliate.createdBy": {
-    "defaultMessage": "صنعت من قبل {user}"
-  },
-  "affiliate.creating.button": {
-    "defaultMessage": "إنشاء رابط تسويق بالعمولة..."
-  },
-  "affiliate.revoke": {
-    "defaultMessage": "إلغاء رابط الإحالة"
-  },
-  "affiliate.viewAnalytics": {
-    "defaultMessage": "عرض التحليلات"
-  },
   "app.appearance-settings.native-decorations.description": {
     "defaultMessage": "استخدام شريط العنوان وعناصر التحكم في النافذة الخاصة بنظام التشغيل. يتطلب إعادة تشغيل التطبيق."
   },
@@ -62,9 +29,6 @@
   "billing.resubscribe-modal.cancel": {
     "defaultMessage": "إلغاء"
   },
-  "billing.resubscribe-modal.cpus": {
-    "defaultMessage": "{sharedCpus} وحدات المعالجة المركزية المشتركة"
-  },
   "billing.resubscribe-modal.description": {
     "defaultMessage": "أنت على وشك إعادة الاشتراك في <server-name>{serverName}</server-name>. سيتم إعادة تنشيط اشتراكك وسيستمر الخادم الخاص بك في العمل دون انقطاع."
   },
@@ -77,26 +41,8 @@
   "billing.resubscribe-modal.failed-load": {
     "defaultMessage": "فشل تحميل تفاصيل الاشتراك."
   },
-  "billing.resubscribe-modal.interval": {
-    "defaultMessage": "{intervalOption, select, fiveDays {/5 أيام} monthly {/شهر} quarterly {/ربع سنة} yearly {/سنة} other {{interval}}}"
-  },
-  "billing.resubscribe-modal.next-charge": {
-    "defaultMessage": "سيتم تحصيل الرسوم التالية في <charge-date>{date}</charge-date>."
-  },
-  "billing.resubscribe-modal.plan-label": {
-    "defaultMessage": "خطة"
-  },
-  "billing.resubscribe-modal.ram": {
-    "defaultMessage": "{ramGb} جيجا بايت رام"
-  },
   "billing.resubscribe-modal.resubscribe": {
     "defaultMessage": "إعادة الاشتراك"
-  },
-  "billing.resubscribe-modal.storage": {
-    "defaultMessage": "{storageGb} GB مساحة تخزين"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "إعادة الاشتراك في الخادم"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "تطبيق التفضيلات المحفوظة"
@@ -151,9 +97,6 @@
   },
   "button.add-server-to-instance": {
     "defaultMessage": "أضف الخادم للنسخة"
-  },
-  "button.affiliate-links": {
-    "defaultMessage": "روابط تابعة"
   },
   "button.analytics": {
     "defaultMessage": "تحليل"
@@ -262,9 +205,6 @@
   },
   "button.refresh": {
     "defaultMessage": "تحديث"
-  },
-  "button.reinstall-modpack": {
-    "defaultMessage": "إعادة تثبيت المودباك"
   },
   "button.remove": {
     "defaultMessage": "إزالة"
@@ -395,9 +335,6 @@
   "content.card.synced": {
     "defaultMessage": "مزامنة عبر النسخ"
   },
-  "content.card.uploaded": {
-    "defaultMessage": "تم الرفع"
-  },
   "content.confirm-bulk-update.admonition-body": {
     "defaultMessage": "هل تؤكد رغبتك بتحديث {count, plural, one {# مشروع} other {# مشاريع}} لاصداراتها المتوافقة الأخيرة؟ ينصح بتحديثها واحدا تلو الاۤخر."
   },
@@ -496,9 +433,6 @@
   },
   "content.diff-modal.added-count": {
     "defaultMessage": "تمت إضافة {count}"
-  },
-  "content.diff-modal.config-files-updated": {
-    "defaultMessage": "ملفات الإعدادات التي تم تعديلها"
   },
   "content.diff-modal.diff-type.added": {
     "defaultMessage": "تمت الإضافة (تَبعية)"
@@ -656,9 +590,6 @@
   "content.managed-card.view-content": {
     "defaultMessage": "عرض المحتوى"
   },
-  "content.metadata-filter.author": {
-    "defaultMessage": "المؤلف"
-  },
   "content.metadata-filter.environment": {
     "defaultMessage": "البيئة"
   },
@@ -683,17 +614,8 @@
   "content.metadata-filter.update.available": {
     "defaultMessage": "التحديث المتاح"
   },
-  "content.metadata-filter.warning.client-depends": {
-    "defaultMessage": "العميل يعتمد على الملف"
-  },
   "content.metadata-filter.warning.client-only": {
     "defaultMessage": "محتوى خاص بالعميل"
-  },
-  "content.metadata-filter.warning.client-retained": {
-    "defaultMessage": "تم الاحتفاظ بملف العميل"
-  },
-  "content.metadata-filter.warning.none": {
-    "defaultMessage": "لا توجد تحذيرات"
   },
   "content.metadata-filter.warnings": {
     "defaultMessage": "تحذيرات"
@@ -730,9 +652,6 @@
   },
   "content.page-layout.filter.add": {
     "defaultMessage": "تصفية"
-  },
-  "content.page-layout.filter.author-count": {
-    "defaultMessage": "{count, plural, one {مؤلف واحد} two {مؤلفان} few {# مؤلفين} many {# مؤلفًا} other {# مؤلف}}"
   },
   "content.page-layout.loading": {
     "defaultMessage": "جارٍ تحميل المحتوى..."
@@ -1393,9 +1312,6 @@
   },
   "files.navbar.home": {
     "defaultMessage": "الصفحة الرئيسية"
-  },
-  "files.navbar.install-curseforge-pack": {
-    "defaultMessage": "تثبيت مودباك CurseForge"
   },
   "files.navbar.new-file": {
     "defaultMessage": "ملف جديد"

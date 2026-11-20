@@ -71,6 +71,7 @@ export const reuploadRequestProofIssue = issue({
 	category: 'Project wide',
 	message: requestProofMessage,
 	suggestedStatus: 'rejected',
+	actions: [issueTargets.acknowledge('reply')],
 })
 
 export const reuploadIdentityVerificationIssue = issue({
@@ -263,6 +264,9 @@ export const reuploadReviewPanel = panel({
 			issue: reuploadCustomPackVerificationIssue,
 			label: 'List overrides?',
 			id: 'reupload-list',
+			issueCardDisplay: {
+				label: 'Reupload: List overrides?',
+			},
 		}),
 		section({
 			shown: ({ selected }) => selected.toggleIds.includes('reupload-list'),

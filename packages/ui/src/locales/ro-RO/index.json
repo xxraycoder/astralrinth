@@ -2,39 +2,6 @@
   "action.no-permission": {
     "defaultMessage": "Nu ai permisiune."
   },
-  "affiliate.create.button": {
-    "defaultMessage": "Creează un link de afiliere"
-  },
-  "affiliate.create.header": {
-    "defaultMessage": "Se creează un nou cod de afiliat"
-  },
-  "affiliate.create.title.description": {
-    "defaultMessage": "Dă-i un nume linkului tău de afiliere, ca să știi de unde vin oamenii!"
-  },
-  "affiliate.create.title.label": {
-    "defaultMessage": "Titlul linkului de afiliere"
-  },
-  "affiliate.create.title.placeholder": {
-    "defaultMessage": "de exemplu, YouTube"
-  },
-  "affiliate.create.user.description": {
-    "defaultMessage": "Numele de utilizator al utilizatorului pentru care se creează codul de afiliere"
-  },
-  "affiliate.create.user.placeholder": {
-    "defaultMessage": "Introdu numele de utilizator..."
-  },
-  "affiliate.createdBy": {
-    "defaultMessage": "Creat de {user}"
-  },
-  "affiliate.creating.button": {
-    "defaultMessage": "Se creează link-ul de afiliere..."
-  },
-  "affiliate.revoke": {
-    "defaultMessage": "Revocare link de afiliere"
-  },
-  "affiliate.viewAnalytics": {
-    "defaultMessage": "Vizualizați analizele"
-  },
   "app.appearance-settings.native-decorations.description": {
     "defaultMessage": "Folosiți bara de titlu și controlul ferestrei sistemului de operare. Necesită repornirea aplicației."
   },
@@ -62,9 +29,6 @@
   "billing.resubscribe-modal.cancel": {
     "defaultMessage": "Anulează"
   },
-  "billing.resubscribe-modal.cpus": {
-    "defaultMessage": "{sharedCpus} CPU-uri Distribuite"
-  },
   "billing.resubscribe-modal.description": {
     "defaultMessage": "Ești pe cale sa te reabonezi la <server-name>{serverName}</server-name>. Abonamentul tău va fi reactivat, si serverul tău va continua să ruleze fără întreruperi."
   },
@@ -77,23 +41,8 @@
   "billing.resubscribe-modal.failed-load": {
     "defaultMessage": "Detaliile abonamentului au eșuat sa se încarce."
   },
-  "billing.resubscribe-modal.next-charge": {
-    "defaultMessage": "Următoarea taxă va fi pe <charge-date>{date}</charge-date>."
-  },
-  "billing.resubscribe-modal.plan-label": {
-    "defaultMessage": "Plan"
-  },
-  "billing.resubscribe-modal.ram": {
-    "defaultMessage": "{ramGb} GB RAM"
-  },
   "billing.resubscribe-modal.resubscribe": {
     "defaultMessage": "Reabonează-te"
-  },
-  "billing.resubscribe-modal.storage": {
-    "defaultMessage": "{storageGb} GB Stocare"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "Reabonează-te la Server"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Aplică preferințele salvate"
@@ -148,9 +97,6 @@
   },
   "button.add-server-to-instance": {
     "defaultMessage": "Adaugă server la instanță"
-  },
-  "button.affiliate-links": {
-    "defaultMessage": "Linkurile de afiliere"
   },
   "button.analytics": {
     "defaultMessage": "Analitice"
@@ -259,9 +205,6 @@
   },
   "button.refresh": {
     "defaultMessage": "Reîmprospătează"
-  },
-  "button.reinstall-modpack": {
-    "defaultMessage": "Reinstalează modpackul"
   },
   "button.remove": {
     "defaultMessage": "Șterge"
@@ -389,9 +332,6 @@
   "content.card.synced": {
     "defaultMessage": "Sincronizate între instanțe"
   },
-  "content.card.uploaded": {
-    "defaultMessage": "Încărcat"
-  },
   "content.confirm-bulk-update.admonition-body": {
     "defaultMessage": "Esti sigur că vrei să actualizezi {count, plural, one {# proiect} other {# proiecte}} la cea mai recentă versiune compatibilă? Recomandăm sa le actualizezi pe rând."
   },
@@ -487,9 +427,6 @@
   },
   "content.diff-modal.added-count": {
     "defaultMessage": "{count} adăugat"
-  },
-  "content.diff-modal.config-files-updated": {
-    "defaultMessage": "File de configurare schimbate"
   },
   "content.diff-modal.diff-type.added": {
     "defaultMessage": "Adăugat (dependentă)"
@@ -638,9 +575,6 @@
   "content.managed-card.view-content": {
     "defaultMessage": "Vizualizează conținutul"
   },
-  "content.metadata-filter.author": {
-    "defaultMessage": "Autorul"
-  },
   "content.metadata-filter.environment": {
     "defaultMessage": "Mediu"
   },
@@ -661,9 +595,6 @@
   },
   "content.metadata-filter.update.available": {
     "defaultMessage": "Actualizare valabilă"
-  },
-  "content.metadata-filter.warning.client-depends": {
-    "defaultMessage": "Clientul depinde de fișier"
   },
   "content.metadata-filter.warning.client-only": {
     "defaultMessage": "Conținut numai pentru client"
@@ -911,24 +842,6 @@
   "files.validation.name-required": {
     "defaultMessage": "Numele este obligatoriu."
   },
-  "files.zip-url-modal.backup-name": {
-    "defaultMessage": "Instalează un pachet de moduri CurseForge"
-  },
-  "files.zip-url-modal.cf-header": {
-    "defaultMessage": "Instalează un pachet de moduri CurseForge"
-  },
-  "files.zip-url-modal.cf-not-found-text": {
-    "defaultMessage": "Nu s-a găsit un pachet de moduri CurseForge cu acel URL."
-  },
-  "files.zip-url-modal.cf-not-found-title": {
-    "defaultMessage": "Pachet de moduri CurseForge negăsit"
-  },
-  "files.zip-url-modal.enter-link": {
-    "defaultMessage": "Introduceți link"
-  },
-  "files.zip-url-modal.error-cf-url": {
-    "defaultMessage": "URL trebuie sa fie un URL de versiune de pachet de resurse CurseForge."
-  },
   "files.zip-url-modal.error-url-invalid": {
     "defaultMessage": "URL trebuie sa fie valid."
   },
@@ -940,18 +853,6 @@
   },
   "files.zip-url-modal.install-failed-title": {
     "defaultMessage": "Instalarea a eșuat"
-  },
-  "files.zip-url-modal.step-copy-description": {
-    "defaultMessage": "Copiază versiunea paginii URL si lipește-o mai jos."
-  },
-  "files.zip-url-modal.step-copy-title": {
-    "defaultMessage": "Copiază URL-ul"
-  },
-  "files.zip-url-modal.step-find-title": {
-    "defaultMessage": "Caută pachetul de moduri"
-  },
-  "files.zip-url-modal.step-select-title": {
-    "defaultMessage": "Selectează o versiune"
   },
   "files.zip-url-modal.unknown-error": {
     "defaultMessage": "A apărut o eroare neprevăzută"
@@ -1082,12 +983,6 @@
   "hosting.content.failed-to-bulk-delete": {
     "defaultMessage": "Nu s-a putut șterge conținutul"
   },
-  "hosting.content.failed-to-bulk-disable": {
-    "defaultMessage": "Nu s-a putut dezactiva conținutul"
-  },
-  "hosting.content.failed-to-bulk-enable": {
-    "defaultMessage": "Nu s-a putut activa conținutul"
-  },
   "hosting.content.failed-to-bulk-update": {
     "defaultMessage": "Nu s-a putut actualiza conținutul"
   },
@@ -1102,9 +997,6 @@
   },
   "hosting.content.failed-to-remove": {
     "defaultMessage": "Nu s-a putut înlătura conținutul"
-  },
-  "hosting.content.failed-to-toggle": {
-    "defaultMessage": "Nu s-a putut comuta {name}"
   },
   "hosting.content.failed-to-unlink": {
     "defaultMessage": "Nu s-a putut nelinka pachetul de moduri"
@@ -1351,15 +1243,6 @@
   },
   "label.changes-saved": {
     "defaultMessage": "Schimbările au fost salvate"
-  },
-  "label.client-depends-warning": {
-    "defaultMessage": "Acest mod depinde de un mod client-side și poate cauza probleme în timp ce îți pornești serverul"
-  },
-  "label.client-only-warning": {
-    "defaultMessage": "Acest mod este client-side și poate cauza probleme în timp ce îți pornești serverul"
-  },
-  "label.client-retained-warning": {
-    "defaultMessage": "Acest mod este client-side care a fost instalat ca o dependență și poate cauza probleme în timp ce îți pornești serverul"
   },
   "label.collections": {
     "defaultMessage": "Colecții"
@@ -1732,9 +1615,6 @@
   },
   "markdown-editor.markdown-formatting-support": {
     "defaultMessage": "Acest editor suportă <markdown-link>formatare Markdown</markdown-link>."
-  },
-  "markdown-editor.max-length.label": {
-    "defaultMessage": "Lungime maximă:"
   },
   "markdown-editor.max-length.unlimited": {
     "defaultMessage": "Nelimitat"
@@ -3149,9 +3029,6 @@
   "servers.purchase.step.review.title": {
     "defaultMessage": "Recenzie"
   },
-  "servers.region.central-europe": {
-    "defaultMessage": "Europa Centrală"
-  },
   "servers.region.custom.prompt": {
     "defaultMessage": "Cât de mult RAM vrei ca serverul tău să aibă?"
   },
@@ -3160,12 +3037,6 @@
   },
   "servers.region.region-unsupported": {
     "defaultMessage": "Regiunea nu este listată? <link>Spuneți-ne unde doriți să vedeți în continuare Modrinth Hosting!</link>"
-  },
-  "servers.region.southeast-asia": {
-    "defaultMessage": "Asia Sud-Estică"
-  },
-  "servers.region.western-europe": {
-    "defaultMessage": "Europa Vestică"
   },
   "settings.account.title": {
     "defaultMessage": "Cont și securitate"

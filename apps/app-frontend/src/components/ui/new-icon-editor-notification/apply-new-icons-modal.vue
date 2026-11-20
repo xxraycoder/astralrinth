@@ -11,7 +11,7 @@ import {
 } from '@modrinth/ui'
 import { nextTick, ref, useTemplateRef } from 'vue'
 
-import IconEditorModal from '@/components/ui/instance_settings/icon-editor-modal/index.vue'
+import InstanceIconEditorModal from '@/components/ui/instance_settings/InstanceIconEditorModal.vue'
 import { toError } from '@/helpers/errors'
 import { list as listInstances } from '@/helpers/instance'
 
@@ -30,7 +30,7 @@ const emit = defineEmits<{
 }>()
 
 const modal = useTemplateRef<InstanceType<typeof NewModal>>('modal')
-const iconEditorModal = useTemplateRef<InstanceType<typeof IconEditorModal>>('iconEditorModal')
+const iconEditorModal = useTemplateRef<InstanceType<typeof InstanceIconEditorModal>>('iconEditorModal')
 const { formatMessage } = useVIntl()
 const { addNotification, handleError } = injectNotificationManager()
 const iconlessInstanceIds = ref<string[]>([])
@@ -229,5 +229,5 @@ defineExpose({ show, hide })
 			</section>
 		</div>
 	</NewModal>
-	<IconEditorModal ref="iconEditorModal" />
+	<InstanceIconEditorModal ref="iconEditorModal" />
 </template>

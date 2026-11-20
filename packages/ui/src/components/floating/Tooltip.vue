@@ -18,6 +18,8 @@ import {
 	tooltipFocusIn,
 	tooltipFocusOut,
 	tooltipLeave,
+	tooltipPanelEnter,
+	tooltipPanelLeave,
 	type TooltipPlacement,
 	unbindTooltipSource,
 } from '../../providers/tooltip'
@@ -42,7 +44,10 @@ const SIDES = {
 
 const props = withDefaults(
 	defineProps<{
+		delay?: number
 		disabled?: boolean
+		animated?: boolean
+		showArrow?: boolean
 		open?: boolean
 		theme?: string
 		placement?: TooltipPlacement
@@ -50,8 +55,15 @@ const props = withDefaults(
 		text?: string | null
 		content?: TooltipContent | null
 		panelClass?: string
+		interactive?: boolean
 	}>(),
-	{ disabled: false, theme: 'tooltip', placement: 'top' },
+	{
+		disabled: false,
+		animated: true,
+		showArrow: true,
+		theme: 'tooltip',
+		placement: 'top',
+	},
 )
 
 const slots = useSlots()
@@ -119,11 +131,13 @@ watch(
 	[
 		trigger,
 		() => props.disabled,
+		() => props.delay,
 		() => props.open,
 		() => props.placement,
 		() => props.theme,
 		() => props.text,
 		() => props.panelClass,
+		() => props.interactive,
 		() => slots.popper,
 	],
 	() => {
@@ -165,12 +179,14 @@ function syncSource() {
 		return
 	}
 	bindTooltipSource(el, {
+		delay: props.delay,
 		placement: props.placement,
 		theme: props.theme,
 		getText: () => props.text ?? null,
 		render: slots.popper ? () => slots.popper?.() : undefined,
 		pinned: !!props.open,
 		panelClass: props.panelClass,
+		interactive: props.interactive,
 	})
 }
 
@@ -247,18 +263,26 @@ function onFocusOut(event: FocusEvent) {
 		<slot />
 	</div>
 	<Teleport v-if="hosted" :to="teleportTarget">
-		<Transition name="tooltip">
+		<Transition name="tooltip" :css="animated">
 			<div
 				v-if="isOpen"
 				:key="jumpKey"
 				ref="floating"
-				class="v-popper__inner pointer-events-none z-[100010] rounded-lg border border-solid border-surface-5 bg-surface-3 px-3 py-1.5 text-sm font-medium text-contrast card-shadow"
-				:class="[`v-popper--theme-${theme}`, moving && 'tooltip-moving', panelClass]"
+				class="v-popper__inner z-[100010] rounded-lg border border-solid border-surface-5 bg-surface-3 px-3 py-1.5 text-sm font-medium text-contrast card-shadow"
+				:class="[
+					`v-popper--theme-${theme}`,
+					moving && 'tooltip-moving',
+					!interactive && 'pointer-events-none',
+					panelClass,
+				]"
 				:style="[floatingStyles, { transformOrigin }]"
+				@mouseenter="tooltipPanelEnter"
+				@mouseleave="tooltipPanelLeave"
 			>
 				<TooltipSlot v-if="content" :render="content" />
 				<template v-else>{{ text }}</template>
 				<div
+					v-if="showArrow"
 					ref="arrowEl"
 					class="tooltip-arrow absolute size-2 border-b border-r border-0 border-solid border-surface-5 bg-surface-3"
 					:style="arrowStyles"

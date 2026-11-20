@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { AstralRinthLogo, ImportIcon, PlusIcon } from '@modrinth/assets'
-import { Button, defineMessages, IntlFormatted, useVIntl } from '@modrinth/ui'
-import { inject, onMounted, onUnmounted, ref } from 'vue'
+import { AstralRinthLogo, CircleSlashIcon, ImportIcon, PlusIcon } from '@modrinth/assets'
+import { Button, defineMessages, IntlFormatted, SplitButton, useVIntl } from '@modrinth/ui'
+import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
 
 const showCreationModal = inject<() => void>('showCreationModal')
 const showImportModal = inject<() => void>('showImportModal')
+
+const emit = defineEmits<{
+	skip: []
+}>()
 
 const { formatMessage } = useVIntl()
 
@@ -21,6 +25,14 @@ const messages = defineMessages({
 		id: 'app.welcome-screen.create-instance',
 		defaultMessage: 'Create an instance',
 	},
+	moreOptions: {
+		id: 'app.welcome-screen.more-options',
+		defaultMessage: 'More options',
+	},
+	skip: {
+		id: 'app.welcome-screen.skip',
+		defaultMessage: 'Skip',
+	},
 	quickCreateHint: {
 		id: 'app.welcome-screen.quick-create-hint',
 		defaultMessage: 'Press <shortcut>N</shortcut> to quick create an instance',
@@ -36,6 +48,15 @@ const messages = defineMessages({
 })
 
 const offline = ref(!navigator.onLine)
+
+const createOptions = computed(() => [
+	{
+		id: 'skip',
+		label: formatMessage(messages.skip),
+		icon: CircleSlashIcon,
+		action: () => emit('skip'),
+	},
+])
 
 function handleOffline() {
 	offline.value = true
@@ -98,17 +119,19 @@ onUnmounted(() => {
 					</p>
 				</div>
 				<div class="flex w-72 flex-col items-center gap-4">
-					<Button
+					<SplitButton
 						type="colored"
 						color="brand"
 						size="lg"
 						class="!shadow-none"
-						:disabled="offline"
+						:options="createOptions"
+						:menu-label="formatMessage(messages.moreOptions)"
+						:primary-disabled="offline"
 						@click="showCreationModal?.()"
 					>
 						<PlusIcon />
 						{{ formatMessage(messages.createInstance) }}
-					</Button>
+					</SplitButton>
 					<span class="flex items-center gap-1 text-sm leading-5 text-secondary">
 						<IntlFormatted :message-id="messages.quickCreateHint">
 							<template #shortcut="{ children }">

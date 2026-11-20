@@ -4,8 +4,8 @@ import { computed, ref, watch } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import {
-	APP_SHORT_COMMIT,
 	APP_COMMIT,
+	APP_SHORT_COMMIT,
 	downloadLatestRelease,
 	getAvailableInstallers,
 	isUpdateInstalling,
@@ -205,14 +205,14 @@ defineExpose({
 					<p class="m-0 text-sm">
 						{{ formatMessage(messages.updateNoticeWindows) }}
 						<code class="break-words rounded bg-surface-4 px-1 py-0.5 text-contrast">
-													%appdata%\Roaming\AstralRinthApp
-												</code>
+							%appdata%\Roaming\AstralRinthApp
+						</code>
 					</p>
 					<p class="m-0 text-sm">
 						{{ formatMessage(messages.updateNoticeMacos) }}
 						<code class="break-words rounded bg-surface-4 px-1 py-0.5 text-contrast">
-													~/Library/Application Support/AstralRinthApp
-												</code>
+							~/Library/Application Support/AstralRinthApp
+						</code>
 					</p>
 					<p class="m-0 text-sm">{{ formatMessage(messages.updateNoticeOutro) }}</p>
 				</div>
@@ -230,7 +230,9 @@ defineExpose({
 					<span class="ms-1 break-words text-contrast">{{ releaseTitle }}</span>
 					<br />
 					<strong>{{ formatMessage(messages.installedVersion) }}</strong>
-					<span class="ms-1 break-words text-contrast">v{{ props.version }}+{{ APP_SHORT_COMMIT }}</span>
+					<span class="ms-1 break-words text-contrast"
+						>v{{ props.version }}+{{ APP_SHORT_COMMIT }}</span
+					>
 					<span class="text-secondary"> ({{ APP_COMMIT }})</span>
 				</p>
 				<a

@@ -59,10 +59,11 @@ function componentOptions(path, variableName) {
 
 const instances = loadFactories('pages/instance/query-options.ts')
 const settings = loadFactories('helpers/settings.ts')
-const memory = loadFactories('helpers/jre.js')
+const memory = loadFactories('features/java/queries.ts')
 const game = loadFactories('helpers/game-options.ts')
 const sync = loadFactories('helpers/synced-options.ts')
 const worlds = loadFactories('components/ui/world/queries.ts')
+const servers = loadFactories('features/servers/queries.ts')
 
 const localOptions = [
 	instances.instanceListQueryOptions(),
@@ -92,7 +93,6 @@ const componentQueries = [
 	['components/ui/world/RecentWorldsList.vue', 'processesQuery'],
 	['features/settings/app-settings-modal/index.vue', 'appInfo'],
 	['features/settings/system/resource-management-settings/content-storage.vue', 'storeUsage'],
-	['features/settings/system/resource-management-settings/content-storage.vue', 'runningProcesses'],
 	['features/instances/settings-modal/behavior-settings.vue', 'globalSyncedOptionsQuery'],
 ]
 const componentMutations = [
@@ -113,7 +113,6 @@ const componentMutations = [
 	['features/settings/syncing/servers-modal.vue', 'removeMutation'],
 	['features/settings/syncing/syncing-settings.vue', 'globalOptionMutation'],
 	['features/instances/settings-modal/synced-options-settings.vue', 'mutation'],
-	['features/updates/new-update-modal/use-sync.ts', 'syncMutation'],
 	['features/settings/system/troubleshooting-settings.vue', 'copyDetailsMutation'],
 ]
 
@@ -155,7 +154,7 @@ test(
 			let remoteCalls = 0
 			const remoteOptions = instances.instanceLinkedProjectQueryOptions('project')
 			assert.notEqual(remoteOptions.networkMode, 'always')
-			assert.notEqual(worlds.serverStatusQueryOptions('server', null).networkMode, 'always')
+			assert.notEqual(servers.serverStatusQueryOptions('server', null).networkMode, 'always')
 			const remote = client.fetchQuery({
 				...remoteOptions,
 				queryFn: async () => ++remoteCalls,

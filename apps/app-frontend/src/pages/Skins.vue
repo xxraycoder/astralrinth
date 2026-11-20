@@ -22,7 +22,6 @@ import {
 } from '@modrinth/ui'
 import { arrayBufferToBase64 } from '@modrinth/utils'
 import { useQuery } from '@tanstack/vue-query'
-import { type DragDropEvent, getCurrentWebview } from '@tauri-apps/api/webview'
 import { computedAsync } from '@vueuse/core'
 import { computed, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
 
@@ -32,8 +31,9 @@ import EditSkinModal from '@/components/ui/skin/EditSkinModal.vue'
 import VirtualSkinSectionList from '@/components/ui/skin/VirtualSkinSectionList.vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
+import { deleteLegacySkinPreviewStorage } from '@/features/skins/legacy-preview-storage'
 import { check_reachable, get_default_user, users } from '@/helpers/auth'
-import { cleanupUnusedPreviews } from '@/helpers/rendering/skin-previews'
+import { listenNativeDragDrop, type NativeDragDropEvent } from '@/helpers/native-drag-drop'
 import type { Cape, Skin, SkinTextureUrl } from '@/helpers/skins.ts'
 import {
 	equip_skin,
@@ -55,6 +55,7 @@ import {
 	loadExternalAuthProviders,
 	type MinecraftCredential,
 } from '@/models/astralrinth/authentication'
+import { getSkinEars } from '@/platform/app-lib/skins/commands'
 import { useRootBreadcrumb } from '@/shared/breadcrumbs'
 import { appMessages } from '@/utils/app-messages'
 
@@ -427,9 +428,6 @@ async function loadSkins() {
 			shouldPreserveKnownEquippedSkin && locallyKnownEquippedSkin
 				? mergeEquippedSkin(loadedSkins, locallyKnownEquippedSkin)
 				: loadedSkins
-		void cleanupUnusedPreviews(skins.value).catch((error) =>
-			console.warn('Could not clean skin previews', error),
-		)
 		selectedSkin.value = skins.value.find((s) => s.is_equipped) ?? null
 		originalSelectedSkin.value = selectedSkin.value
 	} catch (error) {
@@ -487,7 +485,16 @@ function isSkinActive(skin: Skin) {
 }
 
 function getErrorMessage(error: unknown) {
-	return error instanceof Error ? error.message : String(error)
+	if (error instanceof Error) return error.message
+	if (
+		typeof error === 'object' &&
+		error !== null &&
+		'message' in error &&
+		typeof error.message === 'string'
+	) {
+		return error.message
+	}
+	return String(error)
 }
 
 function isMinecraftSkinRateLimitError(error: unknown) {
@@ -572,10 +579,6 @@ function removeLocalSkin(deletedSkin: Skin) {
 	if (originalSelectedSkin.value && skinsMatch(originalSelectedSkin.value, deletedSkin)) {
 		originalSelectedSkin.value = nextSkins.find((skin) => skin.is_equipped) ?? null
 	}
-
-	void cleanupUnusedPreviews(skins.value).catch((error) =>
-		console.warn('Could not clean skin previews', error),
-	)
 }
 
 function setLocallyEquippedSkin(skinToApply: Skin) {
@@ -655,10 +658,6 @@ function updateLocalSkin(savedSkin: Skin, applied: boolean, previousSkin?: Skin)
 			originalSelectedSkin.value = locallySavedSkin
 		}
 	}
-
-	void cleanupUnusedPreviews(skins.value).catch((error) =>
-		console.warn('Could not clean skin previews', error),
-	)
 }
 
 async function reorderSavedSkins(orderedSkins: Skin[]) {
@@ -674,18 +673,12 @@ async function reorderSavedSkins(orderedSkins: Skin[]) {
 	const nextSavedSkins = [...orderedSkins, ...remainingSavedSkins]
 
 	skins.value = [...nextSavedSkins, ...defaultSkins]
-	void cleanupUnusedPreviews(skins.value).catch((error) =>
-		console.warn('Could not clean skin previews', error),
-	)
 
 	try {
 		const persistedSavedSkins = await preserveExternalSkins(nextSavedSkins)
 
 		if (persistedSavedSkins.some((skin, index) => skin !== nextSavedSkins[index])) {
 			skins.value = [...persistedSavedSkins, ...defaultSkins]
-			void cleanupUnusedPreviews(skins.value).catch((error) =>
-				console.warn('Could not clean skin previews', error),
-			)
 		}
 
 		await set_custom_skin_order(
@@ -697,9 +690,6 @@ async function reorderSavedSkins(orderedSkins: Skin[]) {
 		skins.value = previousSkins
 		selectedSkin.value = previousSelectedSkin
 		originalSelectedSkin.value = previousOriginalSelectedSkin
-		void cleanupUnusedPreviews(skins.value).catch((error) =>
-			console.warn('Could not clean skin previews', error),
-		)
 		addNotification({
 			type: 'error',
 			title: formatMessage(messages.reorderSkinErrorTitle),
@@ -893,30 +883,28 @@ function isPositionOverAddSkinButton(position: { x: number; y: number }) {
 	return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom
 }
 
-async function handleAddSkinNativeDragDrop(event: { payload: DragDropEvent }) {
+async function handleAddSkinNativeDragDrop(event: NativeDragDropEvent) {
 	if (isSkinManagementReadOnly.value) return
 
-	const payload = event.payload
-
-	if (payload.type === 'leave') {
+	if (event.type === 'leave') {
 		isDraggingSkinFile.value = false
 		isAddSkinButtonDragActive.value = false
 		return
 	}
 
-	if (payload.type === 'enter') {
-		isDraggingSkinFile.value = payload.paths.some(isSkinImagePath)
+	if (event.type === 'enter') {
+		isDraggingSkinFile.value = event.paths.some(isSkinImagePath)
 	}
 
-	if (payload.type === 'enter' || payload.type === 'over') {
+	if (event.type === 'enter' || event.type === 'over') {
 		isAddSkinButtonDragActive.value =
-			isDraggingSkinFile.value && isPositionOverAddSkinButton(payload.position)
+			isDraggingSkinFile.value && isPositionOverAddSkinButton(event.position)
 		return
 	}
 
-	const hasSkinPath = payload.paths.some(isSkinImagePath)
+	const hasSkinPath = event.paths.some(isSkinImagePath)
 	const shouldUpload =
-		(isDraggingSkinFile.value || hasSkinPath) && isPositionOverAddSkinButton(payload.position)
+		(isDraggingSkinFile.value || hasSkinPath) && isPositionOverAddSkinButton(event.position)
 
 	isDraggingSkinFile.value = false
 	isAddSkinButtonDragActive.value = false
@@ -925,7 +913,7 @@ async function handleAddSkinNativeDragDrop(event: { payload: DragDropEvent }) {
 		return
 	}
 
-	const skinPath = payload.paths.find(isSkinImagePath)
+	const skinPath = event.paths.find(isSkinImagePath)
 
 	if (!skinPath) {
 		return
@@ -937,7 +925,7 @@ async function handleAddSkinNativeDragDrop(event: { payload: DragDropEvent }) {
 	} catch (error) {
 		addNotification({
 			title: formatMessage(messages.droppedFileErrorTitle),
-			text: error instanceof Error ? error.message : formatMessage(messages.droppedFileErrorText),
+			text: getErrorMessage(error) || formatMessage(messages.droppedFileErrorText),
 			type: 'error',
 		})
 	}
@@ -977,7 +965,7 @@ async function onAddSkinDrop(event: DragEvent) {
 
 async function setupAddSkinDragDropListener() {
 	try {
-		const unlisten = await getCurrentWebview().onDragDropEvent(handleAddSkinNativeDragDrop)
+		const unlisten = await listenNativeDragDrop(handleAddSkinNativeDragDrop)
 
 		if (isUnmounted) {
 			unlisten()
@@ -1029,6 +1017,7 @@ onMounted(() => {
 	window.addEventListener('online', onOnline)
 	userCheckInterval = window.setInterval(checkUserChanges, 250)
 	void setupAddSkinDragDropListener()
+	deleteLegacySkinPreviewStorage()
 })
 
 onUnmounted(() => {
@@ -1131,6 +1120,7 @@ if (isMicrosoftAccount.value) {
 					:cape-src="capeTexture"
 					:texture-src="skinTexture || ''"
 					:ears-texture-src="selectedSkin?.texture"
+					:ears-loader="getSkinEars"
 					:variant="skinVariant"
 					:nametag="skinNametag"
 					:initial-rotation="Math.PI / 8"

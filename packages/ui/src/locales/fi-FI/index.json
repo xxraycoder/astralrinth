@@ -2,39 +2,6 @@
   "action.no-permission": {
     "defaultMessage": "Sinulla ei ole oikeutta."
   },
-  "affiliate.create.button": {
-    "defaultMessage": "Luo kumppanilinkki"
-  },
-  "affiliate.create.header": {
-    "defaultMessage": "Luo uusi kumppanilinkki"
-  },
-  "affiliate.create.title.description": {
-    "defaultMessage": "Anna kumppanilinkillesi nimi, jotta tiedät mistä käyttäjät tulevat!"
-  },
-  "affiliate.create.title.label": {
-    "defaultMessage": "Kumppanilinkin nimi"
-  },
-  "affiliate.create.title.placeholder": {
-    "defaultMessage": "esim. YouTube"
-  },
-  "affiliate.create.user.description": {
-    "defaultMessage": "Käyttäjän käyttäjänimi jolle luoda kumppanilinkki"
-  },
-  "affiliate.create.user.placeholder": {
-    "defaultMessage": "Anna käyttäjänimi..."
-  },
-  "affiliate.createdBy": {
-    "defaultMessage": "Luonut {user}"
-  },
-  "affiliate.creating.button": {
-    "defaultMessage": "Luodaan kumppanilinkkiä..."
-  },
-  "affiliate.revoke": {
-    "defaultMessage": "Kumoa kumppanilinkki"
-  },
-  "affiliate.viewAnalytics": {
-    "defaultMessage": "Näytä analytiikat"
-  },
   "app.appearance-settings.native-decorations.description": {
     "defaultMessage": "Käytä käyttöjärjestelmän otsikkopalkkia ja ikkunaohjaimia. Vaatii uudelleenkäynnistyksen."
   },
@@ -62,9 +29,6 @@
   "billing.resubscribe-modal.cancel": {
     "defaultMessage": "Takaisin"
   },
-  "billing.resubscribe-modal.cpus": {
-    "defaultMessage": "{sharedCpus} Jaettua prosessoria"
-  },
   "billing.resubscribe-modal.description": {
     "defaultMessage": "Olet aikomassa uudelleentilata palvelimen <server-name>{serverName}</server-name>. Tilauksesi uudelleenaktivoidaan ja palvelimesi jatkaa toimintaa ilman pysäytyksiä."
   },
@@ -77,26 +41,8 @@
   "billing.resubscribe-modal.failed-load": {
     "defaultMessage": "Tilaustietojen lataus epäonnistui."
   },
-  "billing.resubscribe-modal.interval": {
-    "defaultMessage": "{intervalOption, select, fiveDays {/5 päivää} monthly {/kuukausi} quarterly {/neljännesvuosi} yearly {/vuosi} other {{interval}}}"
-  },
-  "billing.resubscribe-modal.next-charge": {
-    "defaultMessage": "Seuraava maksupäiväsi on <charge-date>{date}</charge-date>."
-  },
-  "billing.resubscribe-modal.plan-label": {
-    "defaultMessage": "Suunnitelma"
-  },
-  "billing.resubscribe-modal.ram": {
-    "defaultMessage": "{ramGb} GB RAM"
-  },
   "billing.resubscribe-modal.resubscribe": {
     "defaultMessage": "Uudelleentilaa"
-  },
-  "billing.resubscribe-modal.storage": {
-    "defaultMessage": "{storageGb} GB Tallennustilaa"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "Uudelleentilaa palvelimelle"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Hyväksy tallennetut valinnat"
@@ -151,9 +97,6 @@
   },
   "button.add-server-to-instance": {
     "defaultMessage": "Lisää palvelin instanssiin"
-  },
-  "button.affiliate-links": {
-    "defaultMessage": "Kumppanilinkit"
   },
   "button.analytics": {
     "defaultMessage": "Analytiikat"
@@ -262,9 +205,6 @@
   },
   "button.refresh": {
     "defaultMessage": "Päivitä"
-  },
-  "button.reinstall-modpack": {
-    "defaultMessage": "Asenna modipaketti uudelleen"
   },
   "button.remove": {
     "defaultMessage": "Poista"
@@ -395,9 +335,6 @@
   "content.card.synced": {
     "defaultMessage": "Synkronoitu instansseihin"
   },
-  "content.card.uploaded": {
-    "defaultMessage": "Ladattu palvelimelle"
-  },
   "content.confirm-bulk-update.admonition-body": {
     "defaultMessage": "Haluatko varmasti päivittää {count, plural, one {# projekti} other {# projektia}} uusimpaan yhteensopivaan versioon? Suosittelemme päivittämään sisältöä yksitellen."
   },
@@ -496,9 +433,6 @@
   },
   "content.diff-modal.added-count": {
     "defaultMessage": "{count} lisätty"
-  },
-  "content.diff-modal.config-files-updated": {
-    "defaultMessage": "Muutetut asetustiedostot"
   },
   "content.diff-modal.diff-type.added": {
     "defaultMessage": "Lisätyt (riippuvaisuudet)"
@@ -656,9 +590,6 @@
   "content.managed-card.view-content": {
     "defaultMessage": "Sisältö"
   },
-  "content.metadata-filter.author": {
-    "defaultMessage": "Tekijä"
-  },
   "content.metadata-filter.environment": {
     "defaultMessage": "Ympäristö"
   },
@@ -683,17 +614,8 @@
   "content.metadata-filter.update.available": {
     "defaultMessage": "Päivitys saatavilla"
   },
-  "content.metadata-filter.warning.client-depends": {
-    "defaultMessage": "Käyttäjä on riippuvainen tiedostosta"
-  },
   "content.metadata-filter.warning.client-only": {
     "defaultMessage": "Vain käyttäjän tarvitsema sisältö"
-  },
-  "content.metadata-filter.warning.client-retained": {
-    "defaultMessage": "Käyttäjätiedosto säilytetty"
-  },
-  "content.metadata-filter.warning.none": {
-    "defaultMessage": "Ei varoituksia"
   },
   "content.metadata-filter.warnings": {
     "defaultMessage": "Varoitukset"
@@ -730,9 +652,6 @@
   },
   "content.page-layout.filter.add": {
     "defaultMessage": "Suodatin"
-  },
-  "content.page-layout.filter.author-count": {
-    "defaultMessage": "{count, plural, one {# tekijä} other {# tekijät}}"
   },
   "content.page-layout.loading": {
     "defaultMessage": "Ladataan sisältöä..."
@@ -1199,14 +1118,8 @@
   "servers.purchase.step.region.title": {
     "defaultMessage": "Alue"
   },
-  "servers.region.central-europe": {
-    "defaultMessage": "Keski-Eurooppa"
-  },
   "servers.region.prompt": {
     "defaultMessage": "Missä haluaisit palvelimesi sijaitsevan?"
-  },
-  "servers.region.western-europe": {
-    "defaultMessage": "Länsi-Eurooppa"
   },
   "settings.account.title": {
     "defaultMessage": "Tili ja turvallisuus"

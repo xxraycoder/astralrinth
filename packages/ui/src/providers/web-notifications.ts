@@ -66,6 +66,7 @@ export abstract class AbstractWebNotificationManager {
 	handleError = (error: unknown): void => {
 		if (isCancelledError(error)) return
 
+		console.error(error)
 		this.addNotification({
 			title: 'An error occurred',
 			text: ModrinthApiError.fromUnknown(error).message,

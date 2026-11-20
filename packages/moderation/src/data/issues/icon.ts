@@ -11,7 +11,7 @@ export const flashingIconIssue = issue({
 	id: 'flashing-icon-issue',
 	title: 'Flashing Icon',
 	category: 'Icon',
-	actions: [issueTargets.removeIcon()],
+	actions: [issueTargets.modifyIcon()],
 	suggestedStatus: 'flagged',
 	message: flashingIconMessage,
 })
@@ -20,7 +20,7 @@ export const inappropriateIconIssue = issue({
 	id: 'icon-inappropriate',
 	title: 'Inappropriate icon',
 	category: 'Icon',
-	actions: [issueTargets.removeIcon()],
+	actions: [issueTargets.modifyIcon()],
 	suggestedStatus: 'flagged',
 	message: inappropriateIconMessage,
 })
@@ -29,7 +29,7 @@ export const iconSimilaritiesIssue = issue({
 	id: 'icon-similarities',
 	title: 'Icon similarities',
 	category: 'Icon',
-	actions: [issueTargets.removeIcon()],
+	actions: [issueTargets.modifyIcon()],
 	suggestedStatus: 'flagged',
 	message: iconSimilaritiesMessage,
 })
@@ -45,6 +45,11 @@ export const iconReviewPanel = panel({
 		issue: rulesAiImagesIssue,
 		id: 'icon-ai-images',
 		label: 'AI',
+		issueCardDisplay: {
+			icon: ({ projectV3 }) => projectV3.icon_url ?? undefined,
+			group: 'AI images',
+			label: 'Icon',
+		},
 		shown: ({ projectV3 }) => !!projectV3.icon_url,
 	}),
 	toggle({

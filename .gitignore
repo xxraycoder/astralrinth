@@ -93,3 +93,4 @@ references/
 # AstralRinth ignores
 cmp_*.patch
 .pnpm-store
+skills/system/run-workflow/SKILL.md

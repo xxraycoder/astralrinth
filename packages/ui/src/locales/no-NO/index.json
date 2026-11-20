@@ -2,39 +2,6 @@
   "action.no-permission": {
     "defaultMessage": "Du mangler tillatelse."
   },
-  "affiliate.create.button": {
-    "defaultMessage": "Oppretter ny affiliatkode"
-  },
-  "affiliate.create.header": {
-    "defaultMessage": "Oppretter ny affiliatkode"
-  },
-  "affiliate.create.title.description": {
-    "defaultMessage": "Gi affiliatelenken et navn, slik at du vet hvor trafikken kommer fra!"
-  },
-  "affiliate.create.title.label": {
-    "defaultMessage": "Tittel på affiliatelenken"
-  },
-  "affiliate.create.title.placeholder": {
-    "defaultMessage": "f.eks. YouTube"
-  },
-  "affiliate.create.user.description": {
-    "defaultMessage": "Brukernavnet til brukeren affiliatkoden skal knyttes til"
-  },
-  "affiliate.create.user.placeholder": {
-    "defaultMessage": "Skriv inn brukernavn..."
-  },
-  "affiliate.createdBy": {
-    "defaultMessage": "Opprettet av {user}"
-  },
-  "affiliate.creating.button": {
-    "defaultMessage": "Oppretter affiliatelenke…"
-  },
-  "affiliate.revoke": {
-    "defaultMessage": "Deaktiver affiliatelenke"
-  },
-  "affiliate.viewAnalytics": {
-    "defaultMessage": "Vis statistikk"
-  },
   "app.appearance-settings.native-decorations.description": {
     "defaultMessage": "Bruk operativsystemets tittellinje og vindukontroller. Krever omstart av appen."
   },
@@ -62,9 +29,6 @@
   "billing.resubscribe-modal.cancel": {
     "defaultMessage": "Avbryt"
   },
-  "billing.resubscribe-modal.cpus": {
-    "defaultMessage": "{sharedCpus} Delte CPU-er"
-  },
   "billing.resubscribe-modal.description": {
     "defaultMessage": "Du er i ferd med å abonnere på <server-name>{serverName}</server-name> på nytt. Abonnementet ditt blir reaktivert, og serveren din fortsetter å kjøre uten avbrudd."
   },
@@ -77,23 +41,8 @@
   "billing.resubscribe-modal.failed-load": {
     "defaultMessage": "Kunne ikke laste inn abonnementsdetaljer."
   },
-  "billing.resubscribe-modal.next-charge": {
-    "defaultMessage": "Din neste betaling skjer <charge-date>{date}</charge-date>."
-  },
-  "billing.resubscribe-modal.plan-label": {
-    "defaultMessage": "Plan"
-  },
-  "billing.resubscribe-modal.ram": {
-    "defaultMessage": "{ramGb} GB RAM"
-  },
   "billing.resubscribe-modal.resubscribe": {
     "defaultMessage": "Abonner på nytt"
-  },
-  "billing.resubscribe-modal.storage": {
-    "defaultMessage": "{storageGb} GB Lagringsplass"
-  },
-  "billing.resubscribe-modal.title": {
-    "defaultMessage": "Abonner på nytt på server"
   },
   "browse.advanced-filters.apply-saved-preferences": {
     "defaultMessage": "Bruk lagrede innstillinger"
@@ -130,9 +79,6 @@
   },
   "button.add-server-to-instance": {
     "defaultMessage": "Legg til server i instansen"
-  },
-  "button.affiliate-links": {
-    "defaultMessage": "Affiliatelenker"
   },
   "button.analytics": {
     "defaultMessage": "Analyse"
@@ -179,6 +125,9 @@
   "button.download": {
     "defaultMessage": "Nedlast"
   },
+  "button.download-files": {
+    "defaultMessage": "Last ned filer"
+  },
   "button.downloading": {
     "defaultMessage": "Nedlaster"
   },
@@ -188,11 +137,17 @@
   "button.enable": {
     "defaultMessage": "Aktiver"
   },
+  "button.extract": {
+    "defaultMessage": "Pakk ut"
+  },
   "button.follow": {
     "defaultMessage": "Følg"
   },
   "button.hide-snapshots": {
     "defaultMessage": "Gjøm snapshots"
+  },
+  "button.i-understand": {
+    "defaultMessage": "Jeg skjønner"
   },
   "button.install": {
     "defaultMessage": "Installer"
@@ -212,6 +167,12 @@
   "button.open-folder": {
     "defaultMessage": "Åpne mappe"
   },
+  "button.open-in-browser": {
+    "defaultMessage": "Åpn i nettleser"
+  },
+  "button.open-in-folder": {
+    "defaultMessage": "Åpn i mappe"
+  },
   "button.open-in-modrinth": {
     "defaultMessage": "Åpne i Modrinth"
   },
@@ -221,8 +182,8 @@
   "button.refresh": {
     "defaultMessage": "Oppdater"
   },
-  "button.reinstall-modpack": {
-    "defaultMessage": "Re-installer modpakka"
+  "button.remove": {
+    "defaultMessage": "Fjern"
   },
   "button.remove-image": {
     "defaultMessage": "Fjern bilde"
@@ -275,6 +236,9 @@
   "button.stop": {
     "defaultMessage": "Stopp"
   },
+  "button.switch-to-version": {
+    "defaultMessage": "Bytt til versjon"
+  },
   "button.switch-version": {
     "defaultMessage": "Bytt versjonen"
   },
@@ -301,6 +265,15 @@
   },
   "changelog.product.web": {
     "defaultMessage": "Plattform"
+  },
+  "collection-widget.empty-collection": {
+    "defaultMessage": "Denne samlinga er tom."
+  },
+  "collection-widget.loading-projects": {
+    "defaultMessage": "Laster inn prosjekter..."
+  },
+  "collection-widget.no-search-results": {
+    "defaultMessage": "Ingen prosjekter matcher søket ditt."
   },
   "collections.label.private": {
     "defaultMessage": "Privat"
@@ -775,9 +748,6 @@
   },
   "installation-settings.platform-lock-tooltip": {
     "defaultMessage": "Du kommer til å måtte starte serveren din på nytt att for å bytte loader."
-  },
-  "installation-settings.reinstall-modpack.title": {
-    "defaultMessage": "Re-installer modpakke"
   },
   "installation-settings.reinstalling-modpack": {
     "defaultMessage": "Re-installerer modpakke"
@@ -2318,9 +2288,6 @@
   "servers.purchase.step.review.title": {
     "defaultMessage": "Anmeldelse"
   },
-  "servers.region.central-europe": {
-    "defaultMessage": "Sentral-Europa"
-  },
   "servers.region.custom.prompt": {
     "defaultMessage": "Hvor mye RAM ønsker du at serveren din skal ha?"
   },
@@ -2329,12 +2296,6 @@
   },
   "servers.region.region-unsupported": {
     "defaultMessage": "Region ikke oppført? <link>Gi oss beskjed om hvor du ønsker å se Modrinth Hosting neste gang!</link>"
-  },
-  "servers.region.southeast-asia": {
-    "defaultMessage": "Sørøst-Asia"
-  },
-  "servers.region.western-europe": {
-    "defaultMessage": "Vest-Europa"
   },
   "settings.account.title": {
     "defaultMessage": "Konto og sikkerhet"
@@ -2763,3 +2724,4 @@
     "defaultMessage": "Du har ulagrede endringer."
   }
 }
+
