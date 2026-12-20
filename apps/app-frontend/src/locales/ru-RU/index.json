@@ -20,6 +20,9 @@
   "app.action-bar.install.dismiss": {
     "message": "Закрыть"
   },
+  "app.action-bar.install.inspect-details": {
+    "message": "Посмотреть сведения"
+  },
   "app.action-bar.install.open-instance": {
     "message": "Открыть сборку"
   },
@@ -181,447 +184,6 @@
   },
   "app.auth-servers.unreachable.header": {
     "message": "Нет связи с серверами аутентификации"
-  },
-	"app.file-download.canceling": {
-		"message": "Отмена скачивания…"
-	},
-	"app.file-download.preparing": {
-		"message": "Подготовка к скачиванию…"
-	},
-	"app.file-download.waiting": {
-		"message": "Ожидание ответа сервера…"
-	},
-	"app.icon-editor.apply-icons-modal.apply-error": {
-		"message": "Не удалось назначить случайные значки сборкам."
-	},
-	"app.icon-editor.apply-icons-modal.apply-success": {
-		"message": "{num, plural, one {Случайный значок назначен для # сборки.} few {Случайные значки назначены для # сборок.} many {Случайные значки назначены для # сборок.} other {Случайные значки назначены для # сборки.}}"
-	},
-	"app.icon-editor.apply-icons-modal.badge": {
-		"message": "Новое в этом обновлении"
-	},
-	"app.icon-editor.apply-icons-modal.close": {
-		"message": "Закрыть"
-	},
-	"app.icon-editor.apply-icons-modal.description": {
-		"message": "Создавайте собственные значки для сборок прямо в AstralRinth. Сочетайте фоны с символами из Minecraft и популярных модов!"
-	},
-	"app.icon-editor.apply-icons-modal.instances-without-icons": {
-		"message": "{count, plural, one {У # сборки ещё нет значка. Назначить ей случайный значок для начала?} few {У # сборок ещё нет значков. Назначить им случайные значки для начала?} many {У # сборок ещё нет значков. Назначить им случайные значки для начала?} other {У # сборки ещё нет значков. Назначить им случайные значки для начала?}}"
-	},
-	"app.icon-editor.apply-icons-modal.random-icons": {
-		"message": "Случайные значки"
-	},
-	"app.icon-editor.apply-icons-modal.skip": {
-		"message": "Пропустить"
-	},
-	"app.icon-editor.apply-icons-modal.title": {
-		"message": "Редактор значков"
-	},
-	"app.icon-editor.notification.close": {
-		"message": "Закрыть"
-	},
-	"app.icon-editor.notification.description": {
-		"message": "Придайте сборкам индивидуальность!"
-	},
-	"app.icon-editor.notification.dismiss": {
-		"message": "Скрыть"
-	},
-	"app.icon-editor.notification.title": {
-		"message": "Новый редактор значков"
-	},
-	"app.icon-editor.notification.view-update": {
-		"message": "Что нового"
-	},
-	"app.instance.mods.projects-were-added": {
-		"message": "Добавлено проектов: {count}"
-	},
-	"app.instance.share.invite-modal.user-limit-reached": {
-		"message": "Достигнут лимит участников этой сборки: {limit}."
-	},
-	"app.modal.install-to-play.unavailable-description": {
-		"message": "Версию сборки, которую использует этот сервер, сейчас нельзя скачать. Возможно, она снята с публикации или находится на проверке. Попробуйте позже или свяжитесь с владельцем сервера."
-	},
-	"app.modal.install-to-play.unavailable-header": {
-		"message": "Сборка этого сервера недоступна"
-	},
-	"app.settings.sidebar.label.instance-defaults": {
-		"message": "Настройки сборок по умолчанию"
-	},
-	"app.settings.sidebar.label.system": {
-		"message": "Система"
-	},
-	"app.settings.tabs.java-and-memory": {
-		"message": "Java и память"
-	},
-	"app.settings.tabs.launch-hooks": {
-		"message": "Команды запуска"
-	},
-	"app.settings.tabs.resources": {
-		"message": "Ресурсы"
-	},
-	"app.settings.tabs.syncing": {
-		"message": "Синхронизация"
-	},
-	"app.settings.tabs.troubleshooting": {
-		"message": "Устранение неполадок"
-	},
-	"app.settings.tabs.window": {
-		"message": "Окно"
-	},
-	"app.settings.troubleshooting.clear-cache": {
-		"message": "Очистить кеш"
-	},
-	"app.settings.troubleshooting.clear-cache.confirm.title": {
-		"message": "Очистить кеш приложения?"
-	},
-	"app.shared-instance-publish.preparing": {
-		"message": "Подготовка обновления…"
-	},
-	"app.shared-instance-publish.pushed": {
-		"message": "Обновление отправлено"
-	},
-	"app.shared-instance-publish.uploading": {
-		"message": "Отправка обновления…"
-	},
-  "astralrinth.app.launcher-update.available.action": {
-    "message": "Посмотреть обновление"
-  },
-  "astralrinth.app.launcher-update.available.text": {
-    "message": "Новая версия AstralRinth уже доступна для загрузки."
-  },
-  "astralrinth.app.launcher-update.fetch-unavailable.text": {
-    "message": "Не удалось проверить коммит сборки лаунчера, поэтому наличие обновлений проверить нельзя."
-  },
-  "astralrinth.app.launcher-update.fetch-unavailable.title": {
-    "message": "Не удалось получить информацию об обновлении"
-  },
-  "astralrinth.app.launcher-update.available.title": {
-    "message": "Доступно обновление лаунчера"
-  },
-  "astralrinth.app.settings.external-auth-libraries.description": {
-    "message": "Выберите и установите библиотеку аутентификации, которая используется при запуске Minecraft с внешним профилем игрока."
-  },
-  "astralrinth.app.settings.external-auth-libraries.install-selected": {
-    "message": "Установить"
-  },
-  "astralrinth.app.settings.external-auth-libraries.installed": {
-    "message": "{providerName}: библиотека {version} установлена"
-  },
-  "astralrinth.app.settings.external-auth-libraries.installing": {
-    "message": "Установка..."
-  },
-  "astralrinth.app.settings.external-auth-libraries.load-failed": {
-    "message": "Не удалось загрузить библиотеки аутентификации: {error}"
-  },
-  "astralrinth.app.settings.external-auth-libraries.loading": {
-    "message": "Загрузка доступных версий библиотек..."
-  },
-  "astralrinth.app.settings.external-auth-libraries.local-only": {
-    "message": "Сервер недоступен, поэтому отображаются только локально установленные версии."
-  },
-  "astralrinth.app.settings.external-auth-libraries.no-versions": {
-    "message": "Совместимые версии библиотеки не найдены."
-  },
-  "astralrinth.app.settings.external-auth-libraries.not-selected": {
-    "message": "Не выбрана"
-  },
-  "astralrinth.app.settings.external-auth-libraries.reinstall": {
-    "message": "Переустановить"
-  },
-  "astralrinth.app.settings.external-auth-libraries.request-server": {
-    "message": "Обновить"
-  },
-  "astralrinth.app.settings.external-auth-libraries.requesting-server": {
-    "message": "Запрос данных..."
-  },
-  "astralrinth.app.settings.external-auth-libraries.retry": {
-    "message": "Повторить"
-  },
-  "astralrinth.app.settings.external-auth-libraries.selected-version": {
-    "message": "Выбранная версия"
-  },
-  "astralrinth.app.settings.external-auth-libraries.title": {
-    "message": "Библиотеки аутентификации"
-  },
-  "astralrinth.app.settings.external-auth-libraries.version": {
-    "message": "Версия"
-  },
-  "astralrinth.app.settings.sidebar.label.astralrinth": {
-    "message": "AstralRinth"
-  },
-  "astralrinth.app.settings.tabs.external-auth-libraries": {
-    "message": "Библиотеки аутентификации"
-  },
-  "astralrinth.app.settings.tabs.visual": {
-    "message": "Визуальные настройки"
-  },
-  "astralrinth.app.settings.visual.description": {
-    "message": "Настройте визуальные эффекты AstralRinth, не изменяя выбранную тему."
-  },
-	"astralrinth.app.settings.visual.glass-level.matte": {
-		"message": "Матовый"
-	},
-	"astralrinth.app.settings.visual.glass-level.standard": {
-		"message": "Стандартный"
-	},
-	"astralrinth.app.settings.visual.glass-level.title": {
-		"message": "Уровень стекла"
-	},
-	"astralrinth.app.settings.visual.glass-level.transparent": {
-		"message": "Прозрачный"
-	},
-  "astralrinth.app.settings.visual.liquid-glass.description": {
-    "message": "Используйте полупрозрачные поверхности, размытие и многослойную глубину интерфейса. Отключите эту настройку, если эффекты влияют на производительность или читаемость."
-  },
-  "astralrinth.app.settings.visual.liquid-glass.title": {
-    "message": "Liquid Glass"
-  },
-  "astralrinth.app.settings.visual.note": {
-    "message": "Liquid Glass — визуальное переопределение AstralRinth. Выбранная цветовая тема и взаимодействие с приложением остаются без изменений."
-  },
-  "astralrinth.app.settings.visual.title": {
-    "message": "Визуальные настройки"
-  },
-  "astralrinth.app.settings.update-installing": {
-    "message": "Установка обновления..."
-  },
-  "astralrinth.app.settings.tabs.updates": {
-    "message": "Обновления"
-  },
-  "astralrinth.app.settings.updates.analytics.description": {
-    "message": "Статистика релиза и распространения от поставщика обновлений."
-  },
-  "astralrinth.app.settings.updates.analytics.title": {
-    "message": "Аналитика"
-  },
-  "astralrinth.app.settings.updates.description": {
-    "message": "Просматривайте канал релизов AstralRinth, состояние распространения и диагностику провайдера обновлений."
-  },
-	"astralrinth.app.settings.updates.os": {
-		"message": "Операционная система"
-	},
-	"astralrinth.app.settings.updates.arch": {
-		"message": "Архитектура"
-	},
-	"astralrinth.app.settings.updates.app-commit": {
-		"message": "Коммит"
-	},
-	"astralrinth.app.settings.updates.system-information-unavailable": {
-		"message": "Системная информация недоступна."
-	},
-  "astralrinth.app.settings.updates.api-url": {
-    "message": "URL API поставщика обновлений"
-  },
-	"astralrinth.app.settings.updates.libraries-api-url": {
-		"message": "URL API поставщика библиотек"
-	},
-  "astralrinth.app.settings.updates.downloadable-files": {
-    "message": "Файлы для загрузки"
-  },
-  "astralrinth.app.settings.updates.http-status": {
-    "message": "Статус HTTP"
-  },
-  "astralrinth.app.settings.updates.latest-release-tag": {
-    "message": "Последний тэг релиза"
-  },
-  "astralrinth.app.settings.updates.latest-update-title": {
-    "message": "Последний заголовок обновления"
-  },
-  "astralrinth.app.settings.updates.no-update-information": {
-    "message": "Информация об обновлении недоступна."
-  },
-  "astralrinth.app.settings.updates.total-downloads": {
-    "message": "Всего скачиваний продукта"
-  },
-  "astralrinth.app.settings.updates.title": {
-    "message": "Обновления"
-  },
-  "astralrinth.app.settings.updates-installed": {
-    "message": "Обновления уже установлены"
-  },
-  "astralrinth.app.settings.view-update-info": {
-    "message": "Посмотреть информацию об обновлении"
-  },
-  "astralrinth.app.skins.unsupported-account.description": {
-    "message": "Управление скинами доступно только для учётных записей Microsoft. Вернитесь на главную страницу и выберите или добавьте учётную запись Microsoft, чтобы продолжить."
-  },
-  "astralrinth.app.skins.unsupported-account.external.action": {
-    "message": "Управлять скином на {providerName}"
-  },
-  "astralrinth.app.skins.unsupported-account.external.description": {
-    "message": "Вы вошли через учётную запись {providerName}. Загрузить, выбрать или изменить скин можно прямо на сайте провайдера."
-  },
-  "astralrinth.app.skins.unsupported-account.external.title": {
-    "message": "Управление скином {providerName}"
-  },
-  "astralrinth.app.skins.unsupported-account.return-home": {
-    "message": "Вернуться на главную"
-  },
-  "astralrinth.app.skins.unsupported-account.title": {
-    "message": "Требуется учётная запись Microsoft"
-  },
-	"astralrinth.app.skins.sign-in.description": {
-		"message": "Выберите способ входа, чтобы добавить свой аккаунт Minecraft."
-	},
-	"astralrinth.app.skins.sign-in.title": {
-		"message": "Войдите в аккаунт, чтобы управлять скинами"
-	},
-  "astralrinth.app.skins.sign-in-methods.button": {
-    "message": "Способы входа"
-  },
-  "astralrinth.app.launcher-update-modal.error.close-action": {
-    "message": "Закрыть"
-  },
-  "astralrinth.app.launcher-update-modal.error.description": {
-    "message": "AstralRinth не удалось скачать файл обновления с сервера."
-  },
-  "astralrinth.app.launcher-update-modal.error.header": {
-    "message": "Не удалось скачать обновление"
-  },
-  "astralrinth.app.launcher-update-modal.error.help-link": {
-    "message": "релизы репозитория AstralRinth"
-  },
-  "astralrinth.app.launcher-update-modal.error.help-suffix": {
-    "message": "если там доступен более новый релиз."
-  },
-  "astralrinth.app.launcher-update-modal.error.help-text": {
-    "message": "Вы можете скачать его вручную из"
-  },
-  "astralrinth.app.launcher-update-modal.error.local-version": {
-    "message": "Локальная версия AstralRinth:"
-  },
-  "astralrinth.app.launcher-update-modal.error.title": {
-    "message": "Не удалось скачать файл"
-  },
-  "astralrinth.app.launcher-update-modal.update.cancel-action": {
-    "message": "Отмена"
-  },
-  "astralrinth.app.launcher-update-modal.update.description": {
-    "message": "Ваш лаунчер не совпадает с актуальным релизом от Xorison Development. Рекомендуем обновиться сейчас."
-  },
-  "astralrinth.app.launcher-update-modal.update.download-action": {
-    "message": "Скачать обновление"
-  },
-  "astralrinth.app.launcher-update-modal.update.header": {
-    "message": "Обновление лаунчера AstralRinth"
-  },
-  "astralrinth.app.launcher-update-modal.update.installer-description": {
-    "message": "Выберите пакет установщика, с которым хотите продолжить."
-  },
-  "astralrinth.app.launcher-update-modal.update.installer-title": {
-    "message": "Тип установщика"
-  },
-  "astralrinth.app.launcher-update-modal.update.installed-version": {
-    "message": "💾 Установленная и запущенная версия:"
-  },
-  "astralrinth.app.launcher-update-modal.update.latest-release-tag": {
-    "message": "☁️ Тег последнего релиза:"
-  },
-  "astralrinth.app.launcher-update-modal.update.latest-release-title": {
-    "message": "☁️ Название последнего релиза:"
-  },
-  "astralrinth.app.launcher-update-modal.update.notice-lead": {
-    "message": "Перед установкой обновления сохраните работу, закройте все запущенные экземпляры лаунчера и сделайте резервную копию его данных."
-  },
-  "astralrinth.app.launcher-update-modal.update.notice-macos": {
-    "message": "На macOS важные данные могут находиться в"
-  },
-  "astralrinth.app.launcher-update-modal.update.notice-outro": {
-    "message": "Чтобы избежать потери данных, сохраните резервную копию в безопасном месте перед продолжением."
-  },
-  "astralrinth.app.launcher-update-modal.update.notice-windows": {
-    "message": "На Windows важные данные могут находиться в"
-  },
-  "astralrinth.app.launcher-update-modal.update.notice-title": {
-    "message": "⚠️ Перед продолжением"
-  },
-  "astralrinth.app.launcher-update-modal.update.repository-link": {
-    "message": "Открыть репозиторий проекта"
-  },
-  "astralrinth.app.launcher-update-modal.update.select-installer": {
-    "message": "Выберите установщик"
-  },
-  "astralrinth.app.launcher-update-modal.update.title": {
-    "message": "Доступна новая версия лаунчера AstralRinth."
-  },
-	"astralrinth.app.news.empty": {
-		"message": "Новостей AstralRinth пока нет."
-	},
-	"astralrinth.app.news.error": {
-		"message": "Не удалось загрузить новости AstralRinth."
-	},
-	"astralrinth.app.news.loading": {
-		"message": "Загрузка новостей AstralRinth…"
-	},
-	"astralrinth.app.news.rate-limited": {
-		"message": "Слишком много запросов."
-	},
-	"astralrinth.app.news.recent-available": {
-		"message": "Есть свежие новости"
-	},
-	"astralrinth.app.news.new": {
-		"message": "Новое"
-	},
-	"astralrinth.app.news.open-article": {
-		"message": "Перейти"
-	},
-	"astralrinth.app.news.title": {
-		"message": "Новости AstralRinth"
-	},
-  "astralrinth.app.minecraft-account.error.input-offline.description": {
-    "message": "Произошла ошибка при добавлении офлайн-аккаунта. Пожалуйста, выполните рекомендации ниже."
-  },
-  "astralrinth.app.minecraft-account.error.input-offline.format-hint": {
-    "message": "Убедитесь, что имя соответствует требуемому формату `{nameExp}`"
-  },
-  "astralrinth.app.minecraft-account.error.input-offline.header": {
-    "message": "Ошибка во время ввода данных для офлайн-аккаунта"
-  },
-  "astralrinth.app.minecraft-account.error.input-offline.length-hint": {
-    "message": "Имя игрока должно содержать не менее {min} и не более {max} символов."
-  },
-  "astralrinth.app.minecraft-account.error.input-offline.name-hint": {
-    "message": "Проверьте, что имя игрока введено корректно."
-  },
-  "astralrinth.app.minecraft-account.error.retry-action": {
-    "message": "Повторить"
-  },
-  "astralrinth.app.minecraft-account.error.unexpected.description": {
-    "message": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте позже."
-  },
-  "astralrinth.app.minecraft-account.error.unexpected.header": {
-    "message": "Произошла непредвиденная ошибка"
-  },
-  "astralrinth.app.minecraft-account.input.auth.description": {
-    "message": "Выберите способ входа или игры."
-  },
-  "astralrinth.app.minecraft-account.input.auth.external-description": {
-    "message": "Аккаунт для серверов с поддержкой {providerName}."
-  },
-  "astralrinth.app.minecraft-account.input.auth.header": {
-    "message": "Добавить аккаунт Minecraft"
-  },
-  "astralrinth.app.minecraft-account.input.auth.microsoft-description": {
-    "message": "Официальный аккаунт с Minecraft: Java Edition."
-  },
-  "astralrinth.app.minecraft-account.input.auth.offline-description": {
-    "message": "Локальный профиль без токенов авторизации."
-  },
-  "astralrinth.app.minecraft-account.input.auth.offline-label": {
-    "message": "Офлайн"
-  },
-  "astralrinth.app.minecraft-account.input.login-action": {
-    "message": "Войти"
-  },
-  "astralrinth.app.minecraft-account.input.offline.header": {
-    "message": "Добавить новый офлайн-аккаунт"
-  },
-  "astralrinth.app.minecraft-account.input.offline.name.label": {
-    "message": "Введите имя игрока"
-  },
-  "astralrinth.app.minecraft-account.input.offline.name.placeholder": {
-    "message": "Введите имя игрока..."
   },
   "app.behavior-settings.confirmations.title": {
     "message": "Подтверждения"
@@ -836,6 +398,12 @@
   "app.download-manager.title": {
     "message": "Управление загрузками"
   },
+  "app.error.copied-debug-info": {
+    "message": "Скопировано"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "Посмотреть отладочную информацию"
+  },
   "app.error.state-init.open-backups-folder": {
     "message": "Открыть папку резервных копий"
   },
@@ -965,6 +533,48 @@
   "app.hosting.update-required.title": {
     "message": "Обновите AstralRinth"
   },
+	"app.icon-editor.apply-icons-modal.apply-error": {
+		"message": "Не удалось назначить случайные значки сборкам."
+	},
+	"app.icon-editor.apply-icons-modal.apply-success": {
+		"message": "{num, plural, one {Случайный значок назначен для # сборки.} few {Случайные значки назначены для # сборок.} many {Случайные значки назначены для # сборок.} other {Случайные значки назначены для # сборки.}}"
+	},
+	"app.icon-editor.apply-icons-modal.badge": {
+		"message": "Новое в этом обновлении"
+	},
+	"app.icon-editor.apply-icons-modal.close": {
+		"message": "Закрыть"
+	},
+	"app.icon-editor.apply-icons-modal.description": {
+		"message": "Создавайте собственные значки для сборок прямо в AstralRinth. Сочетайте фоны с символами из Minecraft и популярных модов!"
+	},
+	"app.icon-editor.apply-icons-modal.instances-without-icons": {
+		"message": "{count, plural, one {У # сборки ещё нет значка. Назначить ей случайный значок для начала?} few {У # сборок ещё нет значков. Назначить им случайные значки для начала?} many {У # сборок ещё нет значков. Назначить им случайные значки для начала?} other {У # сборки ещё нет значков. Назначить им случайные значки для начала?}}"
+	},
+	"app.icon-editor.apply-icons-modal.random-icons": {
+		"message": "Случайные значки"
+	},
+	"app.icon-editor.apply-icons-modal.skip": {
+		"message": "Пропустить"
+	},
+	"app.icon-editor.apply-icons-modal.title": {
+		"message": "Редактор значков"
+	},
+	"app.icon-editor.notification.close": {
+		"message": "Закрыть"
+	},
+	"app.icon-editor.notification.description": {
+		"message": "Придайте сборкам индивидуальность!"
+	},
+	"app.icon-editor.notification.dismiss": {
+		"message": "Скрыть"
+	},
+	"app.icon-editor.notification.title": {
+		"message": "Новый редактор значков"
+	},
+	"app.icon-editor.notification.view-update": {
+		"message": "Что нового"
+	},
   "app.install.phase.downloading_content": {
     "message": "Скачивание контента"
   },
@@ -1139,6 +749,12 @@
   "app.instance.confirm-delete.bulk-admonition-body": {
     "message": "Все данные для этих {count} сборок будут удалены навсегда, в том числе миры, настройки и весь установленный контент."
   },
+  "app.instance.confirm-delete.bulk-delete-button": {
+    "message": "Удалить {count} сборок"
+  },
+  "app.instance.confirm-delete.bulk-header": {
+    "message": "Удалить {count} сборок"
+  },
   "app.instance.confirm-delete.delete-button": {
     "message": "Удалить сборку"
   },
@@ -1153,6 +769,24 @@
   },
   "app.instance.content.managed-content.shared-header": {
     "message": "Совместный контент"
+  },
+  "app.instance.duplicate-modal.duplicate": {
+    "message": "Создать копию"
+  },
+  "app.instance.duplicate-modal.header": {
+    "message": "Создание копии"
+  },
+  "app.instance.duplicate-modal.icon.customize": {
+    "message": "Изменить"
+  },
+  "app.instance.duplicate-modal.icon.randomize": {
+    "message": "Случайная"
+  },
+  "app.instance.duplicate-modal.icon.upload": {
+    "message": "Файл"
+  },
+  "app.instance.duplicate-modal.name.label": {
+    "message": "Название"
   },
   "app.instance.modpack-already-installed.body": {
     "message": "Выбранное содержимое уже установлено в сборке <bold>{instanceName}</bold>. Создать копию?"
@@ -1178,6 +812,9 @@
   "app.instance.mods.project-was-added": {
     "message": "«{name}» добавлен"
   },
+	"app.instance.mods.projects-were-added": {
+		"message": "Добавлено проектов: {count}"
+	},
   "app.instance.mods.share-text": {
     "message": "Что в моей сборке:"
   },
@@ -1220,6 +857,9 @@
   "app.instance.share.invite-modal.heading": {
     "message": "Доступ к {name}"
   },
+	"app.instance.share.invite-modal.user-limit-reached": {
+		"message": "Достигнут лимит участников этой сборки: {limit}."
+	},
   "app.instance.share.limit-reached.heading": {
     "message": "Достигнут лимит совместных сборок"
   },
@@ -1679,6 +1319,9 @@
   "app.library.instance.action.remove-from-group": {
     "message": "Удалить из группы"
   },
+  "app.library.instance.action.settings": {
+    "message": "Настройки"
+  },
   "app.library.instance.action.show-in-library": {
     "message": "Показать в библиотеке"
   },
@@ -1745,6 +1388,15 @@
   "app.library.instance.stop": {
     "message": "Остановить"
   },
+  "app.library.leave-shared-instance.modal.admonition-body": {
+    "message": "{count, plural, one {Вы потеряете доступ к этой совместной сборке, и она будет удалена из вашей библиотеки. Чтобы присоединиться к ней снова, вам потребуется новое приглашение.} other {Вы потеряете доступ к этим совместным сборкам, и они будут удалены из вашей библиотеки. Чтобы присоединиться к ним снова, вам потребуется новое приглашение.}}"
+  },
+  "app.library.leave-shared-instance.modal.admonition-header": {
+    "message": "{count, plural, one {Выход из совместной сборки} other {Выход из # совместных сборок}}"
+  },
+  "app.library.leave-shared-instance.modal.header": {
+    "message": "{count, plural, one {Покинуть совместную сборку} other {Покинуть # совместных сборок}}"
+  },
   "app.library.search.no-results.title": {
     "message": "Нет сборок по вашему запросу."
   },
@@ -1793,8 +1445,17 @@
   "app.library.title": {
     "message": "Библиотека"
   },
+  "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
+    "message": "{unpublishCount, plural, one {# совместная сборка будет удалена с серверов Modrinth, а её пользователи} other {# совместной сборки будут удалены с серверов Modrinth, а их пользователи}} перестанут получать изменения. {leaveCount, plural, one {Вы потеряете доступ к другой совместной сборке и вам потребуется новое приглашение для повторного присоединения.} other {Вы потеряете доступ к другим # совместным сборкам и потребуется будет новое приглашение для повторного присоединения.}} Все они удалятся из вашей библиотеки."
+  },
   "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
     "message": "Закрытие доступа и выход из совместных сборок"
+  },
+  "app.library.unpublish-and-leave-shared-instances.modal.header": {
+    "message": "Снять с публикации и покинуть {count} совместных сборок"
+  },
+  "app.library.unpublish-shared-instance.modal.admonition-body": {
+    "message": "{count, plural, =1 {Совместная сборка будет удалена с серверов Modrinth. Её пользователи перестанут получать обновления, и она будет удалена из вашей библиотеки.} other {Совместные сборки будут удалены с серверов Modrinth. Их пользователи перестанут получать обновления, и она будет удалена из вашей библиотеки.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "Закрытие доступа к {count, plural, =1 {совместной сборке} one {# совместной сборке} other {# совместным сборкам}}"
@@ -1870,6 +1531,9 @@
   },
   "app.modal.install-to-play.reviewed-files": {
     "message": "Файлы не c Modrinth не проверяются."
+  },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "Установить в песочнице"
   },
   "app.modal.install-to-play.shared-instance": {
     "message": "Сборка"
@@ -2212,6 +1876,9 @@
   },
   "app.server-sharing-update.notification.dismiss": {
     "message": "Закрыть"
+  },
+  "app.server-sharing-update.notification.purchase-description": {
+    "message": "Получите сервер и пригласите друзей поиграть с управляемой им сборкой."
   },
   "app.server-sharing-update.notification.view-update": {
     "message": "Подробнее"
@@ -2879,6 +2546,9 @@
   "app.settings.game-options.setting.hostile-volume.label": {
     "message": "Враждебные мобы"
   },
+  "app.settings.game-options.setting.improved-fog.label": {
+    "message": "Улучшенный туман"
+  },
   "app.settings.game-options.setting.improved-transparency.label": {
     "message": "Улучшенная прозрачность"
   },
@@ -3053,6 +2723,9 @@
   "app.settings.game-options.setting.key-quick-actions.label": {
     "message": "Быстрые действия"
   },
+  "app.settings.game-options.setting.key-repeat-recipe-or-trade.label": {
+    "message": "Повторить рецепт/сделку"
+  },
   "app.settings.game-options.setting.key-right.label": {
     "message": "Вправо"
   },
@@ -3175,6 +2848,9 @@
   },
   "app.settings.game-options.setting.players-volume.label": {
     "message": "Игроки"
+  },
+  "app.settings.game-options.setting.prefer-dxgi-present.label": {
+    "message": "Отображение DXGI"
   },
   "app.settings.game-options.setting.prioritize-chunk-updates.label": {
     "message": "Сборка чанков"
@@ -3329,6 +3005,21 @@
   "app.settings.privacy.telemetry.description": {
     "message": "Modrinth собирает анонимные данные об использовании для персонализации и улучшения сервиса. Отключите этот параметр, чтобы отказаться от сбора данных."
   },
+  "app.settings.privacy.telemetry.enable.title": {
+    "message": "Включить телеметрию"
+  },
+  "app.settings.privacy.telemetry.installation-id.description": {
+    "message": "ID установки — случайный идентификатор для данной копии Modrinth App. Он не связан с именем, почтой или аккаунтом."
+  },
+  "app.settings.privacy.telemetry.installation-id.title": {
+    "message": "ID установки"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id": {
+    "message": "Сбросить ID установки"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+    "message": "Сброс ID установки"
+  },
   "app.settings.privacy.telemetry.title": {
     "message": "Телеметрия"
   },
@@ -3380,8 +3071,14 @@
   "app.settings.resource-management.app-directory.modal.current": {
     "message": "Текущий"
   },
+  "app.settings.resource-management.app-directory.modal.drive-root": {
+    "message": "Выберите папку, а не корень диска, чтобы файлы не потерялись."
+  },
   "app.settings.resource-management.app-directory.modal.header": {
     "message": "Сменить каталог приложения"
+  },
+  "app.settings.resource-management.app-directory.modal.instances-running": {
+    "message": "Закройте все запущенные сборки перед изменением каталога."
   },
   "app.settings.resource-management.app-directory.modal.more-options": {
     "message": "Другие варианты перемещения"
@@ -3496,6 +3193,93 @@
   },
   "app.settings.resource-management.store.unused.label": {
     "message": "Лишний"
+  },
+  "app.settings.sandbox.description": {
+    "message": "Запустите сборку в песочнице для ограничения доступа модов."
+  },
+  "app.settings.sandbox.disable.confirm": {
+    "message": "Отключить песочницу"
+  },
+  "app.settings.sandbox.disable.description": {
+    "message": "Если кто-то или мод просит отключить песочницу, это может быть попытка получить ваши данные. Перед отключением убедитесь, что понимаете риски ниже."
+  },
+  "app.settings.sandbox.disable.header": {
+    "message": "Отключить песочницу?"
+  },
+  "app.settings.sandbox.disable.help": {
+    "message": "По вопросам <support>обращайтесь в поддержку</support> или прочитайте <article>справочную статью</article>."
+  },
+  "app.settings.sandbox.disable.risk.account.description": {
+    "message": "Кто-то может получить доступ к аккаунту, притворяться вами или заблокировать доступ."
+  },
+  "app.settings.sandbox.disable.risk.account.title": {
+    "message": "Украсть аккаунт Minecraft"
+  },
+  "app.settings.sandbox.disable.risk.files.description": {
+    "message": "Ваши документы, фото и другие файлы будут украдены или стёрты."
+  },
+  "app.settings.sandbox.disable.risk.files.title": {
+    "message": "Читать, изменять или удалять файлы"
+  },
+  "app.settings.sandbox.disable.risk.passwords.description": {
+    "message": "Ваш Discord, пароли в браузере и банковские данные будут украдены."
+  },
+  "app.settings.sandbox.disable.risk.passwords.title": {
+    "message": "Украсть пароли и логины"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "Вредоносный мод может:"
+  },
+  "app.settings.sandbox.documents": {
+    "message": "Чтение папки документов"
+  },
+  "app.settings.sandbox.documents.description": {
+    "message": "Позволяет модам читать файлы из папки «Документы»."
+  },
+  "app.settings.sandbox.downloads": {
+    "message": "Чтение папки загрузок"
+  },
+  "app.settings.sandbox.downloads.description": {
+    "message": "Позволяет модам читать файлы из папки «Загрузки»."
+  },
+  "app.settings.sandbox.folders": {
+    "message": "Доступ к другим папкам"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "Добавить"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "Выбрать папку"
+  },
+  "app.settings.sandbox.folders.description": {
+    "message": "Позволяет модам читать и изменять выбранные файлы. Добавляйте только те папки, к которым нестрашно предоставить доступ."
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "Путь к папке..."
+  },
+  "app.settings.sandbox.info": {
+    "message": "Песочница изолирует Minecraft, ограничивая модам доступ системными файлами, .minecraft и разрешённым ниже. Некоторые моды могут не работать из-за ограничений доступа песочницы. <link>Подробнее</link>"
+  },
+  "app.settings.sandbox.instance.description": {
+    "message": "Запустить сборку в песочнице для ограничения доступа модов."
+  },
+  "app.settings.sandbox.instance.title": {
+    "message": "Сборка песочницы"
+  },
+  "app.settings.sandbox.network": {
+    "message": "Доступ к сети"
+  },
+  "app.settings.sandbox.network.description": {
+    "message": "Позволяет подключаться к интернету, серверам и онлайн-сервисам."
+  },
+  "app.settings.sandbox.settings-title": {
+    "message": "Настройки песочницы"
+  },
+  "app.settings.sandbox.title": {
+    "message": "Сборки в песочнице"
+  },
+  "app.settings.sandbox.unavailable": {
+    "message": "Изоляция недоступна на этой системе, поэтому сборки, которым требуется песочница, не запустятся: {reason}"
   },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Предустановки игры"
@@ -3752,6 +3536,9 @@
   "app.settings.tabs.resources": {
     "message": "Ресурсы"
   },
+  "app.settings.tabs.sandbox": {
+    "message": "Изоляция"
+  },
   "app.settings.tabs.syncing": {
     "message": "Синхронизация"
   },
@@ -3766,24 +3553,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Очистить кеш приложения?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Скопировано"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Скопировать рекламные данные"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Заметили неприемлемую или оскорбительную рекламу? Скопируйте её данные, пока она показывается, и отправьте в <support>поддержку Modrinth</support>. Мы проверим и удалим её."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Дождитесь загрузки рекламы и попробуйте снова."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Реклама не найдена"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Пожаловаться на рекламу"
   },
   "app.shared-instance-publish.preparing": {
     "message": "Подготовка изменений..."
@@ -4160,6 +3929,345 @@
   "app.world.world-item.players-online": {
     "message": "{count} в игре"
   },
+  "astralrinth.app.launcher-update-modal.error.close-action": {
+    "message": "Закрыть"
+  },
+  "astralrinth.app.launcher-update-modal.error.description": {
+    "message": "AstralRinth не удалось скачать файл обновления с сервера."
+  },
+  "astralrinth.app.launcher-update-modal.error.header": {
+    "message": "Не удалось скачать обновление"
+  },
+  "astralrinth.app.launcher-update-modal.error.help-link": {
+    "message": "релизы репозитория AstralRinth"
+  },
+  "astralrinth.app.launcher-update-modal.error.help-suffix": {
+    "message": "если там доступен более новый релиз."
+  },
+  "astralrinth.app.launcher-update-modal.error.help-text": {
+    "message": "Вы можете скачать его вручную из"
+  },
+  "astralrinth.app.launcher-update-modal.error.local-version": {
+    "message": "Локальная версия AstralRinth:"
+  },
+  "astralrinth.app.launcher-update-modal.error.title": {
+    "message": "Не удалось скачать файл"
+  },
+  "astralrinth.app.launcher-update-modal.update.cancel-action": {
+    "message": "Отмена"
+  },
+  "astralrinth.app.launcher-update-modal.update.description": {
+    "message": "Ваш лаунчер не совпадает с актуальным релизом от Xorison Development. Рекомендуем обновиться сейчас."
+  },
+  "astralrinth.app.launcher-update-modal.update.download-action": {
+    "message": "Скачать обновление"
+  },
+  "astralrinth.app.launcher-update-modal.update.header": {
+    "message": "Обновление лаунчера AstralRinth"
+  },
+  "astralrinth.app.launcher-update-modal.update.installed-version": {
+    "message": "💾 Установленная и запущенная версия:"
+  },
+  "astralrinth.app.launcher-update-modal.update.installer-description": {
+    "message": "Выберите пакет установщика, с которым хотите продолжить."
+  },
+  "astralrinth.app.launcher-update-modal.update.installer-title": {
+    "message": "Тип установщика"
+  },
+  "astralrinth.app.launcher-update-modal.update.latest-release-tag": {
+    "message": "☁️ Тег последнего релиза:"
+  },
+  "astralrinth.app.launcher-update-modal.update.latest-release-title": {
+    "message": "☁️ Название последнего релиза:"
+  },
+  "astralrinth.app.launcher-update-modal.update.notice-lead": {
+    "message": "Перед установкой обновления сохраните работу, закройте все запущенные экземпляры лаунчера и сделайте резервную копию его данных."
+  },
+  "astralrinth.app.launcher-update-modal.update.notice-macos": {
+    "message": "На macOS важные данные могут находиться в"
+  },
+  "astralrinth.app.launcher-update-modal.update.notice-outro": {
+    "message": "Чтобы избежать потери данных, сохраните резервную копию в безопасном месте перед продолжением."
+  },
+  "astralrinth.app.launcher-update-modal.update.notice-title": {
+    "message": "⚠️ Перед продолжением"
+  },
+  "astralrinth.app.launcher-update-modal.update.notice-windows": {
+    "message": "На Windows важные данные могут находиться в"
+  },
+  "astralrinth.app.launcher-update-modal.update.repository-link": {
+    "message": "Открыть репозиторий проекта"
+  },
+  "astralrinth.app.launcher-update-modal.update.select-installer": {
+    "message": "Выберите установщик"
+  },
+  "astralrinth.app.launcher-update-modal.update.title": {
+    "message": "Доступна новая версия лаунчера AstralRinth."
+  },
+  "astralrinth.app.launcher-update.available.action": {
+    "message": "Посмотреть обновление"
+  },
+  "astralrinth.app.launcher-update.available.text": {
+    "message": "Новая версия AstralRinth уже доступна для загрузки."
+  },
+  "astralrinth.app.launcher-update.available.title": {
+    "message": "Доступно обновление лаунчера"
+  },
+  "astralrinth.app.launcher-update.fetch-unavailable.text": {
+    "message": "Не удалось проверить коммит сборки лаунчера, поэтому наличие обновлений проверить нельзя."
+  },
+  "astralrinth.app.launcher-update.fetch-unavailable.title": {
+    "message": "Не удалось получить информацию об обновлении"
+  },
+  "astralrinth.app.minecraft-account.error.input-offline.description": {
+    "message": "Произошла ошибка при добавлении офлайн-аккаунта. Пожалуйста, выполните рекомендации ниже."
+  },
+  "astralrinth.app.minecraft-account.error.input-offline.format-hint": {
+    "message": "Убедитесь, что имя соответствует требуемому формату `{nameExp}`"
+  },
+  "astralrinth.app.minecraft-account.error.input-offline.header": {
+    "message": "Ошибка во время ввода данных для офлайн-аккаунта"
+  },
+  "astralrinth.app.minecraft-account.error.input-offline.length-hint": {
+    "message": "Имя игрока должно содержать не менее {min} и не более {max} символов."
+  },
+  "astralrinth.app.minecraft-account.error.input-offline.name-hint": {
+    "message": "Проверьте, что имя игрока введено корректно."
+  },
+  "astralrinth.app.minecraft-account.error.retry-action": {
+    "message": "Повторить"
+  },
+  "astralrinth.app.minecraft-account.error.unexpected.description": {
+    "message": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте позже."
+  },
+  "astralrinth.app.minecraft-account.error.unexpected.header": {
+    "message": "Произошла непредвиденная ошибка"
+  },
+  "astralrinth.app.minecraft-account.input.auth.description": {
+    "message": "Выберите способ входа или игры."
+  },
+  "astralrinth.app.minecraft-account.input.auth.external-description": {
+    "message": "Аккаунт для серверов с поддержкой {providerName}."
+  },
+  "astralrinth.app.minecraft-account.input.auth.header": {
+    "message": "Добавить аккаунт Minecraft"
+  },
+  "astralrinth.app.minecraft-account.input.auth.microsoft-description": {
+    "message": "Официальный аккаунт с Minecraft: Java Edition."
+  },
+  "astralrinth.app.minecraft-account.input.auth.offline-description": {
+    "message": "Локальный профиль без токенов авторизации."
+  },
+  "astralrinth.app.minecraft-account.input.auth.offline-label": {
+    "message": "Офлайн"
+  },
+  "astralrinth.app.minecraft-account.input.login-action": {
+    "message": "Войти"
+  },
+  "astralrinth.app.minecraft-account.input.offline.header": {
+    "message": "Добавить новый офлайн-аккаунт"
+  },
+  "astralrinth.app.minecraft-account.input.offline.name.label": {
+    "message": "Введите имя игрока"
+  },
+  "astralrinth.app.minecraft-account.input.offline.name.placeholder": {
+    "message": "Введите имя игрока..."
+  },
+	"astralrinth.app.news.empty": {
+		"message": "Новостей AstralRinth пока нет."
+	},
+	"astralrinth.app.news.error": {
+		"message": "Не удалось загрузить новости AstralRinth."
+	},
+	"astralrinth.app.news.loading": {
+		"message": "Загрузка новостей AstralRinth…"
+	},
+	"astralrinth.app.news.new": {
+		"message": "Новое"
+	},
+	"astralrinth.app.news.open-article": {
+		"message": "Перейти"
+	},
+	"astralrinth.app.news.rate-limited": {
+		"message": "Слишком много запросов."
+	},
+	"astralrinth.app.news.recent-available": {
+		"message": "Есть свежие новости"
+	},
+	"astralrinth.app.news.title": {
+		"message": "Новости AstralRinth"
+	},
+  "astralrinth.app.settings.external-auth-libraries.description": {
+    "message": "Выберите и установите библиотеку аутентификации, которая используется при запуске Minecraft с внешним профилем игрока."
+  },
+  "astralrinth.app.settings.external-auth-libraries.install-selected": {
+    "message": "Установить"
+  },
+  "astralrinth.app.settings.external-auth-libraries.installed": {
+    "message": "{providerName}: библиотека {version} установлена"
+  },
+  "astralrinth.app.settings.external-auth-libraries.installing": {
+    "message": "Установка..."
+  },
+  "astralrinth.app.settings.external-auth-libraries.load-failed": {
+    "message": "Не удалось загрузить библиотеки аутентификации: {error}"
+  },
+  "astralrinth.app.settings.external-auth-libraries.loading": {
+    "message": "Загрузка доступных версий библиотек..."
+  },
+  "astralrinth.app.settings.external-auth-libraries.local-only": {
+    "message": "Сервер недоступен, поэтому отображаются только локально установленные версии."
+  },
+  "astralrinth.app.settings.external-auth-libraries.no-versions": {
+    "message": "Совместимые версии библиотеки не найдены."
+  },
+  "astralrinth.app.settings.external-auth-libraries.not-selected": {
+    "message": "Не выбрана"
+  },
+  "astralrinth.app.settings.external-auth-libraries.reinstall": {
+    "message": "Переустановить"
+  },
+  "astralrinth.app.settings.external-auth-libraries.request-server": {
+    "message": "Обновить"
+  },
+  "astralrinth.app.settings.external-auth-libraries.requesting-server": {
+    "message": "Запрос данных..."
+  },
+  "astralrinth.app.settings.external-auth-libraries.retry": {
+    "message": "Повторить"
+  },
+  "astralrinth.app.settings.external-auth-libraries.selected-version": {
+    "message": "Выбранная версия"
+  },
+  "astralrinth.app.settings.external-auth-libraries.title": {
+    "message": "Библиотеки аутентификации"
+  },
+  "astralrinth.app.settings.external-auth-libraries.version": {
+    "message": "Версия"
+  },
+  "astralrinth.app.settings.sidebar.label.astralrinth": {
+    "message": "AstralRinth"
+  },
+  "astralrinth.app.settings.tabs.external-auth-libraries": {
+    "message": "Библиотеки аутентификации"
+  },
+  "astralrinth.app.settings.tabs.updates": {
+    "message": "Обновления"
+  },
+  "astralrinth.app.settings.tabs.visual": {
+    "message": "Визуальные настройки"
+  },
+  "astralrinth.app.settings.update-installing": {
+    "message": "Установка обновления..."
+  },
+  "astralrinth.app.settings.updates-installed": {
+    "message": "Обновления уже установлены"
+  },
+  "astralrinth.app.settings.updates.analytics.description": {
+    "message": "Статистика релиза и распространения от поставщика обновлений."
+  },
+  "astralrinth.app.settings.updates.analytics.title": {
+    "message": "Аналитика"
+  },
+  "astralrinth.app.settings.updates.api-url": {
+    "message": "URL API поставщика обновлений"
+  },
+	"astralrinth.app.settings.updates.app-commit": {
+		"message": "Коммит"
+	},
+	"astralrinth.app.settings.updates.arch": {
+		"message": "Архитектура"
+	},
+  "astralrinth.app.settings.updates.description": {
+    "message": "Просматривайте канал релизов AstralRinth, состояние распространения и диагностику провайдера обновлений."
+  },
+  "astralrinth.app.settings.updates.downloadable-files": {
+    "message": "Файлы для загрузки"
+  },
+  "astralrinth.app.settings.updates.http-status": {
+    "message": "Статус HTTP"
+  },
+  "astralrinth.app.settings.updates.latest-release-tag": {
+    "message": "Последний тэг релиза"
+  },
+  "astralrinth.app.settings.updates.latest-update-title": {
+    "message": "Последний заголовок обновления"
+  },
+	"astralrinth.app.settings.updates.libraries-api-url": {
+		"message": "URL API поставщика библиотек"
+	},
+  "astralrinth.app.settings.updates.no-update-information": {
+    "message": "Информация об обновлении недоступна."
+  },
+	"astralrinth.app.settings.updates.os": {
+		"message": "Операционная система"
+	},
+	"astralrinth.app.settings.updates.system-information-unavailable": {
+		"message": "Системная информация недоступна."
+	},
+  "astralrinth.app.settings.updates.title": {
+    "message": "Обновления"
+  },
+  "astralrinth.app.settings.updates.total-downloads": {
+    "message": "Всего скачиваний продукта"
+  },
+  "astralrinth.app.settings.view-update-info": {
+    "message": "Посмотреть информацию об обновлении"
+  },
+  "astralrinth.app.settings.visual.description": {
+    "message": "Настройте визуальные эффекты AstralRinth, не изменяя выбранную тему."
+  },
+	"astralrinth.app.settings.visual.glass-level.matte": {
+		"message": "Матовый"
+	},
+	"astralrinth.app.settings.visual.glass-level.standard": {
+		"message": "Стандартный"
+	},
+	"astralrinth.app.settings.visual.glass-level.title": {
+		"message": "Уровень стекла"
+	},
+	"astralrinth.app.settings.visual.glass-level.transparent": {
+		"message": "Прозрачный"
+	},
+  "astralrinth.app.settings.visual.liquid-glass.description": {
+    "message": "Используйте полупрозрачные поверхности, размытие и многослойную глубину интерфейса. Отключите эту настройку, если эффекты влияют на производительность или читаемость."
+  },
+  "astralrinth.app.settings.visual.liquid-glass.title": {
+    "message": "Liquid Glass"
+  },
+  "astralrinth.app.settings.visual.note": {
+    "message": "Liquid Glass — визуальное переопределение AstralRinth. Выбранная цветовая тема и взаимодействие с приложением остаются без изменений."
+  },
+  "astralrinth.app.settings.visual.title": {
+    "message": "Визуальные настройки"
+  },
+  "astralrinth.app.skins.sign-in-methods.button": {
+    "message": "Способы входа"
+  },
+	"astralrinth.app.skins.sign-in.description": {
+		"message": "Выберите способ входа, чтобы добавить свой аккаунт Minecraft."
+	},
+	"astralrinth.app.skins.sign-in.title": {
+		"message": "Войдите в аккаунт, чтобы управлять скинами"
+	},
+  "astralrinth.app.skins.unsupported-account.description": {
+    "message": "Управление скинами доступно только для учётных записей Microsoft. Вернитесь на главную страницу и выберите или добавьте учётную запись Microsoft, чтобы продолжить."
+  },
+  "astralrinth.app.skins.unsupported-account.external.action": {
+    "message": "Управлять скином на {providerName}"
+  },
+  "astralrinth.app.skins.unsupported-account.external.description": {
+    "message": "Вы вошли через учётную запись {providerName}. Загрузить, выбрать или изменить скин можно прямо на сайте провайдера."
+  },
+  "astralrinth.app.skins.unsupported-account.external.title": {
+    "message": "Управление скином {providerName}"
+  },
+  "astralrinth.app.skins.unsupported-account.return-home": {
+    "message": "Вернуться на главную"
+  },
+  "astralrinth.app.skins.unsupported-account.title": {
+    "message": "Требуется учётная запись Microsoft"
+  },
   "content.shared-instance.change-version-body": {
     "message": "Изменение версии меняет только локальную копию. Будущие обновления совместной сборки могут восстановить или изменить её снова."
   },
@@ -4283,11 +4391,17 @@
   "installation-settings.relink-shared-instance.button": {
     "message": "Повторно связать совместную сборку"
   },
+  "installation-settings.relink-shared-instance.description": {
+    "message": "Переподключите к совместной сборке эту отвязанную от неё сборку через ссылку или ID."
+  },
   "installation-settings.relink-shared-instance.modal.already-linked": {
     "message": "Сборка «{name}» уже связана с совместной сборкой."
   },
   "installation-settings.relink-shared-instance.modal.blocked-header": {
     "message": "Сборку невозможно повторно связать"
+  },
+  "installation-settings.relink-shared-instance.modal.confirm-body": {
+    "message": "Эта сборка снова становится источником совместной. Участники получат изменения после публикации обновления."
   },
   "installation-settings.relink-shared-instance.modal.description": {
     "message": "Переподключите эту сборку к вашей совместной сборке."
@@ -4304,8 +4418,14 @@
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
     "message": "https://modrinth.com/share/..."
   },
+  "installation-settings.relink-shared-instance.modal.mismatch-body": {
+    "message": "Эта сборка использует {localLoader} {localGameVersion}, но совместная — {loader} {gameVersion}. Следующая публикация изменит совместную сборку в соответствии с этой сборкой."
+  },
   "installation-settings.relink-shared-instance.modal.mismatch-header": {
     "message": "Другая версия игры или загрузчик"
+  },
+  "installation-settings.relink-shared-instance.modal.not-owner": {
+    "message": "Повторно связать совместную сборку может только владелец. Переустановите её из библиотеки, чтобы получать изменения."
   },
   "installation-settings.relink-shared-instance.modal.relink-button": {
     "message": "Повторно связать"
@@ -4439,27 +4559,27 @@
   "instance.server-modal.resource-pack": {
     "message": "Набор ресурсов"
   },
-	"instance.settings.defaults.open-app-settings": {
-		"message": "Настроить значения по умолчанию"
-	},
-  "instance.settings.reset-setting-to-default": {
-    "message": "Сбросить «{setting}»"
-  },
-  "instance.settings.reset-to-default": {
-    "message": "Сбросить"
-  },
-  "instance.settings.sidebar.label.game": {
-    "message": "Игра"
-  },
-  "instance.settings.sidebar.label.instance": {
-    "message": "Сборка"
-  },
 	"instance.settings.sidebar.label.game": {
 		"message": "Игра"
 	},
 	"instance.settings.sidebar.label.instance": {
 		"message": "Сборка"
 	},
+  "instance.settings.source.app-settings": {
+    "message": "Настройки"
+  },
+  "instance.settings.source.customize": {
+    "message": "Изменить"
+  },
+  "instance.settings.source.reset-to-defaults": {
+    "message": "Сбросить"
+  },
+  "instance.settings.source.using-app-defaults": {
+    "message": "Используются настройки по умолчанию из приложения."
+  },
+  "instance.settings.source.using-custom": {
+    "message": "Используются свои настройки в сборке"
+  },
   "instance.settings.synced-options.data-override": {
     "message": "Отключить это переопределение для редактирования синхронизированных данных."
   },
@@ -4580,9 +4700,6 @@
   "instance.settings.tabs.general.update-channel.select": {
     "message": "Выберите канал обновления"
   },
-	"instance.settings.tabs.hooks.default-settings-description": {
-		"message": "Сборка использует команды запуска по умолчанию, если вы не переопределите их здесь."
-	},
 	"instance.settings.tabs.hooks.label": {
 		"message": "Команды запуска"
 	},
@@ -4603,6 +4720,9 @@
   },
   "instance.settings.tabs.hooks.pre-launch.enter": {
     "message": "Введите команду перед запуском..."
+  },
+  "instance.settings.tabs.hooks.settings-heading": {
+    "message": "Настройки команд запуска"
   },
   "instance.settings.tabs.hooks.variables.description": {
     "message": "Команды выполняются в рабочем каталоге сборки. Переменные:"
@@ -4643,9 +4763,6 @@
   "instance.settings.tabs.installation.locked": {
     "message": "Параметры установки недоступны, пока сборка заблокирована."
   },
-	"instance.settings.tabs.java.default-settings-description": {
-		"message": "Сборка использует настройки Java и памяти по умолчанию, если вы не переопределите их здесь."
-	},
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Введите переменные среды..."
   },
@@ -4676,6 +4793,15 @@
 	"instance.settings.tabs.java.recommended-java-version": {
 		"message": "Для версии Minecraft этой сборки рекомендуется Java {version}."
 	},
+  "instance.settings.tabs.java.settings-heading": {
+    "message": "Настройки Java и памяти"
+  },
+  "instance.settings.tabs.sandbox": {
+    "message": "Изоляция"
+  },
+  "instance.settings.tabs.sandbox.settings-heading": {
+    "message": "Настройки изоляции"
+  },
   "instance.settings.tabs.sharing": {
     "message": "Доступ"
   },
@@ -4705,6 +4831,9 @@
   },
   "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
     "message": "Синхронизация настроек игры отключена в настройках приложения."
+  },
+  "instance.settings.tabs.synced-options.heading": {
+    "message": "Глобальные настройки"
   },
   "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
     "message": "Заменённые инструменты будут сохранены в резервной копии."
@@ -4739,9 +4868,6 @@
 	"instance.settings.tabs.syncing": {
 		"message": "Синхронизация"
 	},
-	"instance.settings.tabs.window.default-settings-description": {
-		"message": "Сборка использует настройки окна по умолчанию, если вы не переопределите их здесь."
-	},
   "instance.settings.tabs.window.fullscreen": {
     "message": "Полноэкранный режим"
   },
@@ -4760,6 +4886,9 @@
 	"instance.settings.tabs.window.label": {
 		"message": "Окно"
 	},
+  "instance.settings.tabs.window.settings-heading": {
+    "message": "Настройки окна"
+  },
   "instance.settings.tabs.window.width": {
     "message": "Ширина"
   },
@@ -4840,6 +4969,9 @@
   },
   "instance.shared-instance.unavailable.access-revoked-text": {
     "message": "Доступ к сборке отозван. Сборка всё ещё доступна, но она не будет связана и не будет обновляться."
+  },
+  "instance.shared-instance.unavailable.locked-owner-text": {
+    "message": "Совместная сборка заблокирована модерацией Modrinth. Вы больше не можете отправлять изменения и повторно делиться сборкой."
   },
   "instance.shared-instance.unavailable.locked-owner-title": {
     "message": "Сборка больше не может быть совместной"

@@ -20,8 +20,8 @@
   "app.action-bar.install.dismiss": {
     "message": "Zavřít"
   },
-  "app.action-bar.install.open-instance": {
-    "message": "Otevřít instanci"
+  "app.action-bar.install.inspect-details": {
+    "message": "Zkontrolovat podrobnosti"
   },
   "app.action-bar.install.retry": {
     "message": "Zkusit znovu"
@@ -281,9 +281,6 @@
   "app.browse.server-instance-content-warning": {
     "message": "Přidání kontentu vás může preventovat od připojení tohoto serveru. Všechen kontent který přidáte bude odstraněn, když se kontent serveru aktualizuje."
   },
-  "app.browse.server.installing": {
-    "message": "Instalování"
-  },
   "app.content-install.no-compatible-versions": {
     "message": "Žádné dostupné verze se neshodují s {compatibilityLabel}. Vyberte verzi, kterou chcete přesto nainstalovat. Závislosti nebudou nainstalovány automaticky."
   },
@@ -329,9 +326,6 @@
   "app.download-manager.canceling": {
     "message": "Rušení instalace..."
   },
-  "app.download-manager.clear-all": {
-    "message": "Odstranit vše"
-  },
   "app.download-manager.clear-completed": {
     "message": "Odstranit všechny hotové úkoly"
   },
@@ -361,9 +355,6 @@
   },
   "app.download-manager.modpack-installation": {
     "message": "Instalace Modpacku"
-  },
-  "app.download-manager.new-instance": {
-    "message": "Nová instance"
   },
   "app.download-manager.no-tasks": {
     "message": "Žádné úkoly"
@@ -395,6 +386,12 @@
   "app.download-manager.title": {
     "message": "Správce stahování"
   },
+  "app.error.copied-debug-info": {
+    "message": "Zkopírováno"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "Zkontrolovat ladicí informace"
+  },
   "app.error.state-init.open-backups-folder": {
     "message": "Otevřít složku zaloh"
   },
@@ -418,9 +415,6 @@
   },
   "app.export-modal.modpack-name-placeholder": {
     "message": "Název modpacku"
-  },
-  "app.export-modal.version-number-label": {
-    "message": "Číslo verze"
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
@@ -461,9 +455,6 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "Zobrazit selektor skinu v postranním panelu"
   },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "Zobrazit kartu Světy v instancích"
-  },
   "app.features-settings.sidebar.title": {
     "message": "Postranní panel"
   },
@@ -500,17 +491,11 @@
   "app.home.jump-back-in.never-played": {
     "message": "Nehráno"
   },
-  "app.home.jump-back-in.new-instance": {
-    "message": "Nová instance"
-  },
   "app.home.jump-back-in.resize": {
     "message": "Přetažením změnte velikost"
   },
   "app.home.jump-back-in.title": {
     "message": "Nedávno hrané"
-  },
-  "app.home.jump-back-in.view-instance": {
-    "message": "Zobrazit instanci"
   },
   "app.hosting.update-required.description": {
     "message": "Musíte aktualizovat Modrinth Hosting přes Modrinth App"
@@ -578,17 +563,8 @@
   "app.install.phase.running_loader_processors": {
     "message": "Spuštění loader procesů"
   },
-  "app.instance.action.add-content": {
-    "message": "Přidat obsah"
-  },
-  "app.instance.action.copy-path": {
-    "message": "Zkopírovat cestu"
-  },
   "app.instance.action.edit": {
     "message": "Upravit"
-  },
-  "app.instance.action.open-folder": {
-    "message": "Otevřít složku"
   },
   "app.instance.action.play": {
     "message": "Hrát"
@@ -716,6 +692,24 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "Sdílený obsah"
   },
+  "app.instance.duplicate-modal.duplicate": {
+    "message": "Duplikovat"
+  },
+  "app.instance.duplicate-modal.header": {
+    "message": "Duplikovat"
+  },
+  "app.instance.duplicate-modal.icon.customize": {
+    "message": "Přizpůsobit"
+  },
+  "app.instance.duplicate-modal.icon.randomize": {
+    "message": "Náhodné"
+  },
+  "app.instance.duplicate-modal.icon.upload": {
+    "message": "Nahrát"
+  },
+  "app.instance.duplicate-modal.name.label": {
+    "message": "Název"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "Tento modpack je již nainstalovaný v instanci <bold>{instanceName}</bold>. Opravdu ho chceš duplikovat?"
   },
@@ -728,9 +722,6 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "Instance"
   },
-  "app.instance.mods.content-type-project": {
-    "message": "projekt"
-  },
   "app.instance.mods.freeze-content": {
     "message": "Zmrazit verzi"
   },
@@ -742,12 +733,6 @@
   },
   "app.instance.mods.projects-were-added": {
     "message": "{count} projektů bylo přidáno"
-  },
-  "app.instance.mods.share-text": {
-    "message": "Podívejte se na projekty, které používám ve svém modpacku!"
-  },
-  "app.instance.mods.share-title": {
-    "message": "Sdílení obsahu modpacku"
   },
   "app.instance.mods.successfully-uploaded": {
     "message": "Úspěšně nahráno"
@@ -808,9 +793,6 @@
   },
   "app.instance.share.locked.signed-out-heading": {
     "message": "Nejste přihlášeni"
-  },
-  "app.instance.share.locked.switch-account-button": {
-    "message": "Přepnout účet"
   },
   "app.instance.share.locked.wrong-account-heading": {
     "message": "Špatný účet"
@@ -908,9 +890,6 @@
   "app.instance.tab.share": {
     "message": "Sdílet"
   },
-  "app.instance.tab.worlds": {
-    "message": "Světy"
-  },
   "app.instance.worlds.add-server": {
     "message": "Přidat server"
   },
@@ -946,9 +925,6 @@
   },
   "app.instance.worlds.no-worlds-heading": {
     "message": "Nejsou přidané žádné servery nebo světy"
-  },
-  "app.instance.worlds.refreshing": {
-    "message": "Načítá se..."
   },
   "app.instance.worlds.remove-server-modal.remove-button": {
     "message": "Odebrat server"
@@ -1004,38 +980,50 @@
   "app.java-selector.browse": {
     "message": "Procházet"
   },
+  "app.java-selector.copy-failed-title": {
+    "message": "Kopírování cesty se nezdařilo"
+  },
+  "app.java-selector.copy-path": {
+    "message": "Zkopírovat cestu"
+  },
   "app.java-selector.detect": {
     "message": "Detekovat"
+  },
+  "app.java-selector.edit-path": {
+    "message": "Upravit cestu"
+  },
+  "app.java-selector.install-java": {
+    "message": "Instalovat Javu {version}"
   },
   "app.java-selector.installing": {
     "message": "Instalování..."
   },
+  "app.java-selector.invalid": {
+    "message": "Neplatné"
+  },
+  "app.java-selector.more-options": {
+    "message": "Další možnosti Javy"
+  },
+  "app.java-selector.not-set": {
+    "message": "Není vybrána žádná Java"
+  },
+  "app.java-selector.path-copied-text": {
+    "message": "Cesta k Javě byla zkopírována do vaší schránky."
+  },
+  "app.java-selector.path-copied-title": {
+    "message": "Cesta zkopírována"
+  },
   "app.java-selector.path.placeholder": {
     "message": "/cesta/k/javě"
+  },
+  "app.java-selector.valid": {
+    "message": "Platné"
   },
   "app.library.actions.label": {
     "message": "Akce knihovny"
   },
-  "app.library.context-menu.create-instance": {
-    "message": "Nová instance"
-  },
-  "app.library.filter.add": {
-    "message": "Přidat filtr"
-  },
-  "app.library.filter.clear": {
-    "message": "Vymazat filtry"
-  },
   "app.library.filter.game-version": {
     "message": "Verze hry"
-  },
-  "app.library.filter.install-state": {
-    "message": "Stav instalace"
-  },
-  "app.library.filter.install-state.installed": {
-    "message": "Nainstalováno"
-  },
-  "app.library.filter.install-state.not-installed": {
-    "message": "Nenainstalováno"
   },
   "app.library.filter.instance-type": {
     "message": "Typ instance"
@@ -1048,9 +1036,6 @@
   },
   "app.library.filter.instance-type.server": {
     "message": "Server"
-  },
-  "app.library.filter.label": {
-    "message": "Filtrovat podle"
   },
   "app.library.filter.loader": {
     "message": "Loader"
@@ -1082,20 +1067,11 @@
   "app.library.group-by.instance-type": {
     "message": "Typ instance"
   },
-  "app.library.group-by.label": {
-    "message": "Seskupit podle"
-  },
   "app.library.group-by.loader": {
     "message": "Loader"
   },
-  "app.library.group-by.none": {
-    "message": "Bez seskupení"
-  },
   "app.library.group.actions.label": {
     "message": "Akce skupiny"
-  },
-  "app.library.group.collapse": {
-    "message": "Sbalit skupinu"
   },
   "app.library.group.context-menu.add-to-group": {
     "message": "Přidat do skupiny"
@@ -1106,9 +1082,6 @@
   "app.library.group.create.cancel": {
     "message": "Zrušit"
   },
-  "app.library.group.delete": {
-    "message": "Smazat skupinu"
-  },
   "app.library.group.delete-description": {
     "message": "Instance v této skupině budou odděleny."
   },
@@ -1117,9 +1090,6 @@
   },
   "app.library.group.empty": {
     "message": "Táhněte a pusťte pro přidání instancí."
-  },
-  "app.library.group.expand": {
-    "message": "Rozbalit skupinu"
   },
   "app.library.group.favorites": {
     "message": "Oblíbené"
@@ -1145,12 +1115,6 @@
   "app.library.group.instances-modal.title": {
     "message": "Přidat instance do \"{groupName}\""
   },
-  "app.library.group.move-down": {
-    "message": "Posunout skupinu dolů"
-  },
-  "app.library.group.move-up": {
-    "message": "Posunout skupinu nahoru"
-  },
   "app.library.group.name": {
     "message": "Název skupiny"
   },
@@ -1166,9 +1130,6 @@
   "app.library.group.name-too-long": {
     "message": "Názvy skupin nemůžou být delší než {maxLength} znaků."
   },
-  "app.library.group.new": {
-    "message": "Nová skupina"
-  },
   "app.library.group.no-instances-found": {
     "message": "Nebyly nalezeny žádné instance"
   },
@@ -1178,9 +1139,6 @@
   "app.library.group.search-instance": {
     "message": "Hledat instanci"
   },
-  "app.library.group.ungrouped": {
-    "message": "Bez skupiny"
-  },
   "app.library.group.unknown": {
     "message": "Neznámá skupina"
   },
@@ -1189,9 +1147,6 @@
   },
   "app.library.instance-hidden.title": {
     "message": "Skryté v knihovně"
-  },
-  "app.library.instance.action.add-content": {
-    "message": "Přidat obsah"
   },
   "app.library.instance.action.add-to-favorites": {
     "message": "Přidat do oblíbených"
@@ -1203,7 +1158,7 @@
     "message": "Smazat"
   },
   "app.library.instance.action.duplicate": {
-    "message": "Duplikovat instanci"
+    "message": "Duplikovat"
   },
   "app.library.instance.action.hide-from-library": {
     "message": "Skrýt z knihovny"
@@ -1223,6 +1178,9 @@
   "app.library.instance.action.remove-from-group": {
     "message": "Odebrat ze skupiny"
   },
+  "app.library.instance.action.settings": {
+    "message": "Nastavení"
+  },
   "app.library.instance.action.show-in-library": {
     "message": "Zobrazit v knihovně"
   },
@@ -1234,9 +1192,6 @@
   },
   "app.library.instance.action.unpublish-and-leave": {
     "message": "Zrušit publikování a odejít"
-  },
-  "app.library.instance.action.view-instance": {
-    "message": "Zobrazit instanci"
   },
   "app.library.instance.actions.label": {
     "message": "Akce instance"
@@ -1258,9 +1213,6 @@
   },
   "app.library.instance.loading": {
     "message": "Načítání instance..."
-  },
-  "app.library.instance.new": {
-    "message": "Nová instance"
   },
   "app.library.instance.open-with-name": {
     "message": "Otevřít {name}"
@@ -1301,26 +1253,14 @@
   "app.library.search.no-results.title": {
     "message": "Žádné instance neodpovídají vašemu vyhledávání."
   },
-  "app.library.search.placeholder": {
-    "message": "Vyhledat"
-  },
   "app.library.selection.aria-label": {
     "message": "Vybrané instance"
   },
   "app.library.selection.deleting": {
     "message": "Mazání vybraných instancí"
   },
-  "app.library.selection.new-group": {
-    "message": "Nová skupina"
-  },
-  "app.library.selection.remove-from-group": {
-    "message": "Odebrat ze skupiny"
-  },
   "app.library.selection.removing-shared-instances": {
     "message": "Odstranění vybraných sdílených instancí"
-  },
-  "app.library.selection.selected-count": {
-    "message": "{count} vybráno"
   },
   "app.library.sort.date-created": {
     "message": "Datum vytvoření"
@@ -1333,9 +1273,6 @@
   },
   "app.library.sort.hours-played": {
     "message": "Odehráno hodin"
-  },
-  "app.library.sort.label": {
-    "message": "Třídit podle"
   },
   "app.library.sort.last-played": {
     "message": "Naposledy hráno"
@@ -1436,6 +1373,9 @@
   "app.modal.install-to-play.reviewed-files": {
     "message": "Soubory, které nejsou publikovány na Modrinthu, nejsou kontrolovány."
   },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "Sandbox a instalace"
+  },
   "app.modal.install-to-play.shared-instance": {
     "message": "Sdílená instance"
   },
@@ -1497,7 +1437,7 @@
     "message": "Je vyžadována aktualizace"
   },
   "app.modal.update-to-play.update-required-description": {
-    "message": "Je vyžadována aktualizace pro hraní {name}. Prosím aktualizujte na nejnovější verzy pro spuštění hry."
+    "message": "Pro hraní <name>{name}</name> je vyžadována aktualizace. Prosím aktualizujte na nejnovější verzy pro spuštění hry."
   },
   "app.nav.add-account": {
     "message": "Přidat účet"
@@ -1525,9 +1465,6 @@
   },
   "app.nav.sign-in-to-modrinth-account": {
     "message": "Přihlásit se do Modrinth"
-  },
-  "app.nav.switch-account": {
-    "message": "Změnit účet"
   },
   "app.nav.upgrade-to-modrinth-plus": {
     "message": "Upgradovat na Modrinth+"
@@ -1610,14 +1547,8 @@
   "app.quick-instance-switcher.drag-tooltip": {
     "message": "Přetažením změnte velikost"
   },
-  "app.quick-instance-switcher.instance-locked": {
-    "message": "Instance byla uzamčena"
-  },
   "app.quick-instance-switcher.title": {
     "message": "Nedávné instance"
-  },
-  "app.quick-instance-switcher.view-instance": {
-    "message": "Zobrazit instanci"
   },
   "app.restarting": {
     "message": "Restartování..."
@@ -1655,23 +1586,14 @@
   "app.screenshots.go-to-instance": {
     "message": "Přidat do instance"
   },
-  "app.screenshots.group-by": {
-    "message": "Seskupit podle"
-  },
   "app.screenshots.group.all-screenshots": {
     "message": "Všechny snímky obrazovky"
-  },
-  "app.screenshots.group.collapse": {
-    "message": "Sbalit skupinu"
   },
   "app.screenshots.group.custom": {
     "message": "Vlastní skupina"
   },
   "app.screenshots.group.date": {
     "message": "Datum"
-  },
-  "app.screenshots.group.delete": {
-    "message": "Odstranit skupinu"
   },
   "app.screenshots.group.delete-description": {
     "message": "Screenshoty v této skupině nebudou seskupeny."
@@ -1682,17 +1604,8 @@
   "app.screenshots.group.empty": {
     "message": "Přetažením přidáte snímky obrazovky."
   },
-  "app.screenshots.group.expand": {
-    "message": "Rozbalit skupinu"
-  },
   "app.screenshots.group.instance": {
     "message": "Instance"
-  },
-  "app.screenshots.group.new": {
-    "message": "Nová skupina"
-  },
-  "app.screenshots.group.none": {
-    "message": "Žádné seskupování"
   },
   "app.screenshots.group.this-month": {
     "message": "Tento měsíc"
@@ -1702,9 +1615,6 @@
   },
   "app.screenshots.group.today": {
     "message": "Dnes"
-  },
-  "app.screenshots.group.ungrouped": {
-    "message": "Bez skupiny"
   },
   "app.screenshots.group.yesterday": {
     "message": "Včera"
@@ -1723,9 +1633,6 @@
   },
   "app.screenshots.preview.instance-and-date": {
     "message": "{instance} · {date}"
-  },
-  "app.screenshots.search": {
-    "message": "Hledat"
   },
   "app.screenshots.select": {
     "message": "Vybrat {name}"
@@ -1751,29 +1658,14 @@
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
   },
-  "app.screenshots.selection.remove-from-group": {
-    "message": "Odebrat ze skupiny"
-  },
-  "app.screenshots.selection.selected-count": {
-    "message": "{count} vybráno"
-  },
   "app.screenshots.selection.zip-archive": {
     "message": "ZIP archiv"
   },
   "app.screenshots.show-in-folder": {
     "message": "Zobrazit ve složce"
   },
-  "app.screenshots.sort-by": {
-    "message": "Seřadit podle"
-  },
   "app.screenshots.sort.name": {
     "message": "Název"
-  },
-  "app.screenshots.sort.newest": {
-    "message": "Nejnovější"
-  },
-  "app.screenshots.sort.oldest": {
-    "message": "Nejstarší"
   },
   "app.server-sharing-update.notification.description": {
     "message": "Pozvěte přátele do hry s instancí spravovanou serverem."
@@ -2450,6 +2342,9 @@
   "app.settings.game-options.setting.hostile-volume.label": {
     "message": "Nepřátelé"
   },
+  "app.settings.game-options.setting.improved-fog.label": {
+    "message": ""
+  },
   "app.settings.game-options.setting.improved-transparency.label": {
     "message": "Lepší průhlednost"
   },
@@ -2624,6 +2519,9 @@
   "app.settings.game-options.setting.key-quick-actions.label": {
     "message": "Rychlé akce"
   },
+  "app.settings.game-options.setting.key-repeat-recipe-or-trade.label": {
+    "message": "Opakovat recept/obchod"
+  },
   "app.settings.game-options.setting.key-right.label": {
     "message": "Úkrok Vpravo"
   },
@@ -2747,6 +2645,9 @@
   "app.settings.game-options.setting.players-volume.label": {
     "message": "Hráči"
   },
+  "app.settings.game-options.setting.prefer-dxgi-present.label": {
+    "message": "Upřednostnit prezentaci přes DXGI"
+  },
   "app.settings.game-options.setting.prioritize-chunk-updates.label": {
     "message": "Priorita aktualizace chunků"
   },
@@ -2852,11 +2753,23 @@
   "app.settings.game-options.setting.view-bobbing.description": {
     "message": "Přidejte do kamery pohyb při procházení."
   },
+  "app.settings.game-options.setting.view-bobbing.label": {
+    "message": "Houpání při pohybu"
+  },
+  "app.settings.game-options.setting.vignette.label": {
+    "message": "Vinětace"
+  },
+  "app.settings.game-options.setting.voice-volume.label": {
+    "message": "Hlas a řeč"
+  },
   "app.settings.game-options.setting.vsync.description": {
     "message": "Omezit frekvenci snímků na obnovovací frekvenci zobrazení, aby se zabránilo vyučování obrazovky."
   },
   "app.settings.game-options.setting.vsync.label": {
     "message": "VSync"
+  },
+  "app.settings.game-options.setting.weather-radius.label": {
+    "message": "Okruh počasí"
   },
   "app.settings.game-options.setting.weather-volume.label": {
     "message": "Počasí"
@@ -2870,26 +2783,53 @@
   "app.settings.game-options.validation.missing-value": {
     "message": "Nejprve vyberte hodnotu."
   },
+  "app.settings.game-options.validation.no-compatible-instances": {
+    "message": "Některé z vašich instancí nemohou použít toto nastavení"
+  },
   "app.settings.java-installations.location.title": {
     "message": "Umístění Javy {version, number}"
   },
   "app.settings.operating-system.macos": {
     "message": "macOS"
   },
+  "app.settings.privacy.discord-rich-presence.description": {
+    "message": "Zobrazit Modrinth aplikaci jako vaši aktuální aktivitu na Discordu. Nemá vliv na Rich Presence přidaný módy. Vyžaduje restart aplikace."
+  },
   "app.settings.privacy.discord-rich-presence.title": {
     "message": "Discord Rich Presence"
   },
   "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth shromažďuje anonymizované analýzy a data o používání pro zlepšení našich uživatelských zkušeností a přizpůsobení vašich zkušeností. Zakázáním této možnosti se nepřihlásíte a vaše data již nebudou shromažďována."
+    "message": "Modrinth shromažďuje analytické údaje a údaje o používání, například informace o využívaných funkcích, které nám pomáhají zlepšovat aplikaci. Tyto údaje nejsou spojeny s vaším jménem, e-mailovou adresou ani účtem Modrinth. Vypnutím této možnosti se sběr vašich údajů ukončí."
+  },
+  "app.settings.privacy.telemetry.enable.title": {
+    "message": "Povolit telemetrii"
+  },
+  "app.settings.privacy.telemetry.installation-id.description": {
+    "message": "ID instalace je náhodně vygenerovaný identifikátor této instalace aplikace Modrinth. Není spojeno s vaším jménem, e-mailovou adresou ani účtem."
+  },
+  "app.settings.privacy.telemetry.installation-id.title": {
+    "message": "ID instalace"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id": {
+    "message": "Resetovat ID instalace"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+    "message": "ID instalace bylo resetováno"
   },
   "app.settings.privacy.telemetry.title": {
     "message": "Telemetrie"
   },
+  "app.settings.resource-management.always-show-copy-details.description": {
+    "message": "Zobrazovat možnost Zobrazit podrobnosti, pokud instalace čeká ve frontě nebo právě probíhá. Tato možnost je vždy dostupná u neúspěšných nebo přerušených instalací."
+  },
   "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Vždy zobrazazovat podrobnosti kopie"
+    "message": "Vždy zobrazovat podrobnosti"
   },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Načítání aplikace může být pomalejší, dokud se mezipaměť neobnoví."
+  },
+  "app.settings.resource-management.app-cache.description": {
+    "message": "Vymazat data z mezipaměti a znovu je stáhnout z Modrinthu. Aplikace se může načítat pomaleji, dokud nebude mezipaměť znovu vytvořena."
   },
   "app.settings.resource-management.app-cache.title": {
     "message": "Mezipaměť aplikace"
@@ -2903,6 +2843,84 @@
   "app.settings.resource-management.app-database-backups.title": {
     "message": "Zálohy databáze aplikace"
   },
+  "app.settings.resource-management.app-directory.cancel-move": {
+    "message": "Zrušit přesun"
+  },
+  "app.settings.resource-management.app-directory.change": {
+    "message": "Změnit umístění"
+  },
+  "app.settings.resource-management.app-directory.change-to-default": {
+    "message": "Změnit na výchozí"
+  },
+  "app.settings.resource-management.app-directory.description": {
+    "message": "Kde Modrinth App ukládá instalace a další soubory."
+  },
+  "app.settings.resource-management.app-directory.modal.admonition-body": {
+    "message": "Kde Modrinth App ukládá instalace a další soubory."
+  },
+  "app.settings.resource-management.app-directory.modal.admonition-header": {
+    "message": ""
+  },
+  "app.settings.resource-management.app-directory.modal.choose": {
+    "message": ""
+  },
+  "app.settings.resource-management.app-directory.modal.current": {
+    "message": "Aktuální"
+  },
+  "app.settings.resource-management.app-directory.modal.drive-root": {
+    "message": "Vyberte složku namísto kořenového adresáře disku, aby se vaše soubory nemísily s ostatními soubory na disku."
+  },
+  "app.settings.resource-management.app-directory.modal.header": {
+    "message": "Změnit adresář aplikace"
+  },
+  "app.settings.resource-management.app-directory.modal.instances-running": {
+    "message": "Před změnou adresáře aplikace ukončete všechny spuštěné instance."
+  },
+  "app.settings.resource-management.app-directory.modal.more-options": {
+    "message": "Další možnosti přesunutí"
+  },
+  "app.settings.resource-management.app-directory.modal.move-and-restart": {
+    "message": "Přesunout a restartovat"
+  },
+  "app.settings.resource-management.app-directory.modal.move-later": {
+    "message": "Přesunout při příštím spuštění"
+  },
+  "app.settings.resource-management.app-directory.modal.nested": {
+    "message": "Nová složka nesmí být uvnitř aktuálního adresáře aplikace ani jej obsahovat."
+  },
+  "app.settings.resource-management.app-directory.modal.new": {
+    "message": "Nový"
+  },
+  "app.settings.resource-management.app-directory.modal.picker-title": {
+    "message": "Vyberte nový adresář aplikace"
+  },
+  "app.settings.resource-management.app-directory.more-change-options": {
+    "message": "Další možnosti adresáře"
+  },
+  "app.settings.resource-management.app-directory.move-now": {
+    "message": "Přesunout a restartovat nyní"
+  },
+  "app.settings.resource-management.app-directory.open-folder": {
+    "message": "Otevřít složku"
+  },
+  "app.settings.resource-management.app-directory.open-in-explorer": {
+    "message": "Otevřít v Průzkumníku souborů"
+  },
+  "app.settings.resource-management.app-directory.open-in-finder": {
+    "message": "Otevřít ve Finderu"
+  },
+  "app.settings.resource-management.app-directory.path-copied-text": {
+    "message": "Cesta k adresáři aplikace byla zkopírována do schránky."
+  },
+  "app.settings.resource-management.app-directory.path-copied-title": {
+    "message": "Cesta zkopírována"
+  },
+  "app.settings.resource-management.app-directory.path-copy-failed-title": {
+    "message": "Nepodařilo se zkopírovat cestu"
+  },
+  "app.settings.resource-management.app-directory.pending": {
+    "message": "Adresář této aplikacy se přesnue do {path} při dalším spuštění Modrinth Aplikace."
+  },
   "app.settings.resource-management.app-directory.title": {
     "message": "Složka aplikace"
   },
@@ -2912,8 +2930,29 @@
   "app.settings.resource-management.debug-info.export": {
     "message": "Exportovat informace o ladění"
   },
+  "app.settings.resource-management.debug-info.title": {
+    "message": "Ladící informace"
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.description": {
+    "message": "Počet souborů, které může aplikace stahovat současně. Pokud je stahování na vašem připojení nespolehlivé, tuto hodnotu snižte. Vyžaduje restartování aplikace."
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.title": {
+    "message": "Maximální počet souběžných stahování"
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.description": {
+    "message": "Počet souborů, které může aplikace stahovat současně. Pokud je stahování na vašem připojení nespolehlivé, tuto hodnotu snižte. Vyžaduje restartování aplikace."
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.title": {
+    "message": "Maximum souběžných zápisů na disk"
+  },
+  "app.settings.resource-management.store.cache-limit.unit": {
+    "message": "GiB"
+  },
   "app.settings.resource-management.store.calculating": {
     "message": "Vypočítávám"
+  },
+  "app.settings.resource-management.store.clear": {
+    "message": "Vymazat nepoužívané"
   },
   "app.settings.resource-management.store.clear.description": {
     "message": "Odstranit nepoužitý stažený obsah"
@@ -2936,8 +2975,35 @@
   "app.settings.resource-management.store.title": {
     "message": "Úložiště obsahu"
   },
+  "app.settings.resource-management.store.total": {
+    "message": "{size} uloženo"
+  },
+  "app.settings.resource-management.store.unique.label": {
+    "message": "Speciální"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "Škodlivý mod by mohl:"
+  },
+  "app.settings.sandbox.documents": {
+    "message": "Přístup ke složce dokumentů pouze pro čtení"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "Přidat"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "Vyhledat složku"
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "Cesta ke složce..."
+  },
+  "app.settings.sidebar.label.system": {
+    "message": "Systém"
+  },
   "app.settings.synced-options.choose-sync-source.no-instances-found": {
     "message": "Nebyly nalezeny žádné instance"
+  },
+  "app.settings.synced-options.choose-sync-source.retry": {
+    "message": "Zkuste to znovu"
   },
   "app.settings.synced-options.choose-sync-source.search-placeholder": {
     "message": "Prohledat instanci"
@@ -2954,6 +3020,9 @@
   "app.settings.synced-options.command-history.editor-title": {
     "message": "Upravit historii příkazů"
   },
+  "app.settings.synced-options.creative-hotbars": {
+    "message": "Synchronizovat uložené creative lišty"
+  },
   "app.settings.synced-options.data-packs.none-synced-yet": {
     "message": "Zatím jste nesynchronizovali žádné datové balíčky"
   },
@@ -2969,9 +3038,6 @@
   "app.settings.synced-options.game-settings.button": {
     "message": "Upravit nastavení hry"
   },
-  "app.settings.synced-options.game-settings.conflict-text": {
-    "message": "Načetli jsme nejnovější nastavení. Zkontrolujte změny, poté znovu uložte."
-  },
   "app.settings.synced-options.game-settings.conflict-title": {
     "message": "Tato nastavení se změnila jinde"
   },
@@ -2984,8 +3050,29 @@
   "app.settings.synced-options.game-settings.disable-all": {
     "message": "Zrušit všechny synchronizace"
   },
+  "app.settings.synced-options.game-settings.load-failed": {
+    "message": "Nemohly jsme načíst vaše herní nastavení."
+  },
+  "app.settings.synced-options.game-settings.loading": {
+    "message": "Načítání nastavení..."
+  },
+  "app.settings.synced-options.game-settings.retry": {
+    "message": "Opakovat"
+  },
+  "app.settings.synced-options.game-settings.search": {
+    "message": "Hledat nastavení..."
+  },
+  "app.settings.synced-options.game-settings.title": {
+    "message": "Herní nastavení"
+  },
+  "app.settings.synced-options.game-settings.value-on": {
+    "message": "On"
+  },
   "app.settings.synced-options.multiplayer-servers.address": {
     "message": "Adresa serveru"
+  },
+  "app.settings.synced-options.multiplayer-servers.copy-address": {
+    "message": "Zkopírovat adresu"
   },
   "app.settings.synced-options.multiplayer-servers.editor-title": {
     "message": "Upravit synchronizované servery"
@@ -3004,12 +3091,6 @@
   },
   "app.settings.tabs.privacy": {
     "message": "Soukromí"
-  },
-  "app.skins.add-button": {
-    "message": "Přidat skin"
-  },
-  "app.skins.add-button.drag-and-drop": {
-    "message": "Přetáhni a pusť"
   },
   "app.skins.apply-button": {
     "message": "Použít"
@@ -3221,9 +3302,6 @@
   "app.world.server-modal.placeholder-address": {
     "message": "priklad.modrinth.gg"
   },
-  "app.world.server-modal.select-an-option": {
-    "message": "Vybrat možnost"
-  },
   "app.world.world-item.incompatible-version": {
     "message": "Nekompatibilní verze {version}"
   },
@@ -3245,23 +3323,8 @@
   "friends.action.add-friend": {
     "message": "Přidat přítele"
   },
-  "friends.action.view-friend-requests": {
-    "message": "{count} {count, plural, one {žádost} few {žádosti} other {žádostí}} o přátelství"
-  },
-  "friends.add-friend.submit": {
-    "message": "Poslat žádost o přátelství"
-  },
   "friends.add-friend.title": {
     "message": "Přidání přítele"
-  },
-  "friends.add-friend.username.description": {
-    "message": "Může se lišit od jejich Minecraft přezdívky!"
-  },
-  "friends.add-friend.username.placeholder": {
-    "message": "Zadej přezdívku na Modrinthu..."
-  },
-  "friends.add-friend.username.title": {
-    "message": "Jaká je přezdívka tvého přítele na Modrinthu?"
   },
   "friends.add-friends-to-share": {
     "message": "<link>Přidej si přátele</link>, abys viděl, co hrají!"
@@ -3302,9 +3365,6 @@
   "friends.search-friends-placeholder": {
     "message": "Hledat přátele..."
   },
-  "friends.section.heading": {
-    "message": "{title} - {count}"
-  },
   "friends.sign-in-to-add-friends": {
     "message": "<link>Přihlas se k Modrinth účtu</link>, abys mohl přidávat přátele a vidět, co hrají!"
   },
@@ -3322,9 +3382,6 @@
   },
   "instance.action.more-actions": {
     "message": "Více akcí"
-  },
-  "instance.action.open-folder": {
-    "message": "Otevřít složku"
   },
   "instance.action.repair": {
     "message": "Opravit"
@@ -3404,6 +3461,9 @@
   "instance.server-modal.resource-pack": {
     "message": "Balíček textur"
   },
+  "instance.settings.sidebar.label.game": {
+    "message": "Hra"
+  },
   "instance.settings.tabs.general": {
     "message": "Obecné"
   },
@@ -3425,9 +3485,6 @@
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Nelze duplikovat během instalace."
   },
-  "instance.settings.tabs.general.duplicate-instance": {
-    "message": "Duplikace instance"
-  },
   "instance.settings.tabs.general.duplicate-instance.description": {
     "message": "Vytvoří kopii této instance, včetně světů, konfigurací, modů, atd."
   },
@@ -3448,9 +3505,6 @@
   },
   "instance.settings.tabs.general.edit-icon.select": {
     "message": "Vybrat ikonu"
-  },
-  "instance.settings.tabs.general.icon": {
-    "message": "Ikona"
   },
   "instance.settings.tabs.general.name": {
     "message": "Jméno"
@@ -3574,12 +3628,6 @@
   },
   "instance.worlds.create_shortcut": {
     "message": "Vytvořit záložku"
-  },
-  "instance.worlds.desync-server.keep": {
-    "message": "Ponechat"
-  },
-  "instance.worlds.desync-server.remove": {
-    "message": "Odstranit"
   },
   "instance.worlds.dont_show_on_home": {
     "message": "Nezobrazovat na domovské stránce"

@@ -20,8 +20,8 @@
   "app.action-bar.install.dismiss": {
     "message": "Avvisa"
   },
-  "app.action-bar.install.open-instance": {
-    "message": "Öppna instans"
+  "app.action-bar.install.inspect-details": {
+    "message": "Inspektera detaljer"
   },
   "app.action-bar.install.retry": {
     "message": "Försök igen"
@@ -278,9 +278,6 @@
   "app.browse.server-instance-content-warning": {
     "message": "Att lägga till innehåll kan förhindra dig från att ansluta till den här servern. Allt innehåll du lägger till kommer att tas bort när den hanterade servern uppdateras."
   },
-  "app.browse.server.installing": {
-    "message": "Installerar"
-  },
   "app.content-install.no-compatible-versions": {
     "message": "Ingen tillgänglig version matchar {compatibilityLabel}. Välj en version att installera ändå. Beroenden kommer inte installeras automatiskt."
   },
@@ -326,9 +323,6 @@
   "app.download-manager.canceling": {
     "message": "Avbryter installation…"
   },
-  "app.download-manager.clear-all": {
-    "message": "Rensa alla"
-  },
   "app.download-manager.clear-completed": {
     "message": "Rensa alla slutförda uppgifter"
   },
@@ -358,9 +352,6 @@
   },
   "app.download-manager.modpack-installation": {
     "message": "Modpack installation"
-  },
-  "app.download-manager.new-instance": {
-    "message": "Ny instans"
   },
   "app.download-manager.no-tasks": {
     "message": "Inga arbetsuppgifter"
@@ -392,6 +383,9 @@
   "app.download-manager.title": {
     "message": "Hämtningshanterare"
   },
+  "app.error.copied-debug-info": {
+    "message": "Kopierad"
+  },
   "app.error.state-init.open-backups-folder": {
     "message": "Öppna mappen för säkerhetskopior"
   },
@@ -415,9 +409,6 @@
   },
   "app.export-modal.modpack-name-placeholder": {
     "message": "Modpaketets namn"
-  },
-  "app.export-modal.version-number-label": {
-    "message": "Versionsnummer"
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
@@ -458,9 +449,6 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "Visa utseendeväljaren i sidofältet"
   },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "Visa Världar fliken i instanser"
-  },
   "app.features-settings.sidebar.title": {
     "message": "Sidofält"
   },
@@ -497,17 +485,11 @@
   "app.home.jump-back-in.never-played": {
     "message": "Aldrig spelat"
   },
-  "app.home.jump-back-in.new-instance": {
-    "message": "Ny instans"
-  },
   "app.home.jump-back-in.resize": {
     "message": "Dra för att ändra storlek"
   },
   "app.home.jump-back-in.title": {
     "message": "Hoppa in"
-  },
-  "app.home.jump-back-in.view-instance": {
-    "message": "Visa instans"
   },
   "app.hosting.update-required.description": {
     "message": "Du behöver uppdatera för att använda Modrinth Hosting genom Modrinth App"
@@ -575,17 +557,8 @@
   "app.install.phase.running_loader_processors": {
     "message": "Kör läsar-processorer"
   },
-  "app.instance.action.add-content": {
-    "message": "Lägg till innehåll"
-  },
-  "app.instance.action.copy-path": {
-    "message": "Kopiera sökväg"
-  },
   "app.instance.action.edit": {
     "message": "Redigera"
-  },
-  "app.instance.action.open-folder": {
-    "message": "Öppna mapp"
   },
   "app.instance.action.play": {
     "message": "Spela"
@@ -719,9 +692,6 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "Instans"
   },
-  "app.instance.mods.content-type-project": {
-    "message": "projekt"
-  },
   "app.instance.mods.freeze-content": {
     "message": "Frys version"
   },
@@ -733,12 +703,6 @@
   },
   "app.instance.mods.projects-were-added": {
     "message": "{count} projekt lades till"
-  },
-  "app.instance.mods.share-text": {
-    "message": "Kolla in projekten jag använder i mitt modpaket!"
-  },
-  "app.instance.mods.share-title": {
-    "message": "Delar innehåll från modpaket"
   },
   "app.instance.mods.successfully-uploaded": {
     "message": "Uppladdning lyckades"
@@ -793,9 +757,6 @@
   },
   "app.instance.share.locked.signed-out-heading": {
     "message": "Inte inloggad"
-  },
-  "app.instance.share.locked.switch-account-button": {
-    "message": "Byt konto"
   },
   "app.instance.share.locked.wrong-account-heading": {
     "message": "Fel konto"
@@ -893,9 +854,6 @@
   "app.instance.tab.share": {
     "message": "Dela"
   },
-  "app.instance.tab.worlds": {
-    "message": "Världar"
-  },
   "app.instance.worlds.add-server": {
     "message": "Lägg till server"
   },
@@ -931,9 +889,6 @@
   },
   "app.instance.worlds.no-worlds-heading": {
     "message": "Inga servrar eller världar tillagda"
-  },
-  "app.instance.worlds.refreshing": {
-    "message": "Uppdaterar..."
   },
   "app.instance.worlds.remove-server-modal.remove-button": {
     "message": "Ta bort server"
@@ -1031,26 +986,8 @@
   "app.library.actions.label": {
     "message": "Biblioteksåtgärder"
   },
-  "app.library.context-menu.create-instance": {
-    "message": "Ny instans"
-  },
-  "app.library.filter.add": {
-    "message": "Lägg till filter"
-  },
-  "app.library.filter.clear": {
-    "message": "Rensa filter"
-  },
   "app.library.filter.game-version": {
     "message": "Spelversion"
-  },
-  "app.library.filter.install-state": {
-    "message": "Installationsstatus"
-  },
-  "app.library.filter.install-state.installed": {
-    "message": "Installerad"
-  },
-  "app.library.filter.install-state.not-installed": {
-    "message": "Inte installerad"
   },
   "app.library.filter.instance-type": {
     "message": "Instanstyp"
@@ -1063,9 +1000,6 @@
   },
   "app.library.filter.instance-type.server": {
     "message": "Server"
-  },
-  "app.library.filter.label": {
-    "message": "Filtrera efter"
   },
   "app.library.filter.loader": {
     "message": "Läsare"
@@ -1097,20 +1031,11 @@
   "app.library.group-by.instance-type": {
     "message": "Instanstyp"
   },
-  "app.library.group-by.label": {
-    "message": "Gruppera efter"
-  },
   "app.library.group-by.loader": {
     "message": "Läsare"
   },
-  "app.library.group-by.none": {
-    "message": "Ingen gruppering"
-  },
   "app.library.group.actions.label": {
     "message": "Gruppåtgärder"
-  },
-  "app.library.group.collapse": {
-    "message": "Fäll ihop grupp"
   },
   "app.library.group.context-menu.add-to-group": {
     "message": "Lägg till i grupp"
@@ -1121,9 +1046,6 @@
   "app.library.group.create.cancel": {
     "message": "Avbryt"
   },
-  "app.library.group.delete": {
-    "message": "Radera grupp"
-  },
   "app.library.group.delete-description": {
     "message": "Instanser i denna grupp kommer att vara ogrupperade."
   },
@@ -1132,9 +1054,6 @@
   },
   "app.library.group.empty": {
     "message": "Dra och släpp för att lägga till instanser."
-  },
-  "app.library.group.expand": {
-    "message": "Utöka grupp"
   },
   "app.library.group.favorites": {
     "message": "Favoriter"
@@ -1160,12 +1079,6 @@
   "app.library.group.instances-modal.title": {
     "message": "Lägg till instanser i \"{groupName}\""
   },
-  "app.library.group.move-down": {
-    "message": "Flytta ner grupp"
-  },
-  "app.library.group.move-up": {
-    "message": "Flytta upp grupp"
-  },
   "app.library.group.name": {
     "message": "Gruppnamn"
   },
@@ -1181,9 +1094,6 @@
   "app.library.group.name-too-long": {
     "message": "Gruppnamn kan inte vara längre än {maxLength} tecken."
   },
-  "app.library.group.new": {
-    "message": "Ny grupp"
-  },
   "app.library.group.no-instances-found": {
     "message": "Inga instanser hittades"
   },
@@ -1192,9 +1102,6 @@
   },
   "app.library.group.search-instance": {
     "message": "Sök instans"
-  },
-  "app.library.group.ungrouped": {
-    "message": "Ogrupperad"
   },
   "app.library.group.unknown": {
     "message": "Okänd grupp"
@@ -1205,9 +1112,6 @@
   "app.library.instance-hidden.title": {
     "message": "Gömd från bibliotek"
   },
-  "app.library.instance.action.add-content": {
-    "message": "Lägg till innehåll"
-  },
   "app.library.instance.action.add-to-favorites": {
     "message": "Lägg till i favoriter"
   },
@@ -1216,9 +1120,6 @@
   },
   "app.library.instance.action.delete": {
     "message": "Radera"
-  },
-  "app.library.instance.action.duplicate": {
-    "message": "Duplicera instans"
   },
   "app.library.instance.action.hide-from-library": {
     "message": "Göm från bibliotek"
@@ -1250,9 +1151,6 @@
   "app.library.instance.action.unpublish-and-leave": {
     "message": "Avpublicera och lämna"
   },
-  "app.library.instance.action.view-instance": {
-    "message": "Visa instans"
-  },
   "app.library.instance.actions.label": {
     "message": "Instansåtgärder"
   },
@@ -1273,9 +1171,6 @@
   },
   "app.library.instance.loading": {
     "message": "Instans läser in..."
-  },
-  "app.library.instance.new": {
-    "message": "Ny instans"
   },
   "app.library.instance.open-with-name": {
     "message": "Öppna {name}"
@@ -1304,23 +1199,20 @@
   "app.library.instance.stop": {
     "message": "Stoppa"
   },
+  "app.library.leave-shared-instance.modal.admonition-header": {
+    "message": "{count, plural, one {Lämnar delad instans} other {Lämnar # delade instanser}}"
+  },
+  "app.library.leave-shared-instance.modal.header": {
+    "message": "{count, plural, one {Lämna delad instans} other {Lämna # delade instanser}}"
+  },
   "app.library.search.no-results.title": {
     "message": "Inga instanser matchar din sökning."
-  },
-  "app.library.search.placeholder": {
-    "message": "Sök"
   },
   "app.library.selection.aria-label": {
     "message": "Markerade instanser"
   },
   "app.library.selection.deleting": {
     "message": "Radera markerade instanser"
-  },
-  "app.library.selection.new-group": {
-    "message": "Ny grupp"
-  },
-  "app.library.selection.remove-from-group": {
-    "message": "Ta bort från grupp"
   },
   "app.library.selection.removing-shared-instances": {
     "message": "Tar bort valda delade instanser"
@@ -1336,9 +1228,6 @@
   },
   "app.library.sort.hours-played": {
     "message": "Timmar spelade"
-  },
-  "app.library.sort.label": {
-    "message": "Sortera efter"
   },
   "app.library.sort.last-played": {
     "message": "Senast spelade"
@@ -1475,9 +1364,6 @@
   "app.modal.update-to-play.update-required": {
     "message": "Uppdatering krävs"
   },
-  "app.modal.update-to-play.update-required-description": {
-    "message": "En uppdatering krävs för att spela {name}. Vänligen uppdatera till den senaste versionen för att köra spelet."
-  },
   "app.nav.add-account": {
     "message": "Lägg till konto"
   },
@@ -1504,9 +1390,6 @@
   },
   "app.nav.sign-in-to-modrinth-account": {
     "message": "Logga in på Modrinth"
-  },
-  "app.nav.switch-account": {
-    "message": "Byt konto"
   },
   "app.nav.upgrade-to-modrinth-plus": {
     "message": "Uppgradera till Modrinth+"
@@ -1589,14 +1472,8 @@
   "app.quick-instance-switcher.drag-tooltip": {
     "message": "Dra för att ändra storlek"
   },
-  "app.quick-instance-switcher.instance-locked": {
-    "message": "Den här instansen har låsts"
-  },
   "app.quick-instance-switcher.title": {
     "message": "Senaste instanser"
-  },
-  "app.quick-instance-switcher.view-instance": {
-    "message": "Visa instans"
   },
   "app.restarting": {
     "message": "Startar om..."
@@ -1634,23 +1511,14 @@
   "app.screenshots.go-to-instance": {
     "message": "Gå till instanser"
   },
-  "app.screenshots.group-by": {
-    "message": "Gruppera efter"
-  },
   "app.screenshots.group.all-screenshots": {
     "message": "Alla skärmdumpar"
-  },
-  "app.screenshots.group.collapse": {
-    "message": "Fäll ihop grupp"
   },
   "app.screenshots.group.custom": {
     "message": "Anpassad grupp"
   },
   "app.screenshots.group.date": {
     "message": "Datum"
-  },
-  "app.screenshots.group.delete": {
-    "message": "Radera grupp"
   },
   "app.screenshots.group.delete-description": {
     "message": "Skärmbilder i den här gruppen kommer att tas bort från gruppen."
@@ -1661,17 +1529,8 @@
   "app.screenshots.group.empty": {
     "message": "Dra och släpp för att lägga till skärmdumpar."
   },
-  "app.screenshots.group.expand": {
-    "message": "Utöka grupp"
-  },
   "app.screenshots.group.instance": {
     "message": "Instans"
-  },
-  "app.screenshots.group.new": {
-    "message": "Ny grupp"
-  },
-  "app.screenshots.group.none": {
-    "message": "Ingen gruppering"
   },
   "app.screenshots.group.this-month": {
     "message": "Den här månaden"
@@ -1681,9 +1540,6 @@
   },
   "app.screenshots.group.today": {
     "message": "Idag"
-  },
-  "app.screenshots.group.ungrouped": {
-    "message": "Ogrupperat"
   },
   "app.screenshots.group.yesterday": {
     "message": "Igår"
@@ -1702,9 +1558,6 @@
   },
   "app.screenshots.preview.instance-and-date": {
     "message": "{instance} · {date}"
-  },
-  "app.screenshots.search": {
-    "message": "Sök"
   },
   "app.screenshots.select": {
     "message": "Markera {name}"
@@ -1730,26 +1583,14 @@
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance}-skärmdumpar.zip"
   },
-  "app.screenshots.selection.remove-from-group": {
-    "message": "Ta bort från grupp"
-  },
   "app.screenshots.selection.zip-archive": {
     "message": "ZIP-arkiv"
   },
   "app.screenshots.show-in-folder": {
     "message": "Visa i mapp"
   },
-  "app.screenshots.sort-by": {
-    "message": "Sortera efter"
-  },
   "app.screenshots.sort.name": {
     "message": "Namn"
-  },
-  "app.screenshots.sort.newest": {
-    "message": "Nyast"
-  },
-  "app.screenshots.sort.oldest": {
-    "message": "Äldst"
   },
   "app.server-sharing-update.notification.description": {
     "message": "Bjud in vänner för att spela med en instans hanterad av din server."
@@ -2492,17 +2333,26 @@
   "app.settings.game-options.setting.key-debug-network-charts.label": {
     "message": "Nätverksdiagram"
   },
+  "app.settings.game-options.setting.key-debug-options.label": {
+    "message": "Felsökningsalternativ"
+  },
   "app.settings.game-options.setting.key-debug-overlay.label": {
     "message": "Visa/dölj överlägg"
   },
   "app.settings.game-options.setting.key-debug-profiling-chart.label": {
     "message": "Profileringsdiagram"
   },
+  "app.settings.game-options.setting.key-debug-profiling.label": {
+    "message": "Starta profilering"
+  },
   "app.settings.game-options.setting.key-debug-reload-chunks.label": {
     "message": "Ladda om datablock"
   },
   "app.settings.game-options.setting.key-debug-reload-resource-packs.label": {
     "message": "Ladda om resurspaket"
+  },
+  "app.settings.game-options.setting.key-debug-spectate.label": {
+    "message": "Övervaka enhet"
   },
   "app.settings.game-options.setting.key-debug-switch-game-mode.label": {
     "message": "Byt spelläge"
@@ -2654,6 +2504,9 @@
   "app.settings.game-options.setting.music-frequency.label": {
     "message": "Musikfrekvens"
   },
+  "app.settings.game-options.setting.music-toast.description": {
+    "message": "Välj om musiktitlar ska visas i pausmenyn och som pop-upp-meddelanden."
+  },
   "app.settings.game-options.setting.music-toast.label": {
     "message": "Musik notifikation"
   },
@@ -2672,8 +2525,14 @@
   "app.settings.game-options.setting.neutral-volume.label": {
     "message": "Fredliga varelser"
   },
+  "app.settings.game-options.setting.notification-time.description": {
+    "message": "Hur länge popp-upp-aviseringar visas."
+  },
   "app.settings.game-options.setting.notification-time.label": {
     "message": "Visningstid för notiser"
+  },
+  "app.settings.game-options.setting.panorama-speed.label": {
+    "message": "Panoramahastighet"
   },
   "app.settings.game-options.setting.particles.label": {
     "message": "Partiklar"
@@ -2684,11 +2543,47 @@
   "app.settings.game-options.setting.prioritize-chunk-updates.label": {
     "message": "Prioritera datablocksuppdateringar"
   },
+  "app.settings.game-options.setting.quit-shortcuts.label": {
+    "message": "Avsluta-genvägar"
+  },
+  "app.settings.game-options.setting.raw-mouse-input.label": {
+    "message": "Rå musingång"
+  },
   "app.settings.game-options.setting.render-distance.label": {
     "message": "Renderingsavstånd"
   },
+  "app.settings.game-options.setting.right-pants-leg.label": {
+    "message": "Höger byxben"
+  },
+  "app.settings.game-options.setting.right-sleeve.label": {
+    "message": "Höger ärm"
+  },
+  "app.settings.game-options.setting.rotate-with-minecart.label": {
+    "message": "Rotera med gruvvagn"
+  },
+  "app.settings.game-options.setting.save-chat-drafts.label": {
+    "message": "Spara utkast till chatt"
+  },
+  "app.settings.game-options.setting.screen-effects.label": {
+    "message": "Skärmeffekter"
+  },
+  "app.settings.game-options.setting.secure-chat-only.label": {
+    "message": "Visa bara säker chatt"
+  },
   "app.settings.game-options.setting.sensitivity.label": {
     "message": "Muskänslighet"
+  },
+  "app.settings.game-options.setting.server-textures.label": {
+    "message": "Server-texturer"
+  },
+  "app.settings.game-options.setting.share-presence.label": {
+    "message": "Dela närvaro"
+  },
+  "app.settings.game-options.setting.simulation-distance.label": {
+    "message": "Simuleringsavstånd"
+  },
+  "app.settings.game-options.setting.snooper.label": {
+    "message": "Snokare"
   },
   "app.settings.game-options.setting.vignette.label": {
     "message": "Vinjett"
@@ -2717,14 +2612,8 @@
   "app.settings.privacy.discord-rich-presence.description": {
     "message": "Visa Modrinth App som din nuvarande aktivitet på Discord. Detta påverkar inte Rich Presence som lagts till i instanser av moddar. Kräver en app omstart."
   },
-  "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth samlar in anonymiserad statistik och användningsdata för att förbättra vår användarupplevelse och anpassa din upplevelse. Genom att inaktivera det här alternativet avanmäler du dig och din data kommer inte längre samlas in."
-  },
   "app.settings.privacy.telemetry.title": {
     "message": "Telemetri"
-  },
-  "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Visa alltid kopieringsdetaljer"
   },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Appen kan laddas in långsammare tills cachen är återuppbyggd."
@@ -2744,11 +2633,26 @@
   "app.settings.resource-management.app-database-backups.title": {
     "message": "Säkerhetskopior av appdatabas"
   },
+  "app.settings.resource-management.app-directory.modal.new": {
+    "message": "Ny"
+  },
+  "app.settings.resource-management.app-directory.modal.picker-title": {
+    "message": "Välj en ny appmapp"
+  },
+  "app.settings.resource-management.app-directory.more-change-options": {
+    "message": "Fler katalogalternativ"
+  },
+  "app.settings.resource-management.app-directory.move-now": {
+    "message": "Flytta och starta om nu"
+  },
   "app.settings.resource-management.app-directory.open-folder": {
     "message": "Öppna mapp"
   },
   "app.settings.resource-management.app-directory.open-in-explorer": {
     "message": "Öppna i filhanteraren"
+  },
+  "app.settings.resource-management.app-directory.open-in-finder": {
+    "message": "Öppna i sökaren"
   },
   "app.settings.resource-management.app-directory.path-copied-title": {
     "message": "Sökväg kopierad"
@@ -2849,9 +2753,6 @@
   "app.settings.synced-options.game-settings.button": {
     "message": "Ändar spelinställningar"
   },
-  "app.settings.synced-options.game-settings.conflict-text": {
-    "message": "Vi läste in de senaste inställningarna. Granska dina ändringar och spara sedan igen."
-  },
   "app.settings.synced-options.game-settings.custom-empty": {
     "message": "Inställningar tillagda av moddar kommer att synas här efter att Modrinth hittar dem i någon av dina instanser."
   },
@@ -2879,9 +2780,6 @@
   "app.settings.synced-options.game-settings.retry": {
     "message": "Försök igen"
   },
-  "app.settings.synced-options.game-settings.save": {
-    "message": "Spara inställningar"
-  },
   "app.settings.synced-options.game-settings.search": {
     "message": "Söker inställningar..."
   },
@@ -2896,9 +2794,6 @@
   },
   "app.settings.synced-options.game-settings.title": {
     "message": "Spelinställningar"
-  },
-  "app.settings.synced-options.game-settings.unsaved-changes": {
-    "message": "Du har osparade ändringar."
   },
   "app.settings.synced-options.game-settings.unsync-setting": {
     "message": "Sluta synkronisera {setting} mellan instanser"
@@ -3002,24 +2897,6 @@
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Rensa appens cache?"
   },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Kopierat"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Kopiera annonsdetaljer"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Har du sett en opassande eller kränkande annons? Kopiera dess detaljer medan den visas och skicka dem till <support>Modrinth Support</support>. Vi kommer att granska och ta bort den."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Vänta på att annonsen läser in, försök sedan igen."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Ingen annons hittades"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Rapportera en annons"
-  },
   "app.shared-instance-publish.preparing": {
     "message": "Förbereder uppdatering…"
   },
@@ -3037,12 +2914,6 @@
   },
   "app.sidebar.playing-as": {
     "message": "Spelar som"
-  },
-  "app.skins.add-button": {
-    "message": "Lägg till utseende"
-  },
-  "app.skins.add-button.drag-and-drop": {
-    "message": "Dra och släpp"
   },
   "app.skins.apply-button": {
     "message": "Tillämpa"
@@ -3326,17 +3197,11 @@
   "app.welcome-screen.quick-create-hint": {
     "message": "Tryck på <shortcut>N</shortcut> för att snabbt skapa en instans"
   },
-  "app.welcome-screen.skip": {
-    "message": "Hoppa över"
-  },
   "app.welcome-screen.title": {
     "message": "Välkommen till AstralRinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "exempel.modrinth.gg"
-  },
-  "app.world.server-modal.select-an-option": {
-    "message": "Välj ett alternativ"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Inkompatibel version {version}"
@@ -3380,23 +3245,8 @@
   "friends.action.add-friend": {
     "message": "Lägg till en vän"
   },
-  "friends.action.view-friend-requests": {
-    "message": "{count} vän{count, plural, one {förfrågan} other {förfrågningar}}"
-  },
-  "friends.add-friend.submit": {
-    "message": "Skicka vänförfrågan"
-  },
   "friends.add-friend.title": {
     "message": "Lägga till en vän"
-  },
-  "friends.add-friend.username.description": {
-    "message": "Det kan vara annorlunda från deras Minecraft-användarnamn!"
-  },
-  "friends.add-friend.username.placeholder": {
-    "message": "Ange Modrinth-användarnamn..."
-  },
-  "friends.add-friend.username.title": {
-    "message": "Vad är din väns Modrinth-användarnamn?"
   },
   "friends.add-friends-to-share": {
     "message": "<link>Lägg till vänner</link> för att se vad de spelar!"
@@ -3437,9 +3287,6 @@
   "friends.search-friends-placeholder": {
     "message": "Sök efter vänner..."
   },
-  "friends.section.heading": {
-    "message": "{title} - {count}"
-  },
   "friends.sign-in-to-add-friends": {
     "message": "<link>Logga in på ett Modrinth-konto</link> för att lägga till vänner och se vad de spelar!"
   },
@@ -3478,9 +3325,6 @@
   },
   "instance.action.more-actions": {
     "message": "Fler åtgärder"
-  },
-  "instance.action.open-folder": {
-    "message": "Öppna mapp"
   },
   "instance.action.repair": {
     "message": "Reparera"
@@ -3560,15 +3404,6 @@
   "instance.server-modal.resource-pack": {
     "message": "Resurs pack"
   },
-  "instance.settings.defaults.open-app-settings": {
-    "message": "Hantera standardinställningar"
-  },
-  "instance.settings.reset-setting-to-default": {
-    "message": "Återställ {setting} till standard"
-  },
-  "instance.settings.reset-to-default": {
-    "message": "Återställ till standard"
-  },
   "instance.settings.sidebar.label.game": {
     "message": "Spel"
   },
@@ -3599,9 +3434,6 @@
   "instance.settings.tabs.behavior.screenshots.required": {
     "message": "Skärmdumpsfliken kan inte döljas medan den globala skärmdumpssidan är avstängd."
   },
-  "instance.settings.tabs.behavior.worlds": {
-    "message": "Visa världar-flik"
-  },
   "instance.settings.tabs.general": {
     "message": "Allmänt"
   },
@@ -3623,9 +3455,6 @@
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Kan inte duplicera under installationen."
   },
-  "instance.settings.tabs.general.duplicate-instance": {
-    "message": "Duplicera instans"
-  },
   "instance.settings.tabs.general.duplicate-instance.description": {
     "message": "Skapa en kopia av denna instans, inklusive världar, konfigurationer, moddar och mera."
   },
@@ -3646,9 +3475,6 @@
   },
   "instance.settings.tabs.general.edit-icon.select": {
     "message": "Välj ikon"
-  },
-  "instance.settings.tabs.general.icon": {
-    "message": "Ikon"
   },
   "instance.settings.tabs.general.name": {
     "message": "Namn"
@@ -3770,9 +3596,6 @@
   "instance.settings.tabs.synced-options.multiplayer-servers.disabled-in-app": {
     "message": "Synkronisering av flerspelarservrar är avstängt i appinställningarna."
   },
-  "instance.settings.tabs.synced-options.open-app-settings": {
-    "message": "Hantera synkroniserade inställningar"
-  },
   "instance.settings.tabs.syncing": {
     "message": "Synkronisering"
   },
@@ -3856,12 +3679,6 @@
   },
   "instance.worlds.desync-server.description": {
     "message": "Vill du behålla den här servern i andra synkroniserade instanser eller ta bort den från dem?"
-  },
-  "instance.worlds.desync-server.keep": {
-    "message": "Behåll"
-  },
-  "instance.worlds.desync-server.remove": {
-    "message": "Ta bort"
   },
   "instance.worlds.desync-server.title": {
     "message": "Avsynkronisera server"
@@ -4024,9 +3841,6 @@
   },
   "search.filter.locked.server-environment.title": {
     "message": "Endast klient-sido moddar kan läggas till i serverinstansen"
-  },
-  "search.filter.locked.server.sync": {
-    "message": "Synkronisera med server"
   },
   "settings.sidebar.label.account": {
     "message": "Konto"

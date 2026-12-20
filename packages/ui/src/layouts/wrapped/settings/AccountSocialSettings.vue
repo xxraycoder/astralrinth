@@ -1,19 +1,10 @@
 <template>
 	<EmptyState
 		v-if="!auth.user.value"
-		type="empty"
-		class="[&>div:last-child]:!mt-6"
+		:icon="MessagesSquareIcon"
 		:heading="formatMessage(messages.signInRequiredTitle)"
 		:description="formatMessage(messages.signInRequiredDescription)"
 	>
-		<template #illustration>
-			<div class="relative mb-4 h-[200px]">
-				<img :src="ThinkingRinthbot" alt="" class="h-full w-auto object-contain" />
-				<div
-					class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-surface-2 to-transparent"
-				/>
-			</div>
-		</template>
 		<template #actions>
 			<Button type="colored" color="brand" size="xl" native-type="button" @click="requestSignIn">
 				<LogInIcon aria-hidden="true" />
@@ -28,13 +19,12 @@
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.friendRequestsTitle) }}
 				</h2>
-				<Chips
+				<SegmentedControl
 					:model-value="friendPrivacy"
 					:items="friendPrivacyOptions"
 					:format-label="formatInteractionSource"
 					:disabled-items="preferenceControlsDisabled ? friendPrivacyOptions : undefined"
 					:disabled-tooltip="preferenceControlsTooltip"
-					:capitalize="false"
 					:aria-label="formatMessage(messages.friendRequestsTitle)"
 					@update:model-value="setFriendPrivacy"
 				/>
@@ -45,15 +35,32 @@
 
 			<div class="flex flex-col gap-2.5">
 				<h2 class="m-0 text-lg font-semibold text-contrast">
+					{{ formatMessage(messages.activityStatusTitle) }}
+				</h2>
+				<SegmentedControl
+					:model-value="activityPrivacy"
+					:items="activityPrivacyOptions"
+					:format-label="formatInteractionSource"
+					:disabled-items="preferenceControlsDisabled ? activityPrivacyOptions : undefined"
+					:disabled-tooltip="preferenceControlsTooltip"
+					:aria-label="formatMessage(messages.activityStatusTitle)"
+					@update:model-value="setActivityPrivacy"
+				/>
+				<p class="m-0 text-secondary">
+					{{ formatMessage(messages.activityStatusDescription) }}
+				</p>
+			</div>
+
+			<div class="flex flex-col gap-2.5">
+				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.sharedInstanceInvitesTitle) }}
 				</h2>
-				<Chips
+				<SegmentedControl
 					:model-value="sharedInstancesPrivacy"
 					:items="invitePrivacyOptions"
 					:format-label="formatInteractionSource"
 					:disabled-items="preferenceControlsDisabled ? invitePrivacyOptions : undefined"
 					:disabled-tooltip="preferenceControlsTooltip"
-					:capitalize="false"
 					:aria-label="formatMessage(messages.sharedInstanceInvitesTitle)"
 					@update:model-value="setSharedInstancesPrivacy"
 				/>
@@ -66,13 +73,12 @@
 				<h2 class="m-0 text-lg font-semibold text-contrast">
 					{{ formatMessage(messages.hostingAccessTitle) }}
 				</h2>
-				<Chips
+				<SegmentedControl
 					:model-value="hostingAccessPrivacy"
 					:items="invitePrivacyOptions"
 					:format-label="formatInteractionSource"
 					:disabled-items="preferenceControlsDisabled ? invitePrivacyOptions : undefined"
 					:disabled-tooltip="preferenceControlsTooltip"
-					:capitalize="false"
 					:aria-label="formatMessage(messages.hostingAccessTitle)"
 					@update:model-value="setHostingAccessPrivacy"
 				/>
@@ -97,28 +103,10 @@
 				</ul>
 			</div>
 
-			<div class="relative overflow-hidden rounded-2xl border border-solid border-surface-4">
-				<Transition
-					enter-active-class="transition-all duration-200 ease-out"
-					enter-from-class="opacity-0 max-h-0"
-					enter-to-class="opacity-100 max-h-3"
-					leave-active-class="transition-all duration-200 ease-in"
-					leave-from-class="opacity-100 max-h-3"
-					leave-to-class="opacity-0 max-h-0"
-				>
-					<div
-						v-if="showTopFade"
-						class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-3 bg-gradient-to-b from-bg-raised to-transparent"
-					/>
-				</Transition>
-
-				<div
-					ref="blockedUsersTable"
-					class="max-h-[20.5rem] overflow-y-auto"
-					@scroll="checkScrollState"
-				>
+			<div class="card-surface overflow-hidden bg-transparent shadow-none">
+				<ScrollFade class="max-h-[20.5rem]" size="0.75rem">
 					<Table
-						class="!rounded-none !border-0"
+						class="!rounded-none !border-0 shadow-none"
 						:columns="columns"
 						:data="blockedUsers"
 						row-key="id"
@@ -183,21 +171,7 @@
 							</div>
 						</template>
 					</Table>
-				</div>
-
-				<Transition
-					enter-active-class="transition-all duration-200 ease-out"
-					enter-from-class="opacity-0 max-h-0"
-					enter-to-class="opacity-100 max-h-3"
-					leave-active-class="transition-all duration-200 ease-in"
-					leave-from-class="opacity-100 max-h-3"
-					leave-to-class="opacity-0 max-h-0"
-				>
-					<div
-						v-if="showBottomFade"
-						class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-3 bg-gradient-to-t from-bg-raised to-transparent"
-					/>
-				</Transition>
+				</ScrollFade>
 			</div>
 		</section>
 	</div>
@@ -206,16 +180,17 @@
 <script setup lang="ts">
 // TODO this will be moved in with the rest of the xplat settings.
 import type { Labrinth } from '@modrinth/api-client'
-import { LogInIcon, SpinnerIcon, ThinkingRinthbot } from '@modrinth/assets'
+import { LogInIcon, MessagesSquareIcon, SpinnerIcon } from '@modrinth/assets'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
-import { computed, ref, watch } from 'vue'
+import { computed, type Ref, ref, watch } from 'vue'
 
 import Avatar from '#ui/components/base/Avatar.vue'
 import { Button } from '#ui/components/base/buttons'
-import Chips from '#ui/components/base/Chips.vue'
 import EmptyState from '#ui/components/base/EmptyState.vue'
+import ScrollFade from '#ui/components/base/ScrollFade.vue'
 import Table, { type TableColumn } from '#ui/components/base/Table.vue'
-import { defineMessages, useScrollIndicator, useVIntl } from '#ui/composables'
+import SegmentedControl from '#ui/components/base/tabs/SegmentedControl.vue'
+import { defineMessages, useVIntl } from '#ui/composables'
 import { injectAuth, injectNotificationManager, injectUserPreferences } from '#ui/providers'
 import { commonMessages } from '#ui/utils'
 
@@ -225,11 +200,8 @@ type BlockedUserTableColumn = 'user' | 'actions'
 type BlockedUser = Labrinth.Users.v2.User & Record<BlockedUserTableColumn, unknown>
 type FriendPrivacy = Labrinth.Users.v3.FriendPrivacy
 type InvitePrivacy = Labrinth.Users.v3.InvitePrivacy
-type SocialSettingsState = {
-	friendPrivacy: FriendPrivacy
-	sharedInstancesPrivacy: InvitePrivacy
-	hostingAccessPrivacy: InvitePrivacy
-}
+type ActivityPrivacy = Labrinth.Users.v3.ActivityPrivacy
+type SocialPreferencesPatch = NonNullable<Labrinth.Users.v3.PartialUserPreferences['social']>
 
 const props = defineProps<{
 	getBlockedUsers: () => Promise<Labrinth.BlockedUsers.v3.BlockedUserId[]>
@@ -247,15 +219,15 @@ const {
 } = injectUserPreferences()
 const queryClient = useQueryClient()
 const { formatMessage } = useVIntl()
-const blockedUsersTable = ref<HTMLElement | null>(null)
 const unblockingUserId = ref<string | null>(null)
 const saving = ref(false)
-const preferencesInitialized = ref(false)
 const friendPrivacy = ref<FriendPrivacy>('everyone')
 const sharedInstancesPrivacy = ref<InvitePrivacy>('everyone')
 const hostingAccessPrivacy = ref<InvitePrivacy>('everyone')
+const activityPrivacy = ref<ActivityPrivacy>('friends')
 const friendPrivacyOptions: FriendPrivacy[] = ['everyone', 'mutual', 'none']
 const invitePrivacyOptions: InvitePrivacy[] = ['everyone', 'friends', 'none']
+const activityPrivacyOptions: ActivityPrivacy[] = ['friends', 'none']
 const preferenceControlsDisabled = computed(
 	() => preferencesLoading.value || preferencesUpdating.value || saving.value || !preferences.value,
 )
@@ -264,27 +236,8 @@ const preferenceControlsTooltip = computed(() => {
 	if (saving.value || preferencesUpdating.value) return formatMessage(messages.savingPreferences)
 	return formatMessage(messages.preferencesUnavailable)
 })
-const { showTopFade, showBottomFade, checkScrollState } = useScrollIndicator(blockedUsersTable)
 
-const originalState = computed<SocialSettingsState>(() => ({
-	friendPrivacy: preferences.value?.social.friend_privacy ?? 'everyone',
-	sharedInstancesPrivacy: preferences.value?.social.shared_instances_privacy ?? 'everyone',
-	hostingAccessPrivacy: preferences.value?.social.hosting_access_privacy ?? 'everyone',
-}))
-const modifiedState = computed<Partial<SocialSettingsState>>(() => ({
-	...(friendPrivacy.value !== originalState.value.friendPrivacy
-		? { friendPrivacy: friendPrivacy.value }
-		: {}),
-	...(sharedInstancesPrivacy.value !== originalState.value.sharedInstancesPrivacy
-		? { sharedInstancesPrivacy: sharedInstancesPrivacy.value }
-		: {}),
-	...(hostingAccessPrivacy.value !== originalState.value.hostingAccessPrivacy
-		? { hostingAccessPrivacy: hostingAccessPrivacy.value }
-		: {}),
-}))
-const hasChanges = computed(() => Object.keys(modifiedState.value).length > 0)
-
-function formatInteractionSource(source: FriendPrivacy | InvitePrivacy): string {
+function formatInteractionSource(source: FriendPrivacy | InvitePrivacy | ActivityPrivacy): string {
 	switch (source) {
 		case 'everyone':
 			return formatMessage(messages.everyone)
@@ -300,58 +253,54 @@ function formatInteractionSource(source: FriendPrivacy | InvitePrivacy): string 
 watch(
 	preferences,
 	(value) => {
-		if (!value) return
-		if (preferencesInitialized.value && hasChanges.value && !saving.value) return
+		if (!value || saving.value) return
 
 		friendPrivacy.value = value.social.friend_privacy
 		sharedInstancesPrivacy.value = value.social.shared_instances_privacy
 		hostingAccessPrivacy.value = value.social.hosting_access_privacy
-		preferencesInitialized.value = true
+		activityPrivacy.value = value.social.activity_privacy ?? 'friends'
 	},
 	{ immediate: true, flush: 'sync' },
 )
 
-function setFriendPrivacy(value: FriendPrivacy | null): void {
-	if (!value) return
-	friendPrivacy.value = value
-}
+async function updateSocialPreference<T extends FriendPrivacy | InvitePrivacy | ActivityPrivacy>(
+	target: Ref<T>,
+	value: T,
+	patch: SocialPreferencesPatch,
+): Promise<void> {
+	if (value === target.value || saving.value) return
 
-function setSharedInstancesPrivacy(value: InvitePrivacy | null): void {
-	if (!value) return
-	sharedInstancesPrivacy.value = value
-}
-
-function setHostingAccessPrivacy(value: InvitePrivacy | null): void {
-	if (!value) return
-	hostingAccessPrivacy.value = value
-}
-
-function reset(): void {
-	friendPrivacy.value = originalState.value.friendPrivacy
-	sharedInstancesPrivacy.value = originalState.value.sharedInstancesPrivacy
-	hostingAccessPrivacy.value = originalState.value.hostingAccessPrivacy
-}
-
-async function save(): Promise<void> {
-	if (!hasChanges.value || saving.value) return
-
+	const previous = target.value
+	target.value = value
 	saving.value = true
 	try {
-		await updatePreferences({
-			social: {
-				friend_privacy: friendPrivacy.value,
-				shared_instances_privacy: sharedInstancesPrivacy.value,
-				hosting_access_privacy: hostingAccessPrivacy.value,
-			},
-		})
+		await updatePreferences({ social: patch })
 	} catch {
-		return
+		target.value = previous
 	} finally {
 		saving.value = false
 	}
 }
 
-defineExpose({ hasChanges, originalState, modifiedState, saving, reset, save })
+function setFriendPrivacy(value: FriendPrivacy | null): void {
+	if (!value) return
+	void updateSocialPreference(friendPrivacy, value, { friend_privacy: value })
+}
+
+function setSharedInstancesPrivacy(value: InvitePrivacy | null): void {
+	if (!value) return
+	void updateSocialPreference(sharedInstancesPrivacy, value, { shared_instances_privacy: value })
+}
+
+function setHostingAccessPrivacy(value: InvitePrivacy | null): void {
+	if (!value) return
+	void updateSocialPreference(hostingAccessPrivacy, value, { hosting_access_privacy: value })
+}
+
+function setActivityPrivacy(value: ActivityPrivacy | null): void {
+	if (!value) return
+	void updateSocialPreference(activityPrivacy, value, { activity_privacy: value })
+}
 
 const columns = computed<TableColumn<BlockedUserTableColumn>[]>(() => [
 	{
@@ -452,6 +401,14 @@ const messages = defineMessages({
 	friendRequestsDescription: {
 		id: 'settings.social.friend-requests.description',
 		defaultMessage: 'Control who can send you friend requests on Modrinth.',
+	},
+	activityStatusTitle: {
+		id: 'settings.social.activity-status.title',
+		defaultMessage: 'Activity status',
+	},
+	activityStatusDescription: {
+		id: 'settings.social.activity-status.description',
+		defaultMessage: "Control who can see when you're online and what you're playing.",
 	},
 	sharedInstanceInvitesTitle: {
 		id: 'settings.social.shared-instance-invites.title',

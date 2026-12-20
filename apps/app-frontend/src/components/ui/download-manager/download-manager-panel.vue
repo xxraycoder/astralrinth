@@ -3,6 +3,7 @@ import { DropdownIcon } from '@modrinth/assets'
 import {
 	Button,
 	Collapsible,
+	commonMessages,
 	defineMessages,
 	useFormatNumber,
 	useScrollIndicator,
@@ -26,6 +27,7 @@ defineEmits<{
 	togglePause: [id: string]
 	dismiss: [id: string]
 	copyDetails: [id: string]
+	reveal: [id: string]
 	clearCompleted: []
 	open: []
 }>()
@@ -36,7 +38,6 @@ const messages = defineMessages({
 	tasks: { id: 'app.download-manager.tasks', defaultMessage: 'Tasks' },
 	active: { id: 'app.download-manager.active', defaultMessage: 'Active' },
 	attention: { id: 'app.download-manager.attention', defaultMessage: 'Needs attention' },
-	clearAll: { id: 'app.download-manager.clear-all', defaultMessage: 'Clear all' },
 	clearCompleted: {
 		id: 'app.download-manager.clear-completed',
 		defaultMessage: 'Clear all completed tasks',
@@ -82,7 +83,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 			</span>
 			<span
 				v-if="activeJobs.length"
-				class="flex h-6 min-w-6 items-center justify-center rounded-full border border-solid border-brand px-1 text-sm font-semibold leading-[18px] text-brand tabular-nums"
+				class="flex h-6 min-w-6 items-center justify-center rounded-full border border-brand px-1 text-sm font-semibold leading-[18px] text-brand tabular-nums"
 				style="background-color: var(--color-green-highlight)"
 			>
 				{{ formatNumber(activeJobs.length) }}
@@ -143,7 +144,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 									:disabled="completedJobs.some((job) => job.busy)"
 									@click="$emit('clearCompleted')"
 								>
-									{{ formatMessage(messages.clearAll) }}
+									{{ formatMessage(commonMessages.clearAllButton) }}
 								</Button>
 							</div>
 							<Collapsible
@@ -167,6 +168,7 @@ defineExpose({ focus: () => panel.value?.focus() })
 										@toggle-pause="$emit('togglePause', $event)"
 										@dismiss="$emit('dismiss', $event)"
 										@copy-details="$emit('copyDetails', $event)"
+										@reveal="$emit('reveal', $event)"
 										@open="$emit('open')"
 									/>
 								</div>

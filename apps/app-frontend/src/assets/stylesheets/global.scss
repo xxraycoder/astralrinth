@@ -1,3 +1,5 @@
+@use './liquid-glass';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -184,8 +186,7 @@ img {
 	}
 }
 
-@import '@modrinth/assets/omorphia.scss';
-@import './liquid-glass';
+@import '@modrinth/assets/omorphia.css';
 
 input {
 	border-radius: var(--size-rounded-sm);

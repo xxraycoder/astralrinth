@@ -1,7 +1,5 @@
 <template>
-	<section
-		class="flex flex-col gap-4 rounded-[20px] border border-solid border-surface-4 bg-surface-3 p-5"
-	>
+	<section class="card-surface flex flex-col gap-4 rounded-[20px] p-5">
 		<div class="flex flex-col gap-8 md:flex-row md:items-center">
 			<div class="flex min-w-0 flex-1 flex-col gap-0.5">
 				<h2 class="m-0 text-xl font-semibold text-contrast">
@@ -41,11 +39,15 @@
 					{{ formatMessage(messages.downloadModpackButton) }}
 				</Button>
 				<Button
-					v-tooltip="formatMessage(copied ? messages.copiedAddress : messages.copyAddress)"
+					v-tooltip="
+						formatMessage(copied ? serverAddressMessages.copied : serverAddressMessages.copy)
+					"
 					native-type="button"
 					size="lg"
 					class="w-full !justify-between text-left sm:w-[313px]"
-					:aria-label="formatMessage(copied ? messages.copiedAddress : messages.copyAddress)"
+					:aria-label="
+						formatMessage(copied ? serverAddressMessages.copied : serverAddressMessages.copy)
+					"
 					@click="copyAddress"
 				>
 					<span class="min-w-0 truncate text-base font-semibold text-primary">{{ address }}</span>
@@ -62,6 +64,7 @@ import { CheckIcon, ClipboardCopyIcon, DownloadIcon, PlayIcon, SpinnerIcon } fro
 import { ref } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'
+import { serverAddressMessages } from '#ui/components/servers/messages'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 
 const props = defineProps<{
@@ -104,14 +107,6 @@ const messages = defineMessages({
 	downloadModpackButton: {
 		id: 'servers.play.card.launcher.download-button',
 		defaultMessage: 'Download modpack',
-	},
-	copyAddress: {
-		id: 'servers.play.card.address.copy',
-		defaultMessage: 'Copy server address',
-	},
-	copiedAddress: {
-		id: 'servers.play.card.address.copied',
-		defaultMessage: 'Server address copied',
 	},
 })
 

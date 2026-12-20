@@ -98,7 +98,7 @@
 				v-if="!showEmptyState"
 				class="relative flex h-fit w-full flex-col mb-4 items-center justify-between md:flex-row"
 			>
-				<h1 class="w-full text-2xl m-0 font-extrabold text-contrast">
+				<h1 class="m-0 w-full text-2xl font-semibold text-contrast">
 					{{ formatMessage(messages.serversTitle) }}
 				</h1>
 				<div class="flex w-full flex-row items-center justify-end gap-2 md:mb-0">
@@ -106,15 +106,20 @@
 						id="search"
 						v-model="searchInput"
 						:icon="SearchIcon"
-						type="search"
+						type="text"
 						name="search"
 						autocomplete="off"
+						:spellcheck="false"
+						size="medium"
 						:disabled="showServersListLoading"
 						:placeholder="formatMessage(messages.searchPlaceholder, { count: filteredData.length })"
-						wrapper-class="w-full md:w-72"
+						wrapper-class="w-full md:w-72 !bg-transparent !shadow-[0_1px_1px_rgba(0,0,0,0.12)]"
+						input-class="!text-sm"
+						clearable
+						:clear-label="formatMessage(commonMessages.clearButton)"
 					/>
-					<Button type="colored" color="brand" @click="openPurchaseModal">
-						<PlusIcon />
+					<Button type="colored" color="brand" size="lg" @click="openPurchaseModal">
+						<PlusIcon aria-hidden="true" />
 						{{ formatMessage(messages.newServerButton) }}
 					</Button>
 				</div>
@@ -125,7 +130,7 @@
 					<div
 						v-for="i in 3"
 						:key="i"
-						class="flex animate-pulse flex-row items-center gap-4 overflow-x-hidden rounded-2xl border-[1px] border-solid border-button-bg bg-bg-raised p-4"
+						class="card-surface flex animate-pulse flex-row items-center gap-4 overflow-x-hidden border-button-bg bg-bg-raised p-4"
 					>
 						<div class="size-16 rounded-xl bg-button-bg"></div>
 						<div class="flex flex-1 flex-col gap-2">
@@ -223,10 +228,6 @@
 							{{ formatMessage(messages.noSharedServersFound) }}
 						</div>
 					</section>
-
-					<div v-if="filteredData.length === 0 && !isPollingForNewServers">
-						{{ formatMessage(messages.noServersFound) }}
-					</div>
 				</div>
 			</Transition>
 		</template>
@@ -234,7 +235,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Archon, Labrinth } from '@modrinth/api-client'
+import { type Archon, getApiErrorMessage, type Labrinth } from '@modrinth/api-client'
 import { HammerIcon, LoaderCircleIcon, PlusIcon, SearchIcon } from '@modrinth/assets'
 import {
 	CopyCode,
@@ -268,6 +269,7 @@ import MedalServerListing from '#ui/components/servers/marketing/MedalServerList
 import ServerListing from '#ui/components/servers/ServerListing.vue'
 import { serverKeys, serverListQueryOptions } from '#ui/composables/server-queries'
 import { createHostingPurchaseIntentContext, provideHostingPurchaseIntent } from '#ui/providers'
+import { commonMessages } from '#ui/utils/common-messages'
 
 const props = defineProps<{
 	stripePublishableKey: string
@@ -327,7 +329,6 @@ const messages = defineMessages({
 		id: 'servers.manage.checking-for-new-servers',
 		defaultMessage: 'Checking for new servers...',
 	},
-	noServersFound: { id: 'servers.manage.no-servers-found', defaultMessage: 'No servers found.' },
 	noOwnedServersFound: {
 		id: 'servers.manage.no-owned-servers-found',
 		defaultMessage: 'No servers you own match your search.',
@@ -663,18 +664,15 @@ const canOpenPurchaseModal = computed(() => {
 })
 
 function handleError(err: unknown) {
-	const error = err as Error & { data?: { description?: string } }
 	addNotification({
 		title: formatMessage(messages.handleErrorTitle),
 		type: 'error',
-		text: error?.message ?? error?.data?.description ?? String(err),
+		text: getApiErrorMessage(err),
 	})
 }
 
 function formatFetchError(error: unknown) {
-	return error instanceof Error && error.message
-		? error.message
-		: formatMessage(messages.unknownError)
+	return getApiErrorMessage(error, formatMessage(messages.unknownError))
 }
 
 function handleSignIn() {

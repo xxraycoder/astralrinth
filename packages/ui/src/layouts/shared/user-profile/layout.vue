@@ -7,7 +7,11 @@
 			fade="danger"
 			max-width="500px"
 		>
-			<Admonition type="critical" :header="formatMessage(messages.blockUserAdmonitionTitle)">
+			<Admonition
+				class="shadow-none"
+				type="critical"
+				:header="formatMessage(messages.blockUserAdmonitionTitle)"
+			>
 				{{ formatMessage(messages.blockUserAdmonitionBody, { username: user.username }) }}
 			</Admonition>
 
@@ -123,7 +127,7 @@
 								<span class="ml-1">(</span>
 								<button
 									type="button"
-									class="m-0 appearance-none border-0 bg-transparent p-0 font-[inherit] text-link disabled:cursor-wait disabled:opacity-70"
+									class="m-0 appearance-none border-0 bg-transparent p-0 font-[inherit] text-link hover:underline disabled:cursor-wait disabled:opacity-70"
 									:disabled="isLoadingGithubProfile"
 									@click="openGithubProfile"
 								>
@@ -236,7 +240,7 @@
 							<template #support-link>
 								<a
 									href="https://support.modrinth.com"
-									class="text-link"
+									class="text-link hover:underline"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
@@ -246,7 +250,7 @@
 							<template #email>
 								<a
 									href="mailto:support@modrinth.com"
-									class="text-link"
+									class="text-link hover:underline"
 									target="_blank"
 									rel="noopener noreferrer"
 								>
@@ -275,7 +279,7 @@
 
 				<EmptyState
 					v-if="showProjectsEmptyState"
-					type="empty"
+					:icon="BoxesIcon"
 					:heading="formatMessage(messages.profileNoProjectsLabel)"
 					:description="
 						isSelf ? formatMessage(messages.profileNoProjectsAuthDescription) : undefined
@@ -304,7 +308,7 @@
 							/>
 						</template>
 						<div
-							class="smart-clickable:outline-on-focus smart-clickable:highlight-on-hover flex h-full w-full flex-col gap-4 overflow-hidden rounded-2xl border-[1px] border-solid border-surface-4 bg-surface-3 p-4 text-left transition-all"
+							class="card-surface smart-clickable:outline-on-focus smart-clickable:highlight-on-hover flex h-full w-full flex-col gap-4 overflow-hidden p-4 text-left transition-all"
 						>
 							<div class="grid grid-cols-[auto_1fr] gap-4">
 								<Avatar :src="collection.icon_url" size="64px" no-shadow />
@@ -357,7 +361,7 @@
 
 				<EmptyState
 					v-if="showCollectionsEmptyState"
-					type="empty"
+					:icon="LibraryIcon"
 					:heading="formatMessage(messages.profileNoCollectionsLabel)"
 					:description="
 						isSelf ? formatMessage(messages.profileNoCollectionsAuthDescription) : undefined
@@ -373,8 +377,11 @@
 
 			<template #sidebar>
 				<div class="flex flex-col" :class="{ 'gap-4': variant === 'web' }">
-					<div v-if="sortedOrganizations.length > 0" :class="sidebarSectionClass">
-						<h2 class="m-0 mb-2 text-lg font-semibold text-contrast">
+					<div
+						v-if="sortedOrganizations.length > 0"
+						:class="[sidebarSectionClass, 'flex flex-col gap-3']"
+					>
+						<h2 class="m-0 text-lg font-semibold leading-none text-contrast">
 							{{ formatMessage(messages.profileOrganizations) }}
 						</h2>
 						<div class="flex flex-wrap gap-2">
@@ -413,7 +420,7 @@
 
 	<div v-else class="flex min-h-[24rem] items-center justify-center p-6">
 		<EmptyState
-			type="error"
+			:icon="UserXIcon"
 			:heading="formatMessage(messages.userNotFoundError)"
 			:description="formatMessage(messages.userLoadErrorDescription)"
 		>
@@ -430,6 +437,7 @@
 import type { Labrinth } from '@modrinth/api-client'
 import {
 	BanIcon,
+	BoxesIcon,
 	BoxIcon,
 	CheckIcon,
 	GlobeIcon,
@@ -437,6 +445,7 @@ import {
 	LinkIcon,
 	LockIcon,
 	SpinnerIcon,
+	UserXIcon,
 	XIcon,
 } from '@modrinth/assets'
 import {
@@ -540,8 +549,8 @@ const router = useRouter()
 const { formatMessage } = useVIntl()
 const sidebarSectionClass = computed(() =>
 	props.variant === 'app'
-		? 'border-0 border-b-[1px] border-solid border-[--brand-gradient-border] p-4'
-		: 'rounded-2xl border border-solid border-surface-4 bg-surface-3 p-4',
+		? 'border-0 border-b border-[--brand-gradient-border] p-4'
+		: 'card-surface p-4',
 )
 
 const messages = defineMessages({

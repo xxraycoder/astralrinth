@@ -49,6 +49,7 @@ export type GameInstance = {
 	force_fullscreen?: boolean
 	game_resolution?: [number, number]
 	hooks: Hooks
+	sandbox: SandboxOverrides
 	visible_tabs: {
 		files: boolean
 		worlds: boolean
@@ -179,6 +180,20 @@ type Hooks = {
 	post_exit?: string
 }
 
+type SandboxMode = 'never' | 'unrecognized' | 'always'
+
+type SandboxSettings = {
+	mode: SandboxMode
+	allow_network: boolean
+	allow_downloads: boolean
+	allow_documents: boolean
+	extra_paths: string[]
+}
+
+type SandboxOverrides = {
+	[K in keyof SandboxSettings]: SandboxSettings[K] | null
+}
+
 export type Manifest = {
 	gameVersions: ManifestGameVersion[]
 	versionGroups?: ManifestVersionGroup[]
@@ -210,6 +225,7 @@ export type AppSettings = {
 	default_page: 'Home' | 'Library'
 	collapsed_navigation: boolean
 	advanced_rendering: boolean
+	app_zoom: number
 	native_decorations: boolean
 	worlds_in_home: boolean
 	sync_theme_across_devices: boolean
@@ -240,12 +256,14 @@ export type AppSettings = {
 	friends_online_collapsed: boolean
 	friends_offline_collapsed: boolean
 	friends_pending_collapsed: boolean
+	friends_requests_collapsed: boolean
 	refocus_on_game_close: boolean
 	compact_instance_cards: boolean
 	show_play_time: boolean
 	warn_on_unknown_modpacks: boolean
 	skip_non_essential_warnings: boolean
 	hooks: Hooks
+	sandbox: SandboxSettings
 
 	custom_dir?: string
 	prev_custom_dir?: string

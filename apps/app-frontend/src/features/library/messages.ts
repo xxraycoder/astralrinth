@@ -7,6 +7,7 @@ export const libraryInstanceMessages = defineMessages({
 		defaultMessage: 'Install {name}',
 	},
 	installing: { id: 'app.library.instance.installing', defaultMessage: 'Installing...' },
+	pendingInstall: { id: 'app.library.instance.pending-install', defaultMessage: 'Pending install' },
 	selectWithName: {
 		id: 'app.library.instance.select-with-name',
 		defaultMessage: 'Select {name}',
@@ -38,5 +39,26 @@ export const libraryInstanceMessages = defineMessages({
 	sharedByYou: {
 		id: 'app.library.instance.shared-by-you',
 		defaultMessage: 'Shared by you',
+	},
+})
+
+export const libraryInstanceTypeMessages = defineMessages({
+	modpack: { id: 'app.library.filter.instance-type.modpack', defaultMessage: 'Modpack' },
+	server: { id: 'app.library.filter.instance-type.server', defaultMessage: 'Server' },
+	custom: { id: 'app.library.filter.instance-type.custom', defaultMessage: 'Custom' },
+})
+
+export const libraryGroupMessages = defineMessages({
+	addWithName: {
+		id: 'app.library.group.instance.add-with-name',
+		defaultMessage: 'Add {name}',
+	},
+	editName: {
+		id: 'app.library.group.edit-name',
+		defaultMessage: 'Edit group name',
+	},
+	addToGroup: {
+		id: 'app.library.group.context-menu.add-to-group',
+		defaultMessage: 'Add to group',
 	},
 })

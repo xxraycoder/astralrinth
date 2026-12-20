@@ -1,6 +1,12 @@
 <template>
-	<PageHeader :title="instance.name">
+	<PageHeader :title="instance.name" row-class="md:items-center">
 		<template #leading>
+			<PageHeaderBackButton
+				:label="formatMessage(commonMessages.backButton)"
+				:hidden="!browseTransition.active"
+				inert
+				aria-hidden="true"
+			/>
 			<Avatar
 				:src="iconSrc"
 				:alt="instance.name"
@@ -10,27 +16,8 @@
 			/>
 		</template>
 
-		<template
-			v-if="instance.launch_blocked || (instance.shared_instance && !instance.quarantined)"
-			#badges
-		>
-			<PageHeaderBadgeItem
-				v-if="instance.launch_blocked"
-				:icon="LockIcon"
-				aria-label="Locked instance information"
-				class="!border-orange !bg-highlight-orange !text-orange"
-			>
-				Locked
-			</PageHeaderBadgeItem>
-			<PageHeaderBadgeItem
-				v-else
-				:tooltip="sharedInstanceTooltip"
-				aria-label="Shared instance information"
-				class="!border-blue !bg-highlight-blue !text-blue"
-			>
-				Shared
-				<UnknownIcon class="block size-4 shrink-0 text-current" aria-hidden="true" />
-			</PageHeaderBadgeItem>
+		<template #badges>
+			<InstanceHeaderBadges :instance="instance" />
 		</template>
 
 		<template #metadata>
@@ -43,37 +30,25 @@
 				:ping="ping"
 				:minecraft-server="minecraftServer"
 				:show-instance-play-time="showInstancePlayTime"
-				:playtime-label="playtimeLabel ?? formatMessage(messages.neverPlayed)"
-			/>
+				:playtime-label="playtimeLabel ?? formatMessage(playtimeMessages.neverPlayed)"
+			>
+				<PageHeaderMetadataFadeItem :shown="browseTransition.active">
+					{{ browseHeading }}
+				</PageHeaderMetadataFadeItem>
+			</InstanceHeaderServerMetadata>
 			<PageHeaderMetadata v-else>
-				<PageHeaderMetadataItem
-					:icon="TagIcon"
-					:icon-props="{ tag: loaderDisplayName, enforceType: 'loader' }"
-					tooltip="Mod loader and Minecraft version"
-				>
-					{{ loaderLabel }}
-				</PageHeaderMetadataItem>
-				<PageHeaderMetadataItem
-					v-if="showInstancePlayTime && playtimeLabel"
-					:icon="TimerIcon"
-					tooltip="Total playtime"
-				>
-					{{ playtimeLabel }}
-				</PageHeaderMetadataItem>
-				<PageHeaderMetadataTimeItem
-					v-if="instance.last_played"
-					:icon="ClockIcon"
-					:date="instance.last_played"
-					:label="formatMessage(messages.lastPlayed)"
+				<InstanceMetadataItems
+					:instance="instance"
+					:show-instance-play-time="showInstancePlayTime"
 				/>
-				<PageHeaderMetadataItem v-else :icon="ClockIcon" tooltip="Last played">
-					{{ formatMessage(messages.neverPlayed) }}
-				</PageHeaderMetadataItem>
+				<PageHeaderMetadataFadeItem :shown="browseTransition.active">
+					{{ browseHeading }}
+				</PageHeaderMetadataFadeItem>
 			</PageHeaderMetadata>
 		</template>
 
 		<template #actions>
-			<PageHeaderActions>
+			<PageHeaderActions :fade-in="browseTransition.arrived" :fade-out="browseTransition.leaving">
 				<Button
 					v-if="playing"
 					type="colored"
@@ -174,21 +149,13 @@
 <script setup lang="ts">
 import type { Labrinth, SharedInstances } from '@modrinth/api-client'
 import {
-	ClockIcon,
 	DownloadIcon,
-	ExternalIcon,
-	EyeIcon,
-	EyeOffIcon,
-	FolderOpenIcon,
-	LockIcon,
 	MoreVerticalIcon,
 	PackageIcon,
 	PlayIcon,
 	ReportIcon,
 	SettingsIcon,
 	StopCircleIcon,
-	TimerIcon,
-	UnknownIcon,
 } from '@modrinth/assets'
 import { Button, IconButton, SplitButton, TeleportOverflowMenu } from '@modrinth/ui'
 import {
@@ -196,29 +163,26 @@ import {
 	type ButtonMenuOption,
 	commonMessages,
 	defineMessages,
-	formatLoaderLabel,
 	PageHeader,
 	PageHeaderActions,
-	PageHeaderBadgeItem,
+	PageHeaderBackButton,
 	PageHeaderMetadata,
-	PageHeaderMetadataItem,
-	PageHeaderMetadataTimeItem,
-	type ServerLoader,
-	TagIcon,
+	PageHeaderMetadataFadeItem,
+	type RouteLinkTransition,
 	useVIntl,
 } from '@modrinth/ui'
 import { computed } from 'vue'
 
-import { libraryInstanceMessages } from '@/features/library/messages'
+import { instanceBrowseHeadingMessage } from '@/features/browse/use-instance-browse-target'
+import InstanceHeaderBadges from '@/features/instances/InstanceHeaderBadges.vue'
+import InstanceMetadataItems from '@/features/instances/InstanceMetadataItems.vue'
+import { formatPlaytime, playtimeMessages } from '@/features/instances/playtime'
+import { useInstanceMenu } from '@/features/instances/use-instance-menu'
 import type { GameInstance } from '@/helpers/types'
 
 import InstanceHeaderServerMetadata from './instance-page-header-server-metadata.vue'
 
 const messages = defineMessages({
-	createShortcut: {
-		id: 'instance.action.create-shortcut',
-		defaultMessage: 'Create shortcut',
-	},
 	exportModpack: {
 		id: 'instance.action.export-modpack',
 		defaultMessage: 'Export modpack',
@@ -235,18 +199,6 @@ const messages = defineMessages({
 		id: 'instance.action.more-actions',
 		defaultMessage: 'More actions',
 	},
-	neverPlayed: {
-		id: 'instance.playtime.never-played',
-		defaultMessage: 'Never played',
-	},
-	lastPlayed: {
-		id: 'instance.last-played',
-		defaultMessage: 'Last played',
-	},
-	openFolder: {
-		id: 'instance.action.open-folder',
-		defaultMessage: 'Open folder',
-	},
 	repair: {
 		id: 'instance.action.repair',
 		defaultMessage: 'Repair',
@@ -262,14 +214,6 @@ const messages = defineMessages({
 	stopping: {
 		id: 'instance.action.stopping',
 		defaultMessage: 'Stopping...',
-	},
-	sharedInstanceTooltip: {
-		id: 'instance.shared-instance.tooltip',
-		defaultMessage: "This instance's content is being managed by someone else.",
-	},
-	sharedInstanceOwnerTooltip: {
-		id: 'instance.shared-instance.owner-tooltip',
-		defaultMessage: "This instance's content is being shared to other users.",
 	},
 })
 
@@ -289,8 +233,7 @@ const props = withDefaults(
 		statusOnline?: boolean
 		ping?: number
 		minecraftServer?: Labrinth.Projects.v3.Project['minecraft_server']
-		canHideFromLibrary?: boolean
-		hiddenFromLibrary?: boolean
+		browseTransition: RouteLinkTransition
 	}>(),
 	{
 		iconSrc: null,
@@ -306,8 +249,6 @@ const props = withDefaults(
 		hostingStatus: undefined,
 		ping: undefined,
 		minecraftServer: undefined,
-		canHideFromLibrary: false,
-		hiddenFromLibrary: false,
 	},
 )
 
@@ -319,46 +260,24 @@ const emit = defineEmits<{
 	settings: []
 	openFolder: []
 	export: []
-	createShortcut: []
-	toggleHidden: []
 	report: [event?: MouseEvent]
 }>()
 
 const installingStages = ['installing', 'pack_installing', 'minecraft_installing']
 
 const { formatMessage } = useVIntl()
+const { getDuplicateOption, getCreateShortcutOption, getOpenFolderOption, getEditIconOption } =
+	useInstanceMenu()
+
+const browseHeading = computed(() =>
+	formatMessage(
+		instanceBrowseHeadingMessage(props.browseTransition.route?.query.from === 'worlds'),
+	),
+)
 
 const isInstalling = computed(() => installingStages.includes(props.instance.install_stage))
 
-const loaderDisplayName = computed(() => formatLoaderLabel(props.instance.loader) as ServerLoader)
-const loaderLabel = computed(() =>
-	[loaderDisplayName.value, props.instance.game_version].filter(Boolean).join(' '),
-)
-const sharedInstanceTooltip = computed(() =>
-	formatMessage(
-		props.instance.shared_instance?.role === 'owner'
-			? messages.sharedInstanceOwnerTooltip
-			: messages.sharedInstanceTooltip,
-	),
-)
-const playtimeLabel = computed(() => {
-	const seconds = Math.floor(props.timePlayed)
-	if (seconds <= 0) {
-		return undefined
-	}
-
-	const hours = Math.floor(seconds / 3600)
-	if (hours >= 1) {
-		return `${hours} hour${hours > 1 ? 's' : ''}`
-	}
-
-	const minutes = Math.floor(seconds / 60)
-	if (minutes >= 1) {
-		return `${minutes} minute${minutes > 1 ? 's' : ''}`
-	}
-
-	return `${seconds} second${seconds === 1 ? '' : 's'}`
-})
+const playtimeLabel = computed(() => formatPlaytime(props.timePlayed, formatMessage))
 const serverPlayOptions = computed<ButtonMenuOption[]>(() => [
 	{
 		id: 'launch_instance',
@@ -369,12 +288,9 @@ const serverPlayOptions = computed<ButtonMenuOption[]>(() => [
 ])
 const moreActions = computed<ButtonMenuOption[]>(() => {
 	const actions: ButtonMenuOption[] = [
-		{
-			id: 'open-folder',
-			label: formatMessage(messages.openFolder),
-			icon: FolderOpenIcon,
-			action: () => emit('openFolder'),
-		},
+		getOpenFolderOption(props.instance.id, () => emit('openFolder')),
+		getEditIconOption(props.instance),
+		getDuplicateOption(props.instance),
 	]
 
 	if (!props.instance.quarantined) {
@@ -386,32 +302,7 @@ const moreActions = computed<ButtonMenuOption[]>(() => {
 		})
 	}
 
-	if (!props.instance.launch_blocked) {
-		actions.push({
-			id: 'create-shortcut',
-			label: formatMessage(messages.createShortcut),
-			icon: ExternalIcon,
-			action: () => emit('createShortcut'),
-		})
-	}
-
-	if (props.canHideFromLibrary) {
-		actions.push(
-			props.hiddenFromLibrary
-				? {
-						id: 'show-in-library',
-						label: formatMessage(libraryInstanceMessages.showInLibrary),
-						icon: EyeIcon,
-						action: () => emit('toggleHidden'),
-					}
-				: {
-						id: 'hide-from-library',
-						label: formatMessage(libraryInstanceMessages.hideFromLibrary),
-						icon: EyeOffIcon,
-						action: () => emit('toggleHidden'),
-					},
-		)
-	}
+	actions.push(getCreateShortcutOption(props.instance))
 
 	if (props.instance.shared_instance?.role === 'member') {
 		actions.push(

@@ -6,20 +6,19 @@ import {
 	injectNotificationManager,
 	Slider,
 	Toggle,
-	useSavable,
 	useVIntl,
 } from '@modrinth/ui'
-import { computed, onBeforeUnmount, onMounted } from 'vue'
+import { useMutation, useQueryClient } from '@tanstack/vue-query'
+import { computed } from 'vue'
 
 import AstralRinthSettingsPage from '@/components/ui/settings/astralrinth/AstralRinthSettingsPage.vue'
-import { GLASS_LEVEL_OPTIONS, type GlassLevel, useTheme } from '@/composables/use-theme.ts'
-import { injectAppSettingsModal } from '@/features/settings/app-settings-modal/context'
-import { get, set } from '@/helpers/settings.ts'
+import { GLASS_LEVEL_OPTIONS, useTheme } from '@/composables/use-theme.ts'
+import { type AppSettings, appSettingsKeys, get, set } from '@/helpers/settings.ts'
 
 const theme = useTheme()
-const settingsModal = injectAppSettingsModal()
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
+const queryClient = useQueryClient()
 
 const messages = defineMessages({
 	pageTitle: {
@@ -63,61 +62,56 @@ const messages = defineMessages({
 	},
 })
 
-type VisualSettingsState = {
-	liquidGlass: boolean
-	glassLevel: GlassLevel
-}
-
-function getVisualSettingsState(): VisualSettingsState {
-	return { liquidGlass: theme.advancedRendering, glassLevel: theme.glassLevel }
-}
-
-const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
-	getVisualSettingsState,
-	async () => {
-		const { liquidGlass, glassLevel } = current.value
-		const settings = await get()
-		settings.advanced_rendering = liquidGlass
-		await set(settings)
-		theme.advancedRendering = liquidGlass
-		theme.glassLevel = glassLevel
+const settingsMutation = useMutation({
+	mutationKey: appSettingsKeys.update,
+	scope: { id: 'app-settings' },
+	networkMode: 'always',
+	mutationFn: async (patch: Partial<AppSettings>) => {
+		await set({ ...(await get()), ...patch })
 	},
-)
+	onMutate: async (patch) => {
+		await queryClient.cancelQueries({ queryKey: appSettingsKeys.all })
+		const previousSettings = queryClient.getQueryData<AppSettings>(appSettingsKeys.all)
+		if (previousSettings) {
+			queryClient.setQueryData(appSettingsKeys.all, { ...previousSettings, ...patch })
+		}
+		return { previousSettings }
+	},
+	onError: (error, _patch, context) => {
+		if (context?.previousSettings) {
+			queryClient.setQueryData(appSettingsKeys.all, context.previousSettings)
+		}
+		handleError(error)
+	},
+	onSettled: async () => {
+		if (queryClient.isMutating({ mutationKey: appSettingsKeys.update }) === 1) {
+			await queryClient.invalidateQueries({ queryKey: appSettingsKeys.all })
+		}
+	},
+})
+
+const saving = computed(() => settingsMutation.isPending.value)
+
+async function setLiquidGlass(enabled: boolean): Promise<void> {
+	const previous = theme.advancedRendering
+	theme.advancedRendering = enabled
+	try {
+		await settingsMutation.mutateAsync({ advanced_rendering: enabled })
+	} catch {
+		theme.advancedRendering = previous
+	}
+}
 
 const glassLevelPosition = computed({
-	get: () => GLASS_LEVEL_OPTIONS.indexOf(current.value.glassLevel),
+	get: () => GLASS_LEVEL_OPTIONS.indexOf(theme.glassLevel),
 	set: (position: number) => {
-		current.value.glassLevel = GLASS_LEVEL_OPTIONS[position] ?? 'standard'
+		theme.glassLevel = GLASS_LEVEL_OPTIONS[position] ?? 'standard'
 	},
 })
 
 const glassLevelLabel = computed(
-	() =>
-		`${formatMessage(messages.glassLevelTitle)}: ${formatMessage(messages[current.value.glassLevel])}`,
+	() => `${formatMessage(messages.glassLevelTitle)}: ${formatMessage(messages[theme.glassLevel])}`,
 )
-
-async function saveVisualSettings(): Promise<void> {
-	try {
-		await save()
-	} catch (error) {
-		handleError(error)
-	}
-}
-
-onMounted(() => {
-	settingsModal.registerUnsavedChangesController({
-		hasChanges: () => hasChanges.value,
-		getOriginal: () => saved.value,
-		getModified: () => changes.value,
-		isSaving: () => saving.value,
-		reset,
-		save: saveVisualSettings,
-	})
-})
-
-onBeforeUnmount(() => {
-	settingsModal.registerUnsavedChangesController(null)
-})
 </script>
 
 <template>
@@ -155,10 +149,10 @@ onBeforeUnmount(() => {
 				<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.note) }}</p>
 				<Toggle
 					id="astralrinth-liquid-glass"
-					:model-value="current.liquidGlass"
+					:model-value="theme.advancedRendering"
 					:disabled="saving"
 					:aria-label="formatMessage(messages.liquidGlassTitle)"
-					@update:model-value="current.liquidGlass = $event ?? false"
+					@update:model-value="setLiquidGlass($event ?? false)"
 				/>
 			</div>
 			<div class="mt-5 flex flex-col gap-2">
@@ -171,7 +165,7 @@ onBeforeUnmount(() => {
 					:min="0"
 					:max="GLASS_LEVEL_OPTIONS.length - 1"
 					:step="1"
-					:disabled="!current.liquidGlass || saving"
+					:disabled="!theme.advancedRendering || saving"
 					:aria-label="glassLevelLabel"
 				/>
 				<div class="grid grid-cols-3 gap-2 text-sm text-secondary">
@@ -179,7 +173,7 @@ onBeforeUnmount(() => {
 						v-for="(level, index) in GLASS_LEVEL_OPTIONS"
 						:key="level"
 						:class="{
-							'font-semibold text-contrast': current.glassLevel === level,
+							'font-semibold text-contrast': theme.glassLevel === level,
 							'text-center': index === 1,
 							'text-right': index === 2,
 						}"

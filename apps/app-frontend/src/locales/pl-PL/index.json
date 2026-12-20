@@ -20,8 +20,8 @@
   "app.action-bar.install.dismiss": {
     "message": "Odrzuć"
   },
-  "app.action-bar.install.open-instance": {
-    "message": "Otwórz instancję"
+  "app.action-bar.install.inspect-details": {
+    "message": "Sprawdź szczegóły"
   },
   "app.action-bar.install.retry": {
     "message": "Spróbuj ponownie"
@@ -147,7 +147,7 @@
     "message": "Ukryj nazwę"
   },
   "app.appearance-settings.minimize-launcher.description": {
-    "message": "Minimalizuje Modrinth App po uruchomieniu Minecraft."
+    "message": "Minimalizuje aplikację Modrinth po uruchomieniu Minecraft."
   },
   "app.appearance-settings.minimize-launcher.title": {
     "message": "Minimalizuj aplikację"
@@ -204,7 +204,7 @@
     "message": "Ukryte instancje"
   },
   "app.behavior-settings.refocus-on-game-close.description": {
-    "message": "Przynieś okno Modrinth App na wierzch po wyjściu z gry."
+    "message": "Przynieś okno aplikacji Modrinth na wierzch po wyjściu z gry."
   },
   "app.behavior-settings.refocus-on-game-close.title": {
     "message": "Pokaż aplikację po wyjściu z gry"
@@ -281,9 +281,6 @@
   "app.browse.server-instance-content-warning": {
     "message": "Dodawanie treści może uniemożliwić Ci dołączenie do tego serwera. Każda dodana zawartość zostanie usunięta po aktualizacji zarządzanej zawartości serwera."
   },
-  "app.browse.server.installing": {
-    "message": "Instalowanie"
-  },
   "app.content-install.no-compatible-versions": {
     "message": "Nie znaleziono żadnych wersji pasujących do {compatibilityLabel}. Wybierz wersję, by zainstalować ją mimo tego. Zależności nie zostaną zainstalowane automatycznie."
   },
@@ -329,9 +326,6 @@
   "app.download-manager.canceling": {
     "message": "Przerywanie instalacji..."
   },
-  "app.download-manager.clear-all": {
-    "message": "Wyczyść wszystko"
-  },
   "app.download-manager.clear-completed": {
     "message": "Wyczyść wszystkie ukończone zadania"
   },
@@ -361,9 +355,6 @@
   },
   "app.download-manager.modpack-installation": {
     "message": "Instalacja paczki modów"
-  },
-  "app.download-manager.new-instance": {
-    "message": "Nowa instancja"
   },
   "app.download-manager.no-tasks": {
     "message": "Brak zadań"
@@ -395,6 +386,12 @@
   "app.download-manager.title": {
     "message": "Menedżer pobierania"
   },
+  "app.error.copied-debug-info": {
+    "message": "Skopiowano"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "Sprawdź informacje debugowania"
+  },
   "app.error.state-init.open-backups-folder": {
     "message": "Otwórz folder kopii zapasowych"
   },
@@ -418,9 +415,6 @@
   },
   "app.export-modal.modpack-name-placeholder": {
     "message": "Nazwa paczki modów"
-  },
-  "app.export-modal.version-number-label": {
-    "message": "Numer wersji"
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
@@ -461,9 +455,6 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "Pokaż wybór skórki na pasku bocznym"
   },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "Pokaż kartę Światy w instancjach"
-  },
   "app.features-settings.sidebar.title": {
     "message": "Pasek boczny"
   },
@@ -500,17 +491,11 @@
   "app.home.jump-back-in.never-played": {
     "message": "Nigdy nie grano"
   },
-  "app.home.jump-back-in.new-instance": {
-    "message": "Nowa instancja"
-  },
   "app.home.jump-back-in.resize": {
     "message": "Przeciągnij, by zmienić rozmiar"
   },
   "app.home.jump-back-in.title": {
     "message": "Wskocz do gry"
-  },
-  "app.home.jump-back-in.view-instance": {
-    "message": "Pokaż instancję"
   },
   "app.hosting.update-required.description": {
     "message": "Musisz pobrać aktualizacje, by móc korzystać z Modrinth Hosting poprzez Modrinth App"
@@ -522,7 +507,7 @@
     "message": "Podekscytowany Modrinth Bot"
   },
   "app.hosting.update-required.title": {
-    "message": "Wymagana aktualizacja Modrinth App"
+    "message": "Wymagana aktualizacja aplikacji Modrinth"
   },
   "app.install.phase.downloading_content": {
     "message": "Pobieranie zawartości"
@@ -578,17 +563,8 @@
   "app.install.phase.running_loader_processors": {
     "message": "Uruchamianie procesorów loadera"
   },
-  "app.instance.action.add-content": {
-    "message": "Dodaj zawartość"
-  },
-  "app.instance.action.copy-path": {
-    "message": "Kopiuj ścieżkę"
-  },
   "app.instance.action.edit": {
     "message": "Edytuj"
-  },
-  "app.instance.action.open-folder": {
-    "message": "Otwórz folder"
   },
   "app.instance.action.play": {
     "message": "Graj"
@@ -713,6 +689,24 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "Udostępniona zawartość"
   },
+  "app.instance.duplicate-modal.duplicate": {
+    "message": "Duplikuj"
+  },
+  "app.instance.duplicate-modal.header": {
+    "message": "Duplikuj"
+  },
+  "app.instance.duplicate-modal.icon.customize": {
+    "message": "Personalizuj"
+  },
+  "app.instance.duplicate-modal.icon.randomize": {
+    "message": "Losuj"
+  },
+  "app.instance.duplicate-modal.icon.upload": {
+    "message": "Prześlij"
+  },
+  "app.instance.duplicate-modal.name.label": {
+    "message": "Nazwa"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "Ta paczka modów jest już zainstalowana w instancji <bold>{instanceName}</bold>. Czy na pewno chcesz utworzyć duplikat?"
   },
@@ -725,9 +719,6 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "Instancja"
   },
-  "app.instance.mods.content-type-project": {
-    "message": "projekt"
-  },
   "app.instance.mods.freeze-content": {
     "message": "Zamróź wersje"
   },
@@ -736,12 +727,6 @@
   },
   "app.instance.mods.project-was-added": {
     "message": "Dodano \"{name}\""
-  },
-  "app.instance.mods.share-text": {
-    "message": "Sprawdź projekty, których używam w mojej paczce modów!"
-  },
-  "app.instance.mods.share-title": {
-    "message": "Udostępnianie zawartości paczki modów"
   },
   "app.instance.mods.successfully-uploaded": {
     "message": "Przesyłanie zakończone sukcesem"
@@ -799,9 +784,6 @@
   },
   "app.instance.share.locked.signed-out-heading": {
     "message": "Nie zalogowano"
-  },
-  "app.instance.share.locked.switch-account-button": {
-    "message": "Zmień konto"
   },
   "app.instance.share.locked.wrong-account-heading": {
     "message": "Złe konto"
@@ -899,9 +881,6 @@
   "app.instance.tab.share": {
     "message": "Udostępnianie"
   },
-  "app.instance.tab.worlds": {
-    "message": "Światy"
-  },
   "app.instance.worlds.add-server": {
     "message": "Dodaj serwer"
   },
@@ -937,9 +916,6 @@
   },
   "app.instance.worlds.no-worlds-heading": {
     "message": "Nie dodano żadnych światów ani serwerów"
-  },
-  "app.instance.worlds.refreshing": {
-    "message": "Odświeżanie..."
   },
   "app.instance.worlds.remove-server-modal.remove-button": {
     "message": "Usuń serwer"
@@ -1037,26 +1013,8 @@
   "app.library.actions.label": {
     "message": "Opcje biblioteki"
   },
-  "app.library.context-menu.create-instance": {
-    "message": "Nowa instancja"
-  },
-  "app.library.filter.add": {
-    "message": "Dodaj filtr"
-  },
-  "app.library.filter.clear": {
-    "message": "Wyczyść filtry"
-  },
   "app.library.filter.game-version": {
     "message": "Wersja gry"
-  },
-  "app.library.filter.install-state": {
-    "message": "Status instalacji"
-  },
-  "app.library.filter.install-state.installed": {
-    "message": "Zainstalowane"
-  },
-  "app.library.filter.install-state.not-installed": {
-    "message": "Nie zainstalowane"
   },
   "app.library.filter.instance-type": {
     "message": "Typ instancji"
@@ -1069,9 +1027,6 @@
   },
   "app.library.filter.instance-type.server": {
     "message": "Serwer"
-  },
-  "app.library.filter.label": {
-    "message": "Filtruj według"
   },
   "app.library.filter.loader": {
     "message": "Loader"
@@ -1103,20 +1058,11 @@
   "app.library.group-by.instance-type": {
     "message": "Typ instancji"
   },
-  "app.library.group-by.label": {
-    "message": "Grupuj według"
-  },
   "app.library.group-by.loader": {
     "message": "Loader"
   },
-  "app.library.group-by.none": {
-    "message": "Bez grupowania"
-  },
   "app.library.group.actions.label": {
     "message": "Opcje grupy"
-  },
-  "app.library.group.collapse": {
-    "message": "Zwiń grupę"
   },
   "app.library.group.context-menu.add-to-group": {
     "message": "Dodaj do grupy"
@@ -1127,9 +1073,6 @@
   "app.library.group.create.cancel": {
     "message": "Anuluj"
   },
-  "app.library.group.delete": {
-    "message": "Usuń grupę"
-  },
   "app.library.group.delete-description": {
     "message": "Instancje w tej grupie nie będą już zgrupowane."
   },
@@ -1138,9 +1081,6 @@
   },
   "app.library.group.empty": {
     "message": "Przeciągnij i upuść, aby dodać instancję."
-  },
-  "app.library.group.expand": {
-    "message": "Rozwiń grupę"
   },
   "app.library.group.favorites": {
     "message": "Ulubione"
@@ -1166,12 +1106,6 @@
   "app.library.group.instances-modal.title": {
     "message": "Dodaj instancje do \"{groupName}\""
   },
-  "app.library.group.move-down": {
-    "message": "Przesuń grupę do dołu"
-  },
-  "app.library.group.move-up": {
-    "message": "Przesuń grupę do góry"
-  },
   "app.library.group.name": {
     "message": "Nazwa grupy"
   },
@@ -1187,9 +1121,6 @@
   "app.library.group.name-too-long": {
     "message": "Nazwa grupy nie może być dłuższa niż {maxLength} znaków."
   },
-  "app.library.group.new": {
-    "message": "Nowa grupa"
-  },
   "app.library.group.no-instances-found": {
     "message": "Nie znaleziono żadnych instancji"
   },
@@ -1199,9 +1130,6 @@
   "app.library.group.search-instance": {
     "message": "Szukaj instancji"
   },
-  "app.library.group.ungrouped": {
-    "message": "Bez grupy"
-  },
   "app.library.group.unknown": {
     "message": "Nieznana grupa"
   },
@@ -1210,9 +1138,6 @@
   },
   "app.library.instance-hidden.title": {
     "message": "Ukryte z biblioteki"
-  },
-  "app.library.instance.action.add-content": {
-    "message": "Dodaj zawartość"
   },
   "app.library.instance.action.add-to-favorites": {
     "message": "Dodaj do ulubionych"
@@ -1224,7 +1149,7 @@
     "message": "Usuń"
   },
   "app.library.instance.action.duplicate": {
-    "message": "Duplikuj instancję"
+    "message": "Duplikuj"
   },
   "app.library.instance.action.hide-from-library": {
     "message": "Ukryj z biblioteki"
@@ -1244,6 +1169,9 @@
   "app.library.instance.action.remove-from-group": {
     "message": "Usuń z grupy"
   },
+  "app.library.instance.action.settings": {
+    "message": "Ustawienia"
+  },
   "app.library.instance.action.show-in-library": {
     "message": "Pokaż w bibliotece"
   },
@@ -1255,9 +1183,6 @@
   },
   "app.library.instance.action.unpublish-and-leave": {
     "message": "Cofnij publikację i opuść"
-  },
-  "app.library.instance.action.view-instance": {
-    "message": "Pokaż instancję"
   },
   "app.library.instance.actions.label": {
     "message": "Opcje instancji"
@@ -1279,9 +1204,6 @@
   },
   "app.library.instance.loading": {
     "message": "Instancja ładuje się..."
-  },
-  "app.library.instance.new": {
-    "message": "Nowa instancja"
   },
   "app.library.instance.open-with-name": {
     "message": "Otwórz {name}"
@@ -1322,26 +1244,14 @@
   "app.library.search.no-results.title": {
     "message": "Żadna instancja nie pasuje do wyszukiwania."
   },
-  "app.library.search.placeholder": {
-    "message": "Szukaj"
-  },
   "app.library.selection.aria-label": {
     "message": "Wybrane instancje"
   },
   "app.library.selection.deleting": {
     "message": "Usuwanie wybranych instancji"
   },
-  "app.library.selection.new-group": {
-    "message": "Nowa grupa"
-  },
-  "app.library.selection.remove-from-group": {
-    "message": "Usuń z grupy"
-  },
   "app.library.selection.removing-shared-instances": {
     "message": "Usuwanie wybranych współdzielonych instancji"
-  },
-  "app.library.selection.selected-count": {
-    "message": "Wybrano {count}"
   },
   "app.library.sort.date-created": {
     "message": "Data utworzenia"
@@ -1354,9 +1264,6 @@
   },
   "app.library.sort.hours-played": {
     "message": "Czas gry w godzinach"
-  },
-  "app.library.sort.label": {
-    "message": "Sortuj według"
   },
   "app.library.sort.last-played": {
     "message": "Ostatnio grane"
@@ -1383,10 +1290,10 @@
     "message": "{count, plural, one {To usuwa udostępnioną instancję z serwerów Modrinth. Osoby używające jej w aplikacji Modrinth przestaną otrzymywać aktualizacje, i będzie ona usunięta z twojej biblioteki.} few{To usuwa udostępnione instancje z serwerów Modrinth. Osoby używające ich w aplikacji Modrinth przestaną otrzymywać aktualizacje, i będą one usunięte z twojej biblioteki.} many {To usuwa udostępnione instancje z serwerów Modrinth. Osoby używające ich w aplikacji Modrinth przestaną otrzymywać aktualizacje, i będą one usunięte z twojej biblioteki.} other{To usuwa udostępnione instancje z serwerów Modrinth. Osoby używające ich w aplikacji Modrinth przestaną otrzymywać aktualizacje, i będą one usunięte z twojej biblioteki.}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
-    "message": "{count, plural, one {Cofanie publikacji udostępnionej instancji} few {Cofanie publikacji # udostępnionych instancji} many {Cofanie publikacji # udostępnionych instancji} other {Cofanie publikacji # udostępnionych instancji}}"
+    "message": "{count, plural, one {Cofanie publikacji udostępnionej instancji} other {Cofanie publikacji # udostępnionych instancji}}"
   },
   "app.library.unpublish-shared-instance.modal.header": {
-    "message": "{count, plural, one {Cofnij publikację udostępnionej instancji} few {Cofnij publikację # udoatępnionych instancjii} many {Cofnij publikację # udostępnionych instancjii} other {Cofnij publikację # udostępnionych instancji}}"
+    "message": "{count, plural, one {Cofnij publikację udostępnionej instancji} other {Cofnij publikację # udostępnionych instancji}}"
   },
   "app.modal.install-to-play.additional-context": {
     "message": "Dodatkowy kontekst"
@@ -1457,6 +1364,9 @@
   "app.modal.install-to-play.reviewed-files": {
     "message": "Pliki nieopublikowane w Modrinth nie są sprawdzane."
   },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "Środowisko zamknięte i instalacja"
+  },
   "app.modal.install-to-play.shared-instance": {
     "message": "Udostępniona instancja"
   },
@@ -1518,7 +1428,7 @@
     "message": "Wymagana jest aktualizacja"
   },
   "app.modal.update-to-play.update-required-description": {
-    "message": "Aktualizacja jest wymagana, by grać w {name}. Zaktualizuj do najnowszej wersji, aby uruchomić grę."
+    "message": "Wymagana jest aktualizacja, aby zagrać w <name>{name}</name>. Pobierz najnowszą wersję, aby uruchomić grę."
   },
   "app.nav.add-account": {
     "message": "Dodaj konto"
@@ -1546,9 +1456,6 @@
   },
   "app.nav.sign-in-to-modrinth-account": {
     "message": "Zaloguj się do Modrinth"
-  },
-  "app.nav.switch-account": {
-    "message": "Zmień konto"
   },
   "app.nav.upgrade-to-modrinth-plus": {
     "message": "Ulepsz do Modrinth+"
@@ -1631,14 +1538,8 @@
   "app.quick-instance-switcher.drag-tooltip": {
     "message": "Przeciągnij, aby zmienić rozmiar"
   },
-  "app.quick-instance-switcher.instance-locked": {
-    "message": "Ta instancja jest zablokowana"
-  },
   "app.quick-instance-switcher.title": {
     "message": "Ostatnie instancje"
-  },
-  "app.quick-instance-switcher.view-instance": {
-    "message": "Zobacz instalacje"
   },
   "app.restarting": {
     "message": "Uruchamianie ponowne..."
@@ -1676,23 +1577,14 @@
   "app.screenshots.go-to-instance": {
     "message": "Przejdź do instancji"
   },
-  "app.screenshots.group-by": {
-    "message": "Grupuj według"
-  },
   "app.screenshots.group.all-screenshots": {
     "message": "Wszystkie zrzuty ekranu"
-  },
-  "app.screenshots.group.collapse": {
-    "message": "Zwiń grupę"
   },
   "app.screenshots.group.custom": {
     "message": "Własna grupa"
   },
   "app.screenshots.group.date": {
     "message": "Data"
-  },
-  "app.screenshots.group.delete": {
-    "message": "Usuń grupę"
   },
   "app.screenshots.group.delete-description": {
     "message": "Zrzuty ekranu w tej grupie zostaną rozgrupowane."
@@ -1703,17 +1595,8 @@
   "app.screenshots.group.empty": {
     "message": "Przeciągnij i upuść, aby dodać zrzuty ekranu."
   },
-  "app.screenshots.group.expand": {
-    "message": "Rozwiń grupę"
-  },
   "app.screenshots.group.instance": {
     "message": "Instalacja"
-  },
-  "app.screenshots.group.new": {
-    "message": "Nowa grupa"
-  },
-  "app.screenshots.group.none": {
-    "message": "Bez grupowania"
   },
   "app.screenshots.group.this-month": {
     "message": "W tym miesiącu"
@@ -1723,9 +1606,6 @@
   },
   "app.screenshots.group.today": {
     "message": "Dziś"
-  },
-  "app.screenshots.group.ungrouped": {
-    "message": "Bez grupy"
   },
   "app.screenshots.group.yesterday": {
     "message": "Wczoraj"
@@ -1744,9 +1624,6 @@
   },
   "app.screenshots.preview.instance-and-date": {
     "message": "{instance} · {date}"
-  },
-  "app.screenshots.search": {
-    "message": "Szukaj"
   },
   "app.screenshots.select": {
     "message": "Wybierz {name}"
@@ -1772,38 +1649,23 @@
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} Zrzuty ekranu.zip"
   },
-  "app.screenshots.selection.remove-from-group": {
-    "message": "Usuń z grupy"
-  },
-  "app.screenshots.selection.selected-count": {
-    "message": "{count} Wybrano"
-  },
   "app.screenshots.selection.zip-archive": {
     "message": "Archiwum ZIP"
   },
   "app.screenshots.show-in-folder": {
     "message": "Pokaż w folderze"
   },
-  "app.screenshots.sort-by": {
-    "message": "Sortuj według"
-  },
   "app.screenshots.sort.name": {
     "message": "Nazwa"
   },
-  "app.screenshots.sort.newest": {
-    "message": "Najnowsze"
-  },
-  "app.screenshots.sort.oldest": {
-    "message": "Najstarsze"
-  },
   "app.server-sharing-update.notification.description": {
-    "message": "Zaproś znajomych, aby zagrać z instancją zarządzaną przez twój serwer."
+    "message": "Zaproś znajomych, aby mogli korzystać z instancji zarządzanej przez Twój serwer."
   },
   "app.server-sharing-update.notification.dismiss": {
     "message": "Odrzuć"
   },
   "app.server-sharing-update.notification.purchase-description": {
-    "message": "Zdobądź serwer i zaproś do niego znajomych z instancją zarządzaną przez niego."
+    "message": "Zdobądź serwer i zaproś do niego znajomych, by mogli grać w instancję zarządzaną automatycznie przez serwer."
   },
   "app.server-sharing-update.notification.view-update": {
     "message": "Zobacz nowości"
@@ -2471,6 +2333,9 @@
   "app.settings.game-options.setting.hostile-volume.label": {
     "message": "Wrogie stworzenia"
   },
+  "app.settings.game-options.setting.improved-fog.label": {
+    "message": "Ulepszona mgła"
+  },
   "app.settings.game-options.setting.improved-transparency.label": {
     "message": "Ulepszona przejrzystość"
   },
@@ -2645,6 +2510,9 @@
   "app.settings.game-options.setting.key-quick-actions.label": {
     "message": "Szybkie akcje"
   },
+  "app.settings.game-options.setting.key-repeat-recipe-or-trade.label": {
+    "message": "Powtórz recepturę/handel"
+  },
   "app.settings.game-options.setting.key-right.label": {
     "message": "Idź w prawo"
   },
@@ -2767,6 +2635,9 @@
   },
   "app.settings.game-options.setting.players-volume.label": {
     "message": "Gracze"
+  },
+  "app.settings.game-options.setting.prefer-dxgi-present.label": {
+    "message": "Preferuj DXGI"
   },
   "app.settings.game-options.setting.prioritize-chunk-updates.label": {
     "message": "Kreator chunków"
@@ -2919,16 +2790,31 @@
     "message": "Discord Rich Presence"
   },
   "app.settings.privacy.telemetry.description": {
-    "message": "Modrinth zbiera anonimowe dane analityczne i użytkowania, aby poprawić komfort naszych użytkowników i dostosować Twoje doświadczenia. Wyłączając tę opcję, rezygnujesz i Twoje dane nie będą już gromadzone."
+    "message": "Modrinth zbiera dane analityczne oraz informacje o sposobie korzystania z aplikacji np. o tym, z jakich funkcji korzystasz, aby pomóc nam ją ulepszać. Dane te nie są powiązane z Twoim imieniem, adresem e-mail ani kontem Modrinth. Wyłączając tę opcję, rezygnujesz z analityki, a Twoje dane przestaną być gromadzone."
+  },
+  "app.settings.privacy.telemetry.enable.title": {
+    "message": "Włącz telemetrię"
+  },
+  "app.settings.privacy.telemetry.installation-id.description": {
+    "message": "ID instalacji jest losowo wygenerowanym identyfikatorem dla tej kopii aplikacji Modrinth. Nie jest połączony z twoją nazwą, adresem e-mail lub kontem."
+  },
+  "app.settings.privacy.telemetry.installation-id.title": {
+    "message": "ID instalacji"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id": {
+    "message": "Zresetuj ID instalacji"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+    "message": "Reset ID instalacji"
   },
   "app.settings.privacy.telemetry.title": {
     "message": "Telemetria"
   },
   "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "Pokaż szczegóły kopiowania, gdy instalacja jest w kolejce lub uruchomiona. Jest zawsze dostępna dla nieudanych lub przerwanych instalacji."
+    "message": "Pokaż szczegóły inspekcji, gdy instalacja jest w kolejce lub uruchomiona. Jest zawsze dostępna dla nieudanych lub przerwanych instalacji."
   },
   "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "Zawsze pokazuj szczegóły kopii"
+    "message": "Zawsze pokazuj szczegóły inspekcji"
   },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "Aplikacja może ładować się wolniej, dopóki pamięć podręczna nie zostanie odbudowana."
@@ -2971,6 +2857,9 @@
   },
   "app.settings.resource-management.app-directory.modal.current": {
     "message": "Aktualny"
+  },
+  "app.settings.resource-management.app-directory.modal.drive-root": {
+    "message": "Wybierz folder zamiast górnej części dysku, żeby Twoje pliki się nie pomieszały z innymi plikami."
   },
   "app.settings.resource-management.app-directory.modal.header": {
     "message": "Zmień katalog aplikacji"
@@ -3092,6 +2981,93 @@
   "app.settings.resource-management.store.unused.label": {
     "message": "Nieużywany"
   },
+  "app.settings.sandbox.description": {
+    "message": "Uruchom instancje w środowisku zamkniętym, aby ograniczyć, do czego modyfikacje mają dostęp."
+  },
+  "app.settings.sandbox.disable.confirm": {
+    "message": "Wyłącz środowisko zamknięte"
+  },
+  "app.settings.sandbox.disable.description": {
+    "message": "Jeśli ktoś lub jakaś modyfikacja pyta cię o wyłączenie środowiska zamkniętego, może być to próba zyskania dostępu do twoich prywatnych danych. Przed wyłączeniem potwierdź, że rozumiesz ryzyka poniżej."
+  },
+  "app.settings.sandbox.disable.header": {
+    "message": "Wyłącz środowisko zamknięte?"
+  },
+  "app.settings.sandbox.disable.help": {
+    "message": "Jeśli masz jakieś pytania, <support>zapytaj pomocy technicznej</support> lub przeczytaj nasz <article>pomocny artykuł</article> przed kontynuacją."
+  },
+  "app.settings.sandbox.disable.risk.account.description": {
+    "message": "Ktoś może uzyskać dostęp do twojego konta, podszywać się pod ciebie lub zablokować twój dostęp."
+  },
+  "app.settings.sandbox.disable.risk.account.title": {
+    "message": "Przejąć twoje konto Minecraft"
+  },
+  "app.settings.sandbox.disable.risk.files.description": {
+    "message": "Twoje dokumenty, zdjęcia i inne pliki mogą zostać skradzione lub usunięte."
+  },
+  "app.settings.sandbox.disable.risk.files.title": {
+    "message": "Odczytać, zmodyfikować lub usunąć twoje pliki"
+  },
+  "app.settings.sandbox.disable.risk.passwords.description": {
+    "message": "Twój Discord, hasła przeglądarki i dane bankowe mogą zostać skradzione."
+  },
+  "app.settings.sandbox.disable.risk.passwords.title": {
+    "message": "Ukraść twoje hasła i loginy"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "Złośliwa modyfikacja może:"
+  },
+  "app.settings.sandbox.documents": {
+    "message": "Dostęp do odczytu folderu dokumenty"
+  },
+  "app.settings.sandbox.documents.description": {
+    "message": "Pozwala modyfikacji na odczyt plików w folderze Dokumenty."
+  },
+  "app.settings.sandbox.downloads": {
+    "message": "Dostęp do odczytu folderu pobrane"
+  },
+  "app.settings.sandbox.downloads.description": {
+    "message": "Pozwala modyfikacji na odczyt plików w folderze Pobrane."
+  },
+  "app.settings.sandbox.folders": {
+    "message": "Dostęp do innych folderów"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "Dodaj"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "Wybierz folder"
+  },
+  "app.settings.sandbox.folders.description": {
+    "message": "Umożliwia modom odczytywanie lub modyfikowanie wybranych plików. Unikaj folderów, które mogą zawierać wrażliwe dane."
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "Ścieżka folderu..."
+  },
+  "app.settings.sandbox.info": {
+    "message": "Środowisko zamknięte izoluje Minecraft, ograniczając dostęp modyfikacji do plików systemowych, folderu .minecraft oraz lokalizacji dozwolonych przez nas lub przez ciebie poniżej. Niektóre modyfikacje mogą nie działać, jeśli wymagany przez nie dostęp jest zablokowany. <link>Dowiedz się więcej</link>"
+  },
+  "app.settings.sandbox.instance.description": {
+    "message": "Uruchom instancję w zamkniętym środowisku, aby ograniczyć, gdzie modyfikacje mają dostęp."
+  },
+  "app.settings.sandbox.instance.title": {
+    "message": "Środowisko zamknięte"
+  },
+  "app.settings.sandbox.network": {
+    "message": "Dostęp do internetu"
+  },
+  "app.settings.sandbox.network.description": {
+    "message": "Pozwala na dostęp do internetu, serwerów wieloosobowych, oraz usług online."
+  },
+  "app.settings.sandbox.settings-title": {
+    "message": "Ustawienia środowiska"
+  },
+  "app.settings.sandbox.title": {
+    "message": "Środowiska zamknięte"
+  },
+  "app.settings.sandbox.unavailable": {
+    "message": "Środowisko zamknięte jest niedostępne na tym systemie operacyjnym, więc instancje, które wymagają go, nie uruchomią się: {reason}"
+  },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "Domyślne ustawienia instancji"
   },
@@ -3183,7 +3159,7 @@
     "message": "Edytuj ustawienia gry"
   },
   "app.settings.synced-options.game-settings.conflict-text": {
-    "message": "Wczytano najnowsze ustawienia. Sprawdź swoje zmiany i zapisz je ponownie."
+    "message": "Załadowaliśmy najnowsze ustawienia."
   },
   "app.settings.synced-options.game-settings.conflict-title": {
     "message": "Te ustawienia zmieniono w innym miejscu"
@@ -3221,9 +3197,6 @@
   "app.settings.synced-options.game-settings.retry": {
     "message": "Ponów próbę"
   },
-  "app.settings.synced-options.game-settings.save": {
-    "message": "Zapisz ustawienia"
-  },
   "app.settings.synced-options.game-settings.search": {
     "message": "Wyszukaj ustawienia..."
   },
@@ -3241,9 +3214,6 @@
   },
   "app.settings.synced-options.game-settings.title": {
     "message": "Ustawienia gry"
-  },
-  "app.settings.synced-options.game-settings.unsaved-changes": {
-    "message": "Masz niezapisane zmiany."
   },
   "app.settings.synced-options.game-settings.unsync-setting": {
     "message": "Wyłącz synchronizację ustawienia „{setting}” między instancjami"
@@ -3347,6 +3317,9 @@
   "app.settings.tabs.resources": {
     "message": "Zasoby"
   },
+  "app.settings.tabs.sandbox": {
+    "message": "Środowisko zamknięte"
+  },
   "app.settings.tabs.syncing": {
     "message": "Synchronizacja"
   },
@@ -3361,24 +3334,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "Wyczyścić pamięć podręczną aplikacji?"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "Skopiowano"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "Kopiuj szczegóły reklamy"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "Widzisz niestosowną lub obraźliwą reklamę? Skopiuj jej szczegóły, gdy jest wyświetlana i wyślij je do <support>obsługi Modrinth</support>. Sprawdzimy i usuniemy ją."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "Poczekaj, aż reklama zostanie załadowana i spróbuj ponownie."
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "Nie znaleziono reklamy"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "Zgłoś reklamę"
   },
   "app.shared-instance-publish.preparing": {
     "message": "Przygotowywanie aktualizacji..."
@@ -3403,12 +3358,6 @@
   },
   "app.sidebar.playing-as": {
     "message": "Graj jako"
-  },
-  "app.skins.add-button": {
-    "message": "Dodaj skórkę"
-  },
-  "app.skins.add-button.drag-and-drop": {
-    "message": "Przeciągnij i upuść"
   },
   "app.skins.apply-button": {
     "message": "Zastosuj"
@@ -3725,23 +3674,14 @@
   "app.welcome-screen.import-prompt": {
     "message": "Uciekasz z innego launchera?"
   },
-  "app.welcome-screen.more-options": {
-    "message": "Więcej opcji"
-  },
   "app.welcome-screen.quick-create-hint": {
     "message": "Wciśnij <shortcut>N</shortcut>, by szybko utworzyć instancję"
-  },
-  "app.welcome-screen.skip": {
-    "message": "Pomiń"
   },
   "app.welcome-screen.title": {
     "message": "Witaj na AstralRinth"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
-  },
-  "app.world.server-modal.select-an-option": {
-    "message": "Wybierz opcję"
   },
   "app.world.world-item.incompatible-version": {
     "message": "Niekompatybilna wersja {version}"
@@ -3791,23 +3731,8 @@
   "friends.action.add-friend": {
     "message": "Dodaj znajomego"
   },
-  "friends.action.view-friend-requests": {
-    "message": "{count} {count, plural, one {zaproszenie} few {zaproszenia} other {zaproszeń}} do znajomych"
-  },
-  "friends.add-friend.submit": {
-    "message": "Wyślij zaproszenie"
-  },
   "friends.add-friend.title": {
     "message": "Dodawanie znajomego"
-  },
-  "friends.add-friend.username.description": {
-    "message": "Może różnić się od nazwy użytkownika Minecraft!"
-  },
-  "friends.add-friend.username.placeholder": {
-    "message": "Wprowadź nazwę użytkownika Modrinth..."
-  },
-  "friends.add-friend.username.title": {
-    "message": "Jaka jest nazwa użytkownika Twojego znajomego?"
   },
   "friends.add-friends-to-share": {
     "message": "<link>Dodaj znajomych</link> by widzieć, w co grają!"
@@ -3848,9 +3773,6 @@
   "friends.search-friends-placeholder": {
     "message": "Szukaj znajomych..."
   },
-  "friends.section.heading": {
-    "message": "{title} - {count}"
-  },
   "friends.sign-in-to-add-friends": {
     "message": "<link>Zaloguj się na konto Modrinth</link> by dodać znajomych i widzieć, w co grają!"
   },
@@ -3863,23 +3785,65 @@
   "hosting.play.not-ready": {
     "message": "Ta instancja nie jest dostępna do uruchomienia. Sprawdź jej status w twojej bibliotece."
   },
+  "hosting.play.update-description": {
+    "message": "Zaktualizuj tę instancję do najnowszej wersji udostępnionej przez serwer przed dołączeniem."
+  },
   "hosting.play.update-to-play": {
     "message": "Zaktualizuj, by grać"
   },
-  "installation-settings.advanced.title": {
-    "message": "Zaawansowane"
+  "hosting.play.world-changed": {
+    "message": "Ten świat już nie jest aktywny lub nie został udostępniony. Otwórz panel serwera i naciśnij Graj na serwerze ponownie."
   },
   "installation-settings.relink-shared-instance.button": {
-    "message": "Podłącz ponownie wspólną instancję"
+    "message": "Połącz ponownie udostępnioną instancję"
+  },
+  "installation-settings.relink-shared-instance.description": {
+    "message": "Połącz tę instancję ponownie do udostępnionej instancji, od której została ona odłączona, używając linku z zaproszeniem lub identyfikatora."
+  },
+  "installation-settings.relink-shared-instance.modal.already-linked": {
+    "message": "Twoja instancja \"{name}\" jest już połączona z tą udostępnioną instancją."
+  },
+  "installation-settings.relink-shared-instance.modal.blocked-header": {
+    "message": "Tej instancji nie można ponownie połączyć"
+  },
+  "installation-settings.relink-shared-instance.modal.confirm-body": {
+    "message": "Ta instancja ponownie stanie się źródłem udostępnionej instancji. Członkowie będą otrzymywać zmiany, gdy publikujesz aktualizacje."
+  },
+  "installation-settings.relink-shared-instance.modal.description": {
+    "message": "Połącz ponownie tę instancję z udostępnioną instancją, której jesteś właścicielem."
+  },
+  "installation-settings.relink-shared-instance.modal.find-button": {
+    "message": "Znajdź udostępnioną instancję"
+  },
+  "installation-settings.relink-shared-instance.modal.header": {
+    "message": "Połącz ponownie udostępnioną instancję"
+  },
+  "installation-settings.relink-shared-instance.modal.input-label": {
+    "message": "Link do zaproszenia lub ID udostępnionej instancji"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
     "message": "https://modrinth.com/share/..."
   },
+  "installation-settings.relink-shared-instance.modal.mismatch-body": {
+    "message": "Ta instancja używa {localLoader} {localGameVersion}, ale udostępniona instancja używa {loader} {gameVersion}. Następne opublikowanie zmian ustawi udostępnioną instancję na wersję z tej instancji."
+  },
   "installation-settings.relink-shared-instance.modal.mismatch-header": {
     "message": "Inna wersja gry lub loadera"
   },
+  "installation-settings.relink-shared-instance.modal.not-owner": {
+    "message": "Tylko właściciel może ponownie połączyć udostępnioną instancję. Aby otrzymywać jej aktualizacje jako członek, zainstaluj ją ponownie z biblioteki."
+  },
   "installation-settings.relink-shared-instance.modal.relink-button": {
-    "message": "Podłącz ponownie"
+    "message": "Połącz ponownie"
+  },
+  "installation-settings.relink-shared-instance.modal.server-managed": {
+    "message": "Ta udostępniona instancja jest zarządzana przez serwer, więc nie może być ponownie połączona."
+  },
+  "installation-settings.relink-shared-instance.modal.version-summary": {
+    "message": "{loader} {gameVersion} · Wersja {version}"
+  },
+  "installation-settings.relink-shared-instance.title": {
+    "message": "Połącz ponownie udostępnioną instancję"
   },
   "installation-settings.shared-instance.linked-title": {
     "message": "Powiązana udostępniona instancja"
@@ -3919,9 +3883,6 @@
   },
   "instance.action.more-actions": {
     "message": "Więcej akcji"
-  },
-  "instance.action.open-folder": {
-    "message": "Otwórz folder"
   },
   "instance.action.repair": {
     "message": "Napraw"
@@ -4004,14 +3965,26 @@
   "instance.server-modal.resource-pack": {
     "message": "Paczka zasobów"
   },
-  "instance.settings.defaults.open-app-settings": {
-    "message": "Zarządzaj domyślnymi ustawieniami"
-  },
   "instance.settings.sidebar.label.game": {
     "message": "Gra"
   },
   "instance.settings.sidebar.label.instance": {
     "message": "Instancja"
+  },
+  "instance.settings.source.app-settings": {
+    "message": "Ustawienia aplikacji"
+  },
+  "instance.settings.source.customize": {
+    "message": "Dostosuj"
+  },
+  "instance.settings.source.reset-to-defaults": {
+    "message": "Przywróć do ustawień aplikacji"
+  },
+  "instance.settings.source.using-app-defaults": {
+    "message": "Używanie domyślnych ustawień z ustawień twojej aplikacji."
+  },
+  "instance.settings.source.using-custom": {
+    "message": "Używanie niestandardowych ustawień dla tej instancji"
   },
   "instance.settings.synced-options.data-override": {
     "message": "Wyłącz ten wyjątek synchronizacji, aby móc edytować synchronizowane dane."
@@ -4052,9 +4025,6 @@
   "instance.settings.tabs.behavior.screenshots.required": {
     "message": "Nie można ukryć karty Zrzuty ekranu, gdy ogólna strona Zrzuty ekranu jest wyłączona."
   },
-  "instance.settings.tabs.behavior.worlds": {
-    "message": "Pokaż kartę Światy"
-  },
   "instance.settings.tabs.general": {
     "message": "Ogólne"
   },
@@ -4076,8 +4046,11 @@
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Nie można duplikować podczas instalowania."
   },
+  "instance.settings.tabs.general.duplicate-button.tooltip.locked": {
+    "message": "Zablokowane instancje nie mogą być duplikowane."
+  },
   "instance.settings.tabs.general.duplicate-instance": {
-    "message": "Duplikuj instancję"
+    "message": "Duplikuj"
   },
   "instance.settings.tabs.general.duplicate-instance.description": {
     "message": "Tworzy kopię tej instancji, w tym światy, konfiguracje, mody, itp."
@@ -4099,9 +4072,6 @@
   },
   "instance.settings.tabs.general.edit-icon.select": {
     "message": "Wybierz ikonę"
-  },
-  "instance.settings.tabs.general.icon": {
-    "message": "Ikona"
   },
   "instance.settings.tabs.general.name": {
     "message": "Nazwa"
@@ -4130,9 +4100,6 @@
   "instance.settings.tabs.general.update-channel.select": {
     "message": "Wybierz kanał aktualizacji"
   },
-  "instance.settings.tabs.hooks.default-settings-description": {
-    "message": "Twoja instancja używa domyślnych poleceń uruchamiania, chyba że podasz je tutaj."
-  },
   "instance.settings.tabs.hooks.label": {
     "message": "Polecenia uruchamiania"
   },
@@ -4153,6 +4120,9 @@
   },
   "instance.settings.tabs.hooks.pre-launch.enter": {
     "message": "Wpisz komendę przed uruchomieniem..."
+  },
+  "instance.settings.tabs.hooks.settings-heading": {
+    "message": "Ustawienia haków uruchamiania"
   },
   "instance.settings.tabs.hooks.variables.description": {
     "message": "Haki uruchamiane w katalogu roboczym instancji, z następującymi zmiennymi:"
@@ -4193,9 +4163,6 @@
   "instance.settings.tabs.installation.locked": {
     "message": "Ustawienia instalacji są niedostępne, gdy ta instancja jest zablokowana."
   },
-  "instance.settings.tabs.java.default-settings-description": {
-    "message": "Twoja instancja używa domyślnych ustawień Java i pamięci, chyba że podasz je tutaj."
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "Zmienne środowiskowe..."
   },
@@ -4226,8 +4193,20 @@
   "instance.settings.tabs.java.recommended-java-version": {
     "message": "Java {version} jest rekomendowana dla wersji Minecraft tej instancji."
   },
+  "instance.settings.tabs.java.settings-heading": {
+    "message": "Ustawienia pamięci i Java"
+  },
+  "instance.settings.tabs.sandbox": {
+    "message": "Środowisko zamknięte"
+  },
+  "instance.settings.tabs.sandbox.settings-heading": {
+    "message": "Ustawienia środowiska zamkniętego"
+  },
   "instance.settings.tabs.sharing": {
     "message": "Udostępnianie"
+  },
+  "instance.settings.tabs.synced-options.app-settings": {
+    "message": "Ustawienia aplikacji"
   },
   "instance.settings.tabs.synced-options.command-history": {
     "message": "Wyłącz synchronizację historii poleceń"
@@ -4256,6 +4235,9 @@
   "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
     "message": "Synchronizacja ustawień gry jest wyłączona w ustawieniach aplikacji."
   },
+  "instance.settings.tabs.synced-options.heading": {
+    "message": "Synchronizowane ustawienia"
+  },
   "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
     "message": "Przed wprowadzeniem zmian zostanie utworzona kopia zapasowa zastępowanej wersji."
   },
@@ -4280,17 +4262,11 @@
   "instance.settings.tabs.synced-options.multiplayer-servers.override-description": {
     "message": "Przechowuj serwery trybu wieloosobowego tej instancji oddzielnie od synchronizowanych serwerów."
   },
-  "instance.settings.tabs.synced-options.open-app-settings": {
-    "message": "Zarządzaj synchronizowanymi ustawieniami"
-  },
   "instance.settings.tabs.synced-options.shared-settings.description": {
-    "message": "Włącz wyjątek, aby dana opcja miała osobne ustawienie dla tej instancji."
+    "message": "Włącz nadpisanie, aby wyłączyć synchronizację dla tej instancji."
   },
   "instance.settings.tabs.syncing": {
     "message": "Synchronizacja"
-  },
-  "instance.settings.tabs.window.default-settings-description": {
-    "message": "Twoja instancja używa domyślnych ustawień okna, chyba że podasz je tutaj."
   },
   "instance.settings.tabs.window.fullscreen": {
     "message": "Pełny ekran"
@@ -4310,6 +4286,9 @@
   "instance.settings.tabs.window.label": {
     "message": "Okno"
   },
+  "instance.settings.tabs.window.settings-heading": {
+    "message": "Ustawienia okna"
+  },
   "instance.settings.tabs.window.width": {
     "message": "Szerokość"
   },
@@ -4318,9 +4297,6 @@
   },
   "instance.settings.tabs.window.width.enter": {
     "message": "Wprowadź szerokość..."
-  },
-  "instance.settings.using-defaults": {
-    "message": "Używanie domyślnych"
   },
   "instance.shared-instance.error.title": {
     "message": "Coś poszło nie tak"
@@ -4340,6 +4316,12 @@
   "instance.shared-instance.network-error.title": {
     "message": "Błąd sieci"
   },
+  "instance.shared-instance.owner-behind.text": {
+    "message": "Nowa wersja została przesłana od innej instalacji Modrinth App. Zainstaluj ją, i spróbuj ponownie."
+  },
+  "instance.shared-instance.owner-behind.title": {
+    "message": "Nie udało się przesłać aktualizacji"
+  },
   "instance.shared-instance.owner-tooltip": {
     "message": "Zawartość tej instancji jest udostępniana dla innych użytkowników."
   },
@@ -4348,6 +4330,12 @@
   },
   "instance.shared-instance.unavailable.access-revoked-text": {
     "message": "Twój dostęp do udostępnionej instancji został odwołany. Instancja jest nadal dostępna, ale nie jest już połączona i nie będzie otrzymywać aktualizacji."
+  },
+  "instance.shared-instance.unavailable.locked-owner-text": {
+    "message": "Udostępniona instancja została zablokowana przez Zespół Moderacji Treści. Nie możesz już przesyłać aktualizacji lub ponownie udostępniać tej instancji."
+  },
+  "instance.shared-instance.unavailable.locked-owner-title": {
+    "message": "Zablokowano udostępnianie instancji"
   },
   "instance.shared-instance.unavailable.locked-text": {
     "message": "Ta udostępniona instancja została zablokowana przez zespół moderacyjny Modrinth. Nie będzie otrzymywać dalszych aktualizacji z instancji źródłowej."
@@ -4360,6 +4348,9 @@
   },
   "instance.shared-instance.unavailable.not-found-text": {
     "message": "Nie udało się znaleźć tej udostępnionej instancji. Twoja zainstalowana zawartość nadal znajduje się na tym urządzeniu."
+  },
+  "instance.shared-instance.unavailable.not-found-title": {
+    "message": "Udostępniona instancja niedostępna"
   },
   "instance.shared-instance.unavailable.text": {
     "message": "Twoja lokalna instancja jest nadal dostępna, ale nie jest już połączona i nie będzie otrzymywać aktualizacji."
@@ -4384,12 +4375,6 @@
   },
   "instance.worlds.desync-server.description": {
     "message": "Czy chcesz zachować ten serwer w innych synchronizowanych instancjach, czy go z nich usunąć?"
-  },
-  "instance.worlds.desync-server.keep": {
-    "message": "Zachowaj"
-  },
-  "instance.worlds.desync-server.remove": {
-    "message": "Usuń"
   },
   "instance.worlds.desync-server.title": {
     "message": "Wyłącz synchronizację serwera"
@@ -4550,20 +4535,8 @@
   "search.filter.locked.instance.sync": {
     "message": "Synchronizuj z instancją"
   },
-  "search.filter.locked.server": {
-    "message": "Dostarczone przez serwer"
-  },
   "search.filter.locked.server-environment.title": {
     "message": "Tylko mody po stronie klienta mogą być dodane do instancji serwera"
-  },
-  "search.filter.locked.server-game-version.title": {
-    "message": "Wersja gry jest dostarczona przez serwer"
-  },
-  "search.filter.locked.server-loader.title": {
-    "message": "Loader jest dostarczony przez serwer"
-  },
-  "search.filter.locked.server.sync": {
-    "message": "Synchronizuj z serwerem"
   },
   "settings.sidebar.label.account": {
     "message": "Konto"

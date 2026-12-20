@@ -57,20 +57,21 @@ function componentOptions(path, variableName) {
 	return options
 }
 
-const instances = loadFactories('pages/instance/query-options.ts')
+const instances = loadFactories('features/instances/queries.ts')
 const settings = loadFactories('helpers/settings.ts')
 const memory = loadFactories('features/java/queries.ts')
 const game = loadFactories('helpers/game-options.ts')
 const sync = loadFactories('helpers/synced-options.ts')
-const worlds = loadFactories('components/ui/world/queries.ts')
+const worlds = loadFactories('features/worlds/queries.ts')
 const servers = loadFactories('features/servers/queries.ts')
 
 const localOptions = [
 	instances.instanceListQueryOptions(),
 	instances.instanceDetailQueryOptions('instance'),
 	instances.instanceProcessesQueryOptions('instance'),
+	instances.processListQueryOptions(),
 	instances.instanceContentQueryOptions('instance'),
-	instances.instanceWorldsQueryOptions('instance'),
+	worlds.instanceWorldsQueryOptions('instance'),
 	instances.syncedScreenshotsQueryOptions(),
 	instances.instanceScreenshotsQueryOptions('instance'),
 	instances.screenshotGroupsQueryOptions(),
@@ -90,7 +91,6 @@ const componentQueries = [
 	['pages/instance/files/index.vue', 'instanceRootQuery'],
 	['pages/instance/files/index.vue', 'directoryQuery'],
 	['pages/instance/logs/index.vue', 'consoleHydrationQuery'],
-	['components/ui/world/RecentWorldsList.vue', 'processesQuery'],
 	['features/settings/app-settings-modal/index.vue', 'appInfo'],
 	['features/settings/system/resource-management-settings/content-storage.vue', 'storeUsage'],
 	['features/instances/settings-modal/behavior-settings.vue', 'globalSyncedOptionsQuery'],
@@ -105,7 +105,6 @@ const componentMutations = [
 		'features/settings/system/resource-management-settings/content-storage.vue',
 		'cacheLimitMutation',
 	],
-	['features/settings/syncing/game-settings-modal/use-editor.ts', 'previewMutation'],
 	['features/settings/syncing/game-settings-modal/use-editor.ts', 'saveMutation'],
 	['features/settings/instance-defaults/use-default-instance-settings.ts', 'mutation'],
 	['features/settings/syncing/command-history-modal.vue', 'saveMutation'],

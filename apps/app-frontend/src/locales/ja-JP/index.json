@@ -20,8 +20,8 @@
   "app.action-bar.install.dismiss": {
     "message": "閉じる"
   },
-  "app.action-bar.install.open-instance": {
-    "message": "インスタンスを表示"
+  "app.action-bar.install.inspect-details": {
+    "message": "詳細を確認する"
   },
   "app.action-bar.install.retry": {
     "message": "再試行"
@@ -192,7 +192,7 @@
     "message": "このデバイス上のライブラリから非表示にしたインスタンス。非表示のインスタンスは、Modrinthアカウントと同期されません。"
   },
   "app.behavior-settings.hidden-instances.empty": {
-    "message": "まだどのインスタンスも非表示にしていません"
+    "message": "まだどのインスタンスも非表示にしていません。"
   },
   "app.behavior-settings.hidden-instances.more-options": {
     "message": "追加のオプション"
@@ -281,9 +281,6 @@
   "app.browse.server-instance-content-warning": {
     "message": "コンテンツを追加すると、このサーバーに参加できなくなる場合があります。追加したコンテンツは、サーバーで管理されているコンテンツが更新されると削除されます。"
   },
-  "app.browse.server.installing": {
-    "message": "インストール中"
-  },
   "app.content-install.no-compatible-versions": {
     "message": "{compatibilityLabel} に一致する利用可能なバージョンがありません。このままインストールしますか？依存関係は自動的にインストールされません。"
   },
@@ -303,16 +300,16 @@
     "message": "アプリの設定で最初にリソースパックの同期をオンにしてください。"
   },
   "app.debug-export.canceling": {
-    "message": "エクスポートを取り消しています"
+    "message": "エクスポートを取り消しています…"
   },
   "app.debug-export.exporting": {
-    "message": "エクスポートしています"
+    "message": "エクスポートしています…"
   },
   "app.debug-export.finishing": {
-    "message": "終了処理をしています"
+    "message": "終了処理をしています…"
   },
   "app.debug-export.preparing": {
-    "message": "ファイルを準備しています"
+    "message": "ファイルを準備しています…"
   },
   "app.download-manager.active": {
     "message": "有効"
@@ -328,9 +325,6 @@
   },
   "app.download-manager.canceling": {
     "message": "インストールをキャンセル中…"
-  },
-  "app.download-manager.clear-all": {
-    "message": "全て消去"
   },
   "app.download-manager.clear-completed": {
     "message": "完了したすべてのタスクを消去"
@@ -362,9 +356,6 @@
   "app.download-manager.modpack-installation": {
     "message": "Modパックのインストール"
   },
-  "app.download-manager.new-instance": {
-    "message": "インスタンスを作成"
-  },
   "app.download-manager.no-tasks": {
     "message": "タスクはありません"
   },
@@ -395,6 +386,12 @@
   "app.download-manager.title": {
     "message": "ダウンロードマネージャー"
   },
+  "app.error.copied-debug-info": {
+    "message": "コピーしました"
+  },
+  "app.error.inspect-debug-info": {
+    "message": "デバッグ情報を確認する"
+  },
   "app.error.state-init.open-backups-folder": {
     "message": "バックアップフォルダーを開く"
   },
@@ -418,9 +415,6 @@
   },
   "app.export-modal.modpack-name-placeholder": {
     "message": "Modパック名"
-  },
-  "app.export-modal.version-number-label": {
-    "message": "バージョン番号"
   },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
@@ -461,9 +455,6 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "サイドバーにスキンセレクターを表示する"
   },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "インスタンスにワールドタブを表示する"
-  },
   "app.features-settings.sidebar.title": {
     "message": "サイドバー"
   },
@@ -500,17 +491,11 @@
   "app.home.jump-back-in.never-played": {
     "message": "未プレイ"
   },
-  "app.home.jump-back-in.new-instance": {
-    "message": "新しいインスタンス"
-  },
   "app.home.jump-back-in.resize": {
     "message": "ドラッグしてサイズ変更"
   },
   "app.home.jump-back-in.title": {
     "message": "さっそく遊ぶ"
-  },
-  "app.home.jump-back-in.view-instance": {
-    "message": "インスタンスを表示"
   },
   "app.hosting.update-required.description": {
     "message": "Modrinth Hostingを利用するには、Modrinth Appを更新してください"
@@ -578,17 +563,8 @@
   "app.install.phase.running_loader_processors": {
     "message": "ローダーのプロセッサーを実行中"
   },
-  "app.instance.action.add-content": {
-    "message": "コンテンツの追加"
-  },
-  "app.instance.action.copy-path": {
-    "message": "パスをコピー"
-  },
   "app.instance.action.edit": {
     "message": "編集"
-  },
-  "app.instance.action.open-folder": {
-    "message": "フォルダーを開く"
   },
   "app.instance.action.play": {
     "message": "プレイ"
@@ -719,6 +695,24 @@
   "app.instance.content.managed-content.shared-header": {
     "message": "共有されたコンテンツ"
   },
+  "app.instance.duplicate-modal.duplicate": {
+    "message": "複製"
+  },
+  "app.instance.duplicate-modal.header": {
+    "message": "複製"
+  },
+  "app.instance.duplicate-modal.icon.customize": {
+    "message": "カスタマイズ"
+  },
+  "app.instance.duplicate-modal.icon.randomize": {
+    "message": "ランダム化"
+  },
+  "app.instance.duplicate-modal.icon.upload": {
+    "message": "アップロード"
+  },
+  "app.instance.duplicate-modal.name.label": {
+    "message": "名前"
+  },
   "app.instance.modpack-already-installed.body": {
     "message": "このModパックは既に <bold>{instanceName}</bold> インスタンスにインストール済みです。本当に複製しますか？"
   },
@@ -731,9 +725,6 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "インスタンス"
   },
-  "app.instance.mods.content-type-project": {
-    "message": "プロジェクト"
-  },
   "app.instance.mods.freeze-content": {
     "message": "バージョンを凍結"
   },
@@ -745,12 +736,6 @@
   },
   "app.instance.mods.projects-were-added": {
     "message": "{count}件のプロジェクトが追加されました"
-  },
-  "app.instance.mods.share-text": {
-    "message": "私のModパックで使われているプロジェクトをチェック！"
-  },
-  "app.instance.mods.share-title": {
-    "message": "Modパックのコンテンツを共有"
   },
   "app.instance.mods.successfully-uploaded": {
     "message": "アップロードに成功しました"
@@ -811,9 +796,6 @@
   },
   "app.instance.share.locked.signed-out-heading": {
     "message": "サインインしていません"
-  },
-  "app.instance.share.locked.switch-account-button": {
-    "message": "アカウントを切り替える"
   },
   "app.instance.share.locked.wrong-account-heading": {
     "message": "アカウントが違います"
@@ -911,9 +893,6 @@
   "app.instance.tab.share": {
     "message": "共有"
   },
-  "app.instance.tab.worlds": {
-    "message": "ワールド"
-  },
   "app.instance.worlds.add-server": {
     "message": "サーバーを追加"
   },
@@ -949,9 +928,6 @@
   },
   "app.instance.worlds.no-worlds-heading": {
     "message": "サーバーやワールドが追加されていません"
-  },
-  "app.instance.worlds.refreshing": {
-    "message": "更新中…"
   },
   "app.instance.worlds.remove-server-modal.remove-button": {
     "message": "サーバーの削除"
@@ -1049,26 +1025,8 @@
   "app.library.actions.label": {
     "message": "ライブラリの操作"
   },
-  "app.library.context-menu.create-instance": {
-    "message": "新しいインスタンス"
-  },
-  "app.library.filter.add": {
-    "message": "フィルターを追加"
-  },
-  "app.library.filter.clear": {
-    "message": "フィルターを削除"
-  },
   "app.library.filter.game-version": {
     "message": "ゲームバージョン"
-  },
-  "app.library.filter.install-state": {
-    "message": "インストール状況"
-  },
-  "app.library.filter.install-state.installed": {
-    "message": "インストール済み"
-  },
-  "app.library.filter.install-state.not-installed": {
-    "message": "インストールされていません"
   },
   "app.library.filter.instance-type": {
     "message": "インスタンスの種類"
@@ -1081,9 +1039,6 @@
   },
   "app.library.filter.instance-type.server": {
     "message": "サーバー"
-  },
-  "app.library.filter.label": {
-    "message": "フィルター条件"
   },
   "app.library.filter.loader": {
     "message": "ローダー"
@@ -1115,20 +1070,11 @@
   "app.library.group-by.instance-type": {
     "message": "インスタンスの種類"
   },
-  "app.library.group-by.label": {
-    "message": "グループ化条件"
-  },
   "app.library.group-by.loader": {
     "message": "ローダー"
   },
-  "app.library.group-by.none": {
-    "message": "グループ化なし"
-  },
   "app.library.group.actions.label": {
     "message": "グループ化の操作"
-  },
-  "app.library.group.collapse": {
-    "message": "グループを折りたたむ"
   },
   "app.library.group.context-menu.add-to-group": {
     "message": "グループに追加"
@@ -1139,9 +1085,6 @@
   "app.library.group.create.cancel": {
     "message": "キャンセル"
   },
-  "app.library.group.delete": {
-    "message": "グループの削除"
-  },
   "app.library.group.delete-description": {
     "message": "このグループ内のインスタンスのグループ化が解除されます。"
   },
@@ -1150,9 +1093,6 @@
   },
   "app.library.group.empty": {
     "message": "ドラッグ＆ドロップでインスタンスを追加します。"
-  },
-  "app.library.group.expand": {
-    "message": "グループを展開"
   },
   "app.library.group.favorites": {
     "message": "お気に入り"
@@ -1178,12 +1118,6 @@
   "app.library.group.instances-modal.title": {
     "message": "インスタンスを「{groupName}」に追加"
   },
-  "app.library.group.move-down": {
-    "message": "グループを下に移動"
-  },
-  "app.library.group.move-up": {
-    "message": "グループを上に移動"
-  },
   "app.library.group.name": {
     "message": "グループ名"
   },
@@ -1199,9 +1133,6 @@
   "app.library.group.name-too-long": {
     "message": "グループ名を{maxLength}文字を超えて設定することはできません。"
   },
-  "app.library.group.new": {
-    "message": "新しいグループ"
-  },
   "app.library.group.no-instances-found": {
     "message": "インスタンスが見つかりません"
   },
@@ -1211,9 +1142,6 @@
   "app.library.group.search-instance": {
     "message": "インスタンスを検索"
   },
-  "app.library.group.ungrouped": {
-    "message": "グループ分けなし"
-  },
   "app.library.group.unknown": {
     "message": "不明なグループ"
   },
@@ -1222,9 +1150,6 @@
   },
   "app.library.instance-hidden.title": {
     "message": "ライブラリから隠す"
-  },
-  "app.library.instance.action.add-content": {
-    "message": "コンテンツの追加"
   },
   "app.library.instance.action.add-to-favorites": {
     "message": "お気に入りに追加"
@@ -1236,7 +1161,7 @@
     "message": "削除"
   },
   "app.library.instance.action.duplicate": {
-    "message": "インスタンスを複製"
+    "message": "複製"
   },
   "app.library.instance.action.hide-from-library": {
     "message": "ライブラリから隠す"
@@ -1256,6 +1181,9 @@
   "app.library.instance.action.remove-from-group": {
     "message": "グループから削除"
   },
+  "app.library.instance.action.settings": {
+    "message": "設定"
+  },
   "app.library.instance.action.show-in-library": {
     "message": "ライブラリに表示"
   },
@@ -1267,9 +1195,6 @@
   },
   "app.library.instance.action.unpublish-and-leave": {
     "message": "非公開にして終了"
-  },
-  "app.library.instance.action.view-instance": {
-    "message": "インスタンスを表示"
   },
   "app.library.instance.actions.label": {
     "message": "インスタンスの操作"
@@ -1291,9 +1216,6 @@
   },
   "app.library.instance.loading": {
     "message": "インスタンスを読み込み中…"
-  },
-  "app.library.instance.new": {
-    "message": "新しいインスタンス"
   },
   "app.library.instance.open-with-name": {
     "message": "{name}を開く"
@@ -1323,7 +1245,7 @@
     "message": "停止"
   },
   "app.library.leave-shared-instance.modal.admonition-body": {
-    "message": "{count, plural, =1 {この} other {これらの}}共有インスタンスへのアクセスを失ったためライブラリから削除されます。再度参加するには新しく招待を受ける必要があります。"
+    "message": "{count, plural, one {この共有インスタンスにはアクセスできなくなり、ライブラリから削除されます。再参加するには新たな招待が必要です。} other {これらの共有インスタンスにはアクセスできなくなり、ライブラリから削除されます。再参加するには新たな招待が必要です。}}"
   },
   "app.library.leave-shared-instance.modal.admonition-header": {
     "message": "{count, plural, =1 {} other {#件の}}共有インスタンスを解除する"
@@ -1334,26 +1256,14 @@
   "app.library.search.no-results.title": {
     "message": "該当するインスタンスがありません。"
   },
-  "app.library.search.placeholder": {
-    "message": "検索"
-  },
   "app.library.selection.aria-label": {
     "message": "選択中のインスタンス"
   },
   "app.library.selection.deleting": {
     "message": "選択したインスタンスを削除中"
   },
-  "app.library.selection.new-group": {
-    "message": "新しいグループ"
-  },
-  "app.library.selection.remove-from-group": {
-    "message": "グループから削除"
-  },
   "app.library.selection.removing-shared-instances": {
     "message": "選択した共有インスタンスを削除しています"
-  },
-  "app.library.selection.selected-count": {
-    "message": "{count}件を選択済み"
   },
   "app.library.sort.date-created": {
     "message": "作成日"
@@ -1366,9 +1276,6 @@
   },
   "app.library.sort.hours-played": {
     "message": "プレイ時間"
-  },
-  "app.library.sort.label": {
-    "message": "並び替え"
   },
   "app.library.sort.last-played": {
     "message": "最終プレイ"
@@ -1383,7 +1290,7 @@
     "message": "ライブラリ"
   },
   "app.library.unpublish-and-leave-shared-instances.modal.admonition-body": {
-    "message": "{unpublishCount, plural, other {あなたが所有する#件の共有インスタンスはModrinthのサーバーから削除され、利用者の}}更新の受け取りが停止されます。\n他の{leaveCount, plural, =1 {} other {#件の}}共有インスタンスへのアクセスを失い、再度参加するには新しく招待を受ける必要があります。これらすべてはライブラリから削除されます。"
+    "message": "{unpublishCount, plural, one {あなたが所有する#件の共有インスタンスがModrinthのサーバーから削除され、その利用者は} other {あなたが所有する#件の共有インスタンスがModrinthのサーバーから削除され、その利用者は}}更新を受け取れなくなります。{leaveCount, plural, one {もう一方の共有インスタンスにはアクセスできなくなり、再参加には新たな招待が必要です。} other {ほかの#件の共有インスタンスにはアクセスできなくなり、再参加には新たな招待が必要です。}}すべてライブラリから削除されます。"
   },
   "app.library.unpublish-and-leave-shared-instances.modal.admonition-header": {
     "message": "共有インスタンスの公開解除と終了"
@@ -1392,7 +1299,7 @@
     "message": "{count} 共有インスタンスを非公開にして終了"
   },
   "app.library.unpublish-shared-instance.modal.admonition-body": {
-    "message": "これにより{count, plural, =1 {} other {#件の}}共有インスタンスがModrinthのサーバーから削除されます。Modrinth Appでこれを使っている人は更新の受け取りが停止され、あなたのライブラリから削除されます。"
+    "message": "{count, plural, one {この共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこのインスタンスを使っている人には更新が届かなくなります。} other {これらの共有インスタンスがModrinthのサーバーとあなたのライブラリから削除されます。Modrinthアプリでこれらのインスタンスを使っている人には更新が届かなくなります。}}"
   },
   "app.library.unpublish-shared-instance.modal.admonition-header": {
     "message": "{count, plural, =1 {} other {#件の}}共有インスタンスの公開を取り消す"
@@ -1469,6 +1376,9 @@
   "app.modal.install-to-play.reviewed-files": {
     "message": "追加するファイルはModrinthの認証を受けていません。"
   },
+  "app.modal.install-to-play.sandbox-and-install": {
+    "message": "サンドボックス化してインストール"
+  },
   "app.modal.install-to-play.shared-instance": {
     "message": "共有インスタンス"
   },
@@ -1530,7 +1440,7 @@
     "message": "更新が必要です"
   },
   "app.modal.update-to-play.update-required-description": {
-    "message": "{name}をプレイするにはアップデートが必要です。ゲームを起動するには最新バージョンにアップデートしてください。"
+    "message": "<name>{name}</name>をプレイするには、アップデートが必要です。ゲームを起動するには、最新バージョンにアップデートしてください。"
   },
   "app.nav.add-account": {
     "message": "アカウントを追加"
@@ -1558,9 +1468,6 @@
   },
   "app.nav.sign-in-to-modrinth-account": {
     "message": "Modrinthへサインイン"
-  },
-  "app.nav.switch-account": {
-    "message": "アカウントの切り替え"
   },
   "app.nav.upgrade-to-modrinth-plus": {
     "message": "Modrinth+にアップグレード"
@@ -1643,17 +1550,11 @@
   "app.quick-instance-switcher.drag-tooltip": {
     "message": "ドラッグしてサイズ変更"
   },
-  "app.quick-instance-switcher.instance-locked": {
-    "message": "このインスタンスはロックされています"
-  },
   "app.quick-instance-switcher.title": {
     "message": "最近のインスタンス"
   },
-  "app.quick-instance-switcher.view-instance": {
-    "message": "インスタンスを表示"
-  },
   "app.restarting": {
-    "message": "再起動中..."
+    "message": "再起動中…"
   },
   "app.screenshots.copied": {
     "message": "コピーしました"
@@ -1688,23 +1589,14 @@
   "app.screenshots.go-to-instance": {
     "message": "インスタンスに移動"
   },
-  "app.screenshots.group-by": {
-    "message": "グループ化条件"
-  },
   "app.screenshots.group.all-screenshots": {
     "message": "すべてのスクリーンショット"
-  },
-  "app.screenshots.group.collapse": {
-    "message": "グループを折りたたむ"
   },
   "app.screenshots.group.custom": {
     "message": "カスタムグループ"
   },
   "app.screenshots.group.date": {
     "message": "日付"
-  },
-  "app.screenshots.group.delete": {
-    "message": "グループの削除"
   },
   "app.screenshots.group.delete-description": {
     "message": "このグループ内のスクリーンショットのグループ化が解除されます。"
@@ -1715,17 +1607,8 @@
   "app.screenshots.group.empty": {
     "message": "ドラッグ＆ドロップでスクリーンショットを追加します。"
   },
-  "app.screenshots.group.expand": {
-    "message": "グループを展開"
-  },
   "app.screenshots.group.instance": {
     "message": "インスタンス"
-  },
-  "app.screenshots.group.new": {
-    "message": "新しいグループ"
-  },
-  "app.screenshots.group.none": {
-    "message": "グループ化なし"
   },
   "app.screenshots.group.this-month": {
     "message": "今月"
@@ -1735,9 +1618,6 @@
   },
   "app.screenshots.group.today": {
     "message": "今日"
-  },
-  "app.screenshots.group.ungrouped": {
-    "message": "グループ化なし"
   },
   "app.screenshots.group.yesterday": {
     "message": "昨日"
@@ -1756,9 +1636,6 @@
   },
   "app.screenshots.preview.instance-and-date": {
     "message": "{instance} · {date}"
-  },
-  "app.screenshots.search": {
-    "message": "検索"
   },
   "app.screenshots.select": {
     "message": "{name}を選択"
@@ -1784,29 +1661,14 @@
   "app.screenshots.selection.instance-export-filename": {
     "message": "{instance} screenshots.zip"
   },
-  "app.screenshots.selection.remove-from-group": {
-    "message": "グループから削除"
-  },
-  "app.screenshots.selection.selected-count": {
-    "message": "{count}件を選択済み"
-  },
   "app.screenshots.selection.zip-archive": {
     "message": "ZIPアーカイブ"
   },
   "app.screenshots.show-in-folder": {
     "message": "フォルダーで表示"
   },
-  "app.screenshots.sort-by": {
-    "message": "並び替え"
-  },
   "app.screenshots.sort.name": {
     "message": "名前順"
-  },
-  "app.screenshots.sort.newest": {
-    "message": "新しい順"
-  },
-  "app.screenshots.sort.oldest": {
-    "message": "古い順"
   },
   "app.server-sharing-update.notification.description": {
     "message": "サーバーによって管理されるインスタンスでプレイするフレンドを招待します。"
@@ -2292,7 +2154,7 @@
     "message": "攻撃力変動の表示"
   },
   "app.settings.game-options.setting.auto-jump.description": {
-    "message": "1ブロックの高さの障害物を自動でジャンプします。"
+    "message": "一ブロックの高さの障害物を自動でジャンプします。"
   },
   "app.settings.game-options.setting.auto-jump.label": {
     "message": "自動ジャンプ"
@@ -2483,6 +2345,9 @@
   "app.settings.game-options.setting.hostile-volume.label": {
     "message": "敵対的生物"
   },
+  "app.settings.game-options.setting.improved-fog.label": {
+    "message": "改良された霧"
+  },
   "app.settings.game-options.setting.improved-transparency.label": {
     "message": "透明度の向上"
   },
@@ -2657,6 +2522,9 @@
   "app.settings.game-options.setting.key-quick-actions.label": {
     "message": "クイックアクション"
   },
+  "app.settings.game-options.setting.key-repeat-recipe-or-trade.label": {
+    "message": "レシピ/取引を繰り返す"
+  },
   "app.settings.game-options.setting.key-right.label": {
     "message": "右"
   },
@@ -2779,6 +2647,9 @@
   },
   "app.settings.game-options.setting.players-volume.label": {
     "message": "プレイヤー"
+  },
+  "app.settings.game-options.setting.prefer-dxgi-present.label": {
+    "message": "DXGI presentを優先"
   },
   "app.settings.game-options.setting.prioritize-chunk-updates.label": {
     "message": "チャンクの更新を優先"
@@ -2931,16 +2802,31 @@
     "message": "Discord Rich Presence"
   },
   "app.settings.privacy.telemetry.description": {
-    "message": "Modrinthはユーザー体験の向上および最適化のために、匿名化されたアナリティクスと利用データを収集しています。このオプションをオフにすることで無効化（オプトアウト）され、以降データの収集は行われません。"
+    "message": "Modrinthは、アプリの改善に役立つように、どの機能が使用されるかなどの分析データと使用状況データを収集します。 このデータは、お客様の名前、メールアドレス、Modrinthアカウントにリンクされていません。 このオプションを無効にすると、オプトアウトし、データは収集されなくなります。"
+  },
+  "app.settings.privacy.telemetry.enable.title": {
+    "message": "データ収集を許可"
+  },
+  "app.settings.privacy.telemetry.installation-id.description": {
+    "message": "インストール ID は、Modrinth アプリのこのコピーに対してランダムに生成された識別子です。名前、メールアドレス、またはアカウントにリンクされていません。"
+  },
+  "app.settings.privacy.telemetry.installation-id.title": {
+    "message": "インストール ID"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id": {
+    "message": "インストールIDをリセット"
+  },
+  "app.settings.privacy.telemetry.reset-installation-id.success.title": {
+    "message": "インストールIDのリセット"
   },
   "app.settings.privacy.telemetry.title": {
     "message": "テレメトリ"
   },
   "app.settings.resource-management.always-show-copy-details.description": {
-    "message": "インストールの保留中または実行中に「詳細をコピー」アクションを表示します。失敗または中断されたインストールでは常に利用可能です。"
+    "message": "インストールがキューに入っている間または実行中に、「詳細を確認」アクションを表示します。失敗または中断されたインストールでは、常に利用できます。"
   },
   "app.settings.resource-management.always-show-copy-details.title": {
-    "message": "「詳細をコピー」を常に表示"
+    "message": "常に「詳細を確認」を表示する"
   },
   "app.settings.resource-management.app-cache.confirm.description": {
     "message": "キャッシュが再構築されるまで、アプリの読み込みが遅くなる場合があります。"
@@ -3107,6 +2993,93 @@
   "app.settings.resource-management.store.unused.label": {
     "message": "未使用"
   },
+  "app.settings.sandbox.description": {
+    "message": "Modがアクセスできる範囲を制限するため、サンドボックス内でインスタンスを起動します。"
+  },
+  "app.settings.sandbox.disable.confirm": {
+    "message": "サンドボックスを無効にする"
+  },
+  "app.settings.sandbox.disable.description": {
+    "message": "オンライン上の誰かやモデレーターからサンドボックスの無効化を求められた場合、その人物はあなたの個人データへのアクセスを試みている可能性があります。無効化する前に、以下のリスクを十分に理解していることを確認してください。"
+  },
+  "app.settings.sandbox.disable.header": {
+    "message": "サンドボックスを無効にしますか？"
+  },
+  "app.settings.sandbox.disable.help": {
+    "message": "ご不明な点がございましたら、 <support>サポート</support> までお問い合わせいただくか、 <article>ヘルプ 記事</article> をお読みください。"
+  },
+  "app.settings.sandbox.disable.risk.account.description": {
+    "message": "アカウントへの不正アクセスやなりすまし、アカウントのロックアウトにつながるおそれがあります。"
+  },
+  "app.settings.sandbox.disable.risk.account.title": {
+    "message": "Minecraft アカウントを引き継ぐ"
+  },
+  "app.settings.sandbox.disable.risk.files.description": {
+    "message": "あなたの書類や写真、その他のファイルが盗まれたり消去されたりするおそれがあります。"
+  },
+  "app.settings.sandbox.disable.risk.files.title": {
+    "message": "ファイルを読み取る、変更する、または削除する"
+  },
+  "app.settings.sandbox.disable.risk.passwords.description": {
+    "message": "Discordやブラウザのパスワード、銀行の認証情報などが盗まれるおそれがあります。"
+  },
+  "app.settings.sandbox.disable.risk.passwords.title": {
+    "message": "パスワードとログイン情報を盗む"
+  },
+  "app.settings.sandbox.disable.risks-title": {
+    "message": "悪意あるModによって次の被害が起きる可能性があります："
+  },
+  "app.settings.sandbox.documents": {
+    "message": "ドキュメントフォルダーへの読み取り専用アクセス"
+  },
+  "app.settings.sandbox.documents.description": {
+    "message": "Modが「ドキュメント」フォルダー内のファイルを読み取れるようにします。"
+  },
+  "app.settings.sandbox.downloads": {
+    "message": "ダウンロードフォルダーへの読み取り専用アクセス"
+  },
+  "app.settings.sandbox.downloads.description": {
+    "message": "Modが「ダウンロード」フォルダー内のファイルを読み取れるようにします。"
+  },
+  "app.settings.sandbox.folders": {
+    "message": "その他のフォルダーへのアクセス"
+  },
+  "app.settings.sandbox.folders.add": {
+    "message": "追加"
+  },
+  "app.settings.sandbox.folders.browse": {
+    "message": "フォルダを参照"
+  },
+  "app.settings.sandbox.folders.description": {
+    "message": "選択したフォルダー内のファイルをModが読み取りまたは変更できるようにします。アクセスを許可しても問題ないフォルダーのみを追加してください。"
+  },
+  "app.settings.sandbox.folders.placeholder": {
+    "message": "フォルダーへのパス…"
+  },
+  "app.settings.sandbox.info": {
+    "message": "サンドボックスはMinecraftを隔離し、Modがアクセスできる範囲をシステムファイル、.minecraft、およびアプリ側またはあなたが下で許可した項目に制限します。必要なアクセスがサンドボックスでブロックされると、一部のModが動作しない場合があります。 <link>詳細はこちら</link>"
+  },
+  "app.settings.sandbox.instance.description": {
+    "message": "Modがアクセスできる範囲を制限するため、このインスタンスをサンドボックス内で起動します。"
+  },
+  "app.settings.sandbox.instance.title": {
+    "message": "インスタンスをサンドボックス化"
+  },
+  "app.settings.sandbox.network": {
+    "message": "ネットワークへのアクセス"
+  },
+  "app.settings.sandbox.network.description": {
+    "message": "インターネット、マルチプレイサーバー、オンラインサービスへの接続を許可します。"
+  },
+  "app.settings.sandbox.settings-title": {
+    "message": "サンドボックス設定"
+  },
+  "app.settings.sandbox.title": {
+    "message": "サンドボックスインスタンス"
+  },
+  "app.settings.sandbox.unavailable": {
+    "message": "このシステムではサンドボックスを利用できないため、サンドボックスを必要とするインスタンスは起動できません：{reason}"
+  },
   "app.settings.sidebar.label.instance-defaults": {
     "message": "インスタンスのデフォルト"
   },
@@ -3198,7 +3171,7 @@
     "message": "ゲーム設定を編集"
   },
   "app.settings.synced-options.game-settings.conflict-text": {
-    "message": "最新の設定を読み込んでいます。変更を確認し、もう一度保存してください。"
+    "message": "最新の設​​定を読み込みました。変更内容を確認してもう一度お試しください。"
   },
   "app.settings.synced-options.game-settings.conflict-title": {
     "message": "これらの設定は他の場所で変更されました"
@@ -3236,9 +3209,6 @@
   "app.settings.synced-options.game-settings.retry": {
     "message": "再試行"
   },
-  "app.settings.synced-options.game-settings.save": {
-    "message": "設定を保存"
-  },
   "app.settings.synced-options.game-settings.search": {
     "message": "設定を検索…"
   },
@@ -3256,9 +3226,6 @@
   },
   "app.settings.synced-options.game-settings.title": {
     "message": "ゲーム設定"
-  },
-  "app.settings.synced-options.game-settings.unsaved-changes": {
-    "message": "保存されていない変更があります。"
   },
   "app.settings.synced-options.game-settings.unsync-setting": {
     "message": "インスタンス間で {setting} の同期を停止"
@@ -3362,6 +3329,9 @@
   "app.settings.tabs.resources": {
     "message": "リソース"
   },
+  "app.settings.tabs.sandbox": {
+    "message": "サンドボックス化"
+  },
   "app.settings.tabs.syncing": {
     "message": "同期中"
   },
@@ -3376,24 +3346,6 @@
   },
   "app.settings.troubleshooting.clear-cache.confirm.title": {
     "message": "アプリのキャッシュを消去しますか？"
-  },
-  "app.settings.troubleshooting.report-ad.copied": {
-    "message": "コピーしました"
-  },
-  "app.settings.troubleshooting.report-ad.copy": {
-    "message": "広告の詳細をコピー"
-  },
-  "app.settings.troubleshooting.report-ad.description": {
-    "message": "不適切または不適切な広告が表示されていますか？表示中にその詳細をコピーし、 <support>Modrinth Support</support>に送信してください。 私たちはそれを確認し削除いたします。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.text": {
-    "message": "広告が読み込まれるのを待ち、もう一度やり直してください。"
-  },
-  "app.settings.troubleshooting.report-ad.no-ad.title": {
-    "message": "広告が見つかりません"
-  },
-  "app.settings.troubleshooting.report-ad.title": {
-    "message": "広告を報告"
   },
   "app.shared-instance-publish.preparing": {
     "message": "アップデートを準備中…"
@@ -3418,12 +3370,6 @@
   },
   "app.sidebar.playing-as": {
     "message": "プレイ中のアカウント"
-  },
-  "app.skins.add-button": {
-    "message": "スキンを追加"
-  },
-  "app.skins.add-button.drag-and-drop": {
-    "message": "ドラッグ＆ドロップ"
   },
   "app.skins.apply-button": {
     "message": "適用"
@@ -3740,23 +3686,14 @@
   "app.welcome-screen.import-prompt": {
     "message": "別のランチャーから移行中ですか？"
   },
-  "app.welcome-screen.more-options": {
-    "message": "その他のオプション"
-  },
   "app.welcome-screen.quick-create-hint": {
     "message": "<shortcut>N</shortcut>を押してインスタンスをクイック作成"
-  },
-  "app.welcome-screen.skip": {
-    "message": "スキップ"
   },
   "app.welcome-screen.title": {
     "message": "AstralRinthへようこそ"
   },
   "app.world.server-modal.placeholder-address": {
     "message": "example.modrinth.gg"
-  },
-  "app.world.server-modal.select-an-option": {
-    "message": "オプションを選択"
   },
   "app.world.world-item.incompatible-version": {
     "message": "互換性の無いバージョン {version}"
@@ -3806,23 +3743,8 @@
   "friends.action.add-friend": {
     "message": "フレンドを追加"
   },
-  "friends.action.view-friend-requests": {
-    "message": "{count}件のフレンドリクエスト"
-  },
-  "friends.add-friend.submit": {
-    "message": "フレンド申請を送信"
-  },
   "friends.add-friend.title": {
     "message": "フレンドを追加中"
-  },
-  "friends.add-friend.username.description": {
-    "message": "これはMinecraftのユーザー名とは異なる可能性があります！"
-  },
-  "friends.add-friend.username.placeholder": {
-    "message": "Modrinthユーザー名を入力…"
-  },
-  "friends.add-friend.username.title": {
-    "message": "あなたのフレンドのModrinthユーザー名は何ですか？"
   },
   "friends.add-friends-to-share": {
     "message": "<link>友達を追加</link>して、彼らが何をしているか見てみよう！"
@@ -3863,9 +3785,6 @@
   "friends.search-friends-placeholder": {
     "message": "フレンドを検索…"
   },
-  "friends.section.heading": {
-    "message": "{title} - {count}"
-  },
   "friends.sign-in-to-add-friends": {
     "message": "<link>Modrinthアカウントにサインイン</link>して友達を追加し、彼らがプレイしているゲームをチェックしよう！"
   },
@@ -3886,9 +3805,6 @@
   },
   "hosting.play.world-changed": {
     "message": "このワールドはアクティブでないか、共有されていません。サーバーパネルを開き、もう一度「サーバーを開始」をしてください。"
-  },
-  "installation-settings.advanced.title": {
-    "message": "高度"
   },
   "installation-settings.relink-shared-instance.button": {
     "message": "共有インスタンスを再リンク"
@@ -3918,7 +3834,7 @@
     "message": "招待リンクまたは共有インスタンスID"
   },
   "installation-settings.relink-shared-instance.modal.input-placeholder": {
-    "message": "https://modrinth.com/share/..."
+    "message": "https://modrinth.com/share/…"
   },
   "installation-settings.relink-shared-instance.modal.mismatch-body": {
     "message": "このインスタンスは {localLoader} {localGameVersion}を使用しますが、共有インスタンスは {loader} {gameVersion}を使用します。 次回の公開は、共有インスタンスをこのインスタンスに一致させるために変更します。"
@@ -3979,9 +3895,6 @@
   },
   "instance.action.more-actions": {
     "message": "その他の操作"
-  },
-  "instance.action.open-folder": {
-    "message": "フォルダーを開く"
   },
   "instance.action.repair": {
     "message": "修復"
@@ -4064,20 +3977,26 @@
   "instance.server-modal.resource-pack": {
     "message": "リソースパック"
   },
-  "instance.settings.defaults.open-app-settings": {
-    "message": "デフォルト設定を管理する"
-  },
-  "instance.settings.reset-setting-to-default": {
-    "message": "{setting}をデフォルトにリセット"
-  },
-  "instance.settings.reset-to-default": {
-    "message": "デフォルトにリセット"
-  },
   "instance.settings.sidebar.label.game": {
     "message": "ゲーム"
   },
   "instance.settings.sidebar.label.instance": {
     "message": "インスタンス"
+  },
+  "instance.settings.source.app-settings": {
+    "message": "アプリ設定"
+  },
+  "instance.settings.source.customize": {
+    "message": "インスタンスをカスタマイズ"
+  },
+  "instance.settings.source.reset-to-defaults": {
+    "message": "アプリのデフォルトにリセット"
+  },
+  "instance.settings.source.using-app-defaults": {
+    "message": "アプリ設定のデフォルトを使用しています。"
+  },
+  "instance.settings.source.using-custom": {
+    "message": "このインスタンスのカスタム設定を使用中"
   },
   "instance.settings.synced-options.data-override": {
     "message": "同期データを編集するには、このオーバーライドをオフにします。"
@@ -4118,9 +4037,6 @@
   "instance.settings.tabs.behavior.screenshots.required": {
     "message": "グローバルなスクリーンショットページがオフの場合はスクリーンショットタブを非表示にすることができません。"
   },
-  "instance.settings.tabs.behavior.worlds": {
-    "message": "ワールドタブを表示"
-  },
   "instance.settings.tabs.general": {
     "message": "一般"
   },
@@ -4146,7 +4062,7 @@
     "message": "ロックされたインスタンスは複製できません。"
   },
   "instance.settings.tabs.general.duplicate-instance": {
-    "message": "インスタンスを複製"
+    "message": "複製"
   },
   "instance.settings.tabs.general.duplicate-instance.description": {
     "message": "ワールド、設定、Mod等を含めたインスタンスのコピーを作成します。"
@@ -4168,9 +4084,6 @@
   },
   "instance.settings.tabs.general.edit-icon.select": {
     "message": "アイコンを選択"
-  },
-  "instance.settings.tabs.general.icon": {
-    "message": "アイコン"
   },
   "instance.settings.tabs.general.name": {
     "message": "名前"
@@ -4199,9 +4112,6 @@
   "instance.settings.tabs.general.update-channel.select": {
     "message": "アップデートチャンネルを選択"
   },
-  "instance.settings.tabs.hooks.default-settings-description": {
-    "message": "ここでオーバーライドしない限り、インスタンスはデフォルトの起動フックを使用します。"
-  },
   "instance.settings.tabs.hooks.label": {
     "message": "起動フック"
   },
@@ -4222,6 +4132,9 @@
   },
   "instance.settings.tabs.hooks.pre-launch.enter": {
     "message": "起動前のコマンドを入力…"
+  },
+  "instance.settings.tabs.hooks.settings-heading": {
+    "message": "起動フック設定"
   },
   "instance.settings.tabs.hooks.variables.description": {
     "message": "フックはインスタンスの現在のディレクトリで実行され、以下の環境変数が利用可能です："
@@ -4262,9 +4175,6 @@
   "instance.settings.tabs.installation.locked": {
     "message": "このインスタンスがロックされている間は、インストール設定を利用できません。"
   },
-  "instance.settings.tabs.java.default-settings-description": {
-    "message": "ここでオーバーライドしない限り、インスタンスはデフォルトのJavaとメモリ設定を使用します。"
-  },
   "instance.settings.tabs.java.enter-environment-variables": {
     "message": "環境変数を入力…"
   },
@@ -4295,8 +4205,20 @@
   "instance.settings.tabs.java.recommended-java-version": {
     "message": "このインスタンスのMinecraftバージョンにはJava {version} をお勧めします。"
   },
+  "instance.settings.tabs.java.settings-heading": {
+    "message": "Javaとメモリ設定"
+  },
+  "instance.settings.tabs.sandbox": {
+    "message": "サンドボックス"
+  },
+  "instance.settings.tabs.sandbox.settings-heading": {
+    "message": "サンドボックスの設定"
+  },
   "instance.settings.tabs.sharing": {
     "message": "共有設定"
+  },
+  "instance.settings.tabs.synced-options.app-settings": {
+    "message": "アプリ設定"
   },
   "instance.settings.tabs.synced-options.command-history": {
     "message": "コマンド履歴の同期を解除"
@@ -4325,6 +4247,9 @@
   "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
     "message": "アプリの設定でゲーム設定の同期が無効になっています。"
   },
+  "instance.settings.tabs.synced-options.heading": {
+    "message": "同期設定"
+  },
   "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
     "message": "変更される前に置き換えられるバージョンはバックアップされます。"
   },
@@ -4349,17 +4274,11 @@
   "instance.settings.tabs.synced-options.multiplayer-servers.override-description": {
     "message": "このインスタンスのマルチプレイサーバーは同期されたサーバーとは別で保持されます。"
   },
-  "instance.settings.tabs.synced-options.open-app-settings": {
-    "message": "同期設定の管理"
-  },
   "instance.settings.tabs.synced-options.shared-settings.description": {
-    "message": "このインスタンスに対して同期設定を個別に保持するための上書きを有効にします。"
+    "message": "このインスタンスの同期を停止するには、上書きを有効にしてください。"
   },
   "instance.settings.tabs.syncing": {
     "message": "同期中"
-  },
-  "instance.settings.tabs.window.default-settings-description": {
-    "message": "ここでオーバーライドしない限り、インスタンスはデフォルトのウィンドウ設定を使用します。"
   },
   "instance.settings.tabs.window.fullscreen": {
     "message": "フルスクリーン"
@@ -4379,6 +4298,9 @@
   "instance.settings.tabs.window.label": {
     "message": "ウィンドウ"
   },
+  "instance.settings.tabs.window.settings-heading": {
+    "message": "ウィンドウの設定"
+  },
   "instance.settings.tabs.window.width": {
     "message": "幅"
   },
@@ -4387,9 +4309,6 @@
   },
   "instance.settings.tabs.window.width.enter": {
     "message": "幅を入力…"
-  },
-  "instance.settings.using-defaults": {
-    "message": "デフォルトを使用する"
   },
   "instance.shared-instance.error.title": {
     "message": "問題が発生しました"
@@ -4468,12 +4387,6 @@
   },
   "instance.worlds.desync-server.description": {
     "message": "このサーバーを他のインスタンスでは保持しますか？それとも削除しますか？"
-  },
-  "instance.worlds.desync-server.keep": {
-    "message": "保持"
-  },
-  "instance.worlds.desync-server.remove": {
-    "message": "削除"
   },
   "instance.worlds.desync-server.title": {
     "message": "サーバーの同期を解除"
@@ -4634,20 +4547,8 @@
   "search.filter.locked.instance.sync": {
     "message": "インスタンスと同期"
   },
-  "search.filter.locked.server": {
-    "message": "サーバーによる条件"
-  },
   "search.filter.locked.server-environment.title": {
     "message": "サーバーインスタンスにはクライアント側Modのみ追加可能"
-  },
-  "search.filter.locked.server-game-version.title": {
-    "message": "ゲームバージョンはサーバーによる条件です"
-  },
-  "search.filter.locked.server-loader.title": {
-    "message": "ローダーはサーバーによる条件です"
-  },
-  "search.filter.locked.server.sync": {
-    "message": "サーバーと同期"
   },
   "settings.sidebar.label.account": {
     "message": "アカウント"

@@ -156,10 +156,7 @@ fn main() {
             .plugin(
                 "onboarding-checklist",
                 InlinedPlugin::new()
-                    .commands(&[
-                        "get_onboarding_checklist",
-                        "skip_create_instance_onboarding",
-                    ])
+                    .commands(&["get_onboarding_checklist"])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,
                     ),
@@ -236,6 +233,14 @@ fn main() {
                         "instance_get_dependencies_as_content_items",
                         "instance_get_linked_modpack_info",
                         "instance_get_linked_modpack_content",
+                        "instance_get_linked_modpack_content_counts",
+                        "instance_get_content_list",
+                        "instance_list_content_groups",
+                        "instance_create_content_group",
+                        "instance_rename_content_group",
+                        "instance_delete_content_group",
+                        "instance_set_content_group_order",
+                        "instance_set_content_group_memberships",
                         "instance_get_optimal_jre_key",
                         "instance_get_recommended_java_version",
                         "instance_get_full_path",
@@ -350,6 +355,8 @@ fn main() {
                         "store_set_cache_limit",
                         "cancel_directory_change",
                         "default_app_directory",
+                        "settings_sandbox_unavailable_reason",
+                        "reset_analytics_installation_id",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

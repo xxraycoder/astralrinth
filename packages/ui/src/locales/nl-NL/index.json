@@ -8,6 +8,24 @@
   "app.appearance-settings.native-decorations.title": {
     "defaultMessage": "Systeemvensterframe"
   },
+  "app.instance.admonitions.shared-instance.changes-header": {
+    "defaultMessage": "Je wijzigingen zijn nog niet gedeeld"
+  },
+  "app.instance.admonitions.shared-instance.publish-button": {
+    "defaultMessage": "Update verzenden"
+  },
+  "app.instance.admonitions.shared-instance.publishing-button": {
+    "defaultMessage": "Verzenden..."
+  },
+  "app.instance.admonitions.shared-instance.reviewing-button": {
+    "defaultMessage": "Controleren..."
+  },
+  "app.instance.share.members.empty": {
+    "defaultMessage": "Er zijn nog geen gebruikers lid geworden"
+  },
+  "app.instance.share.members.no-filter-results": {
+    "defaultMessage": "Geen gebruikers gevonden op basis van de filters."
+  },
   "app.server-settings.failed-to-load-server": {
     "defaultMessage": "Serverinstellingen konden niet worden geladen"
   },
@@ -134,9 +152,6 @@
   "browse.selected-projects-leave-modal.header": {
     "defaultMessage": "Geselecteerde projecten die nog niet zijn geïnstalleerd"
   },
-  "browse.view-prefix": {
-    "defaultMessage": "Bekijk:"
-  },
   "button.accept": {
     "defaultMessage": "Accepteer"
   },
@@ -163,6 +178,9 @@
   },
   "button.close": {
     "defaultMessage": "Sluiten"
+  },
+  "button.confirm": {
+    "defaultMessage": "Bevestigen"
   },
   "button.continue": {
     "defaultMessage": "Doorgaan"
@@ -253,6 +271,9 @@
   },
   "button.refresh": {
     "defaultMessage": "Ververs"
+  },
+  "button.reinstall-modpack": {
+    "defaultMessage": "Modpack opnieuw installeren"
   },
   "button.remove": {
     "defaultMessage": "Verwijderen"
@@ -380,8 +401,14 @@
   "content-type.item.lowercase": {
     "defaultMessage": "{count, plural, one {item} other {items}}"
   },
+  "content.card.external-file": {
+    "defaultMessage": "Extern bestand"
+  },
   "content.card.frozen": {
     "defaultMessage": "Dit project is vergrendeld met de huidige versie totdat het is losgemaakt."
+  },
+  "content.card.override-file": {
+    "defaultMessage": "Override-bestand"
   },
   "content.card.select-project": {
     "defaultMessage": "Selecteer {project}"
@@ -391,6 +418,9 @@
   },
   "content.card.synced": {
     "defaultMessage": "Gesynchroniseerd tussen instanties"
+  },
+  "content.card.uploaded-file": {
+    "defaultMessage": "Geüpload bestand"
   },
   "content.confirm-bulk-update.admonition-body": {
     "defaultMessage": "Weet je zeker dat je {count, plural, one {# project} other {# projecten}} wilt bijwerken naar de nieuwste compatibele versie? Het wordt aanbevolen om de inhoud één voor één bij te werken."
@@ -419,8 +449,44 @@
   "content.confirm-deletion.header": {
     "defaultMessage": "{itemType} verwijderen"
   },
-  "content.confirm-disable.header": {
-    "defaultMessage": "{itemType} uitschakelen"
+  "content.confirm-environment.admonition-title": {
+    "defaultMessage": "Deze inhoud is mogelijk niet compatibel"
+  },
+  "content.confirm-environment.disable-player-body": {
+    "defaultMessage": "{project} is vereist op spelers clients. Het uitschakelen kan voorkomen dat spelers deze inhoud correct gebruiken."
+  },
+  "content.confirm-environment.disable-player-title": {
+    "defaultMessage": "Uitzetten voor spelers?"
+  },
+  "content.confirm-environment.disable-server-body": {
+    "defaultMessage": "{project} is vereist op de server. Uitschakelen kan voorkomen dat uw server correct werkt."
+  },
+  "content.confirm-environment.disable-server-title": {
+    "defaultMessage": "Uitschakelen voor je server?"
+  },
+  "content.confirm-environment.distant-horizons-server-body": {
+    "defaultMessage": "Distant Horizons kan het CPU-gebruik op uw server aanzienlijk verhogen en lag veroorzaken. Het is aanbevolen om het alleen ingeschakeld te houden op de spelerzijde."
+  },
+  "content.confirm-environment.performance-admonition-title": {
+    "defaultMessage": "Prestatie-waarschuwing"
+  },
+  "content.confirm-environment.player-body": {
+    "defaultMessage": "{project} is niet bedoeld om te draaien op de clients van spelers. Inschakelen kan fouten veroorzaken of voorkomen dat hun spel start."
+  },
+  "content.confirm-environment.player-title": {
+    "defaultMessage": "Inschakelen voor spelers?"
+  },
+  "content.confirm-environment.required-admonition-title": {
+    "defaultMessage": "Deze inhoud is vereist hier"
+  },
+  "content.confirm-environment.server-body": {
+    "defaultMessage": "{project} is niet bedoeld om te draaien op een server. Inschakelen kan fouten veroorzaken of voorkomen dat uw server opstart."
+  },
+  "content.confirm-environment.server-title": {
+    "defaultMessage": "Inschakelen voor uw server?"
+  },
+  "content.confirm-environment.singleplayer-body": {
+    "defaultMessage": "{project} is bedoeld voor singleplayer. Inschakelen op je server kan fouten veroorzaken of voorkomen dat uw server opstart."
   },
   "content.confirm-modpack-update.admonition-body": {
     "defaultMessage": "{action, select, downgrade {Terugzetten} other {Bijwerken}} kan compatibiliteitsproblemen veroorzaken. Mods of content die je bovenop het modpack hebt toegevoegd, blijven behouden, maar zijn mogelijk niet compatibel met de nieuwe versie."
@@ -491,6 +557,12 @@
   "content.diff-modal.added-count": {
     "defaultMessage": "{count} toegevoegd"
   },
+  "content.diff-modal.config-file-count": {
+    "defaultMessage": "{count, plural, one {# configuratiebestand} other {# configuratiebestanden}}"
+  },
+  "content.diff-modal.config-files-updated": {
+    "defaultMessage": "Configuratiebestanden"
+  },
   "content.diff-modal.diff-type.added": {
     "defaultMessage": "Toegevoegd (afhankelijkheid)"
   },
@@ -524,6 +596,9 @@
   "content.diff-modal.install-anyway": {
     "defaultMessage": "Toch installeren"
   },
+  "content.diff-modal.instance-folder": {
+    "defaultMessage": "Instantie map"
+  },
   "content.diff-modal.loader-updated": {
     "defaultMessage": "Loader"
   },
@@ -548,6 +623,9 @@
   "content.diff-modal.reviewed-files": {
     "defaultMessage": "Bestanden die niet op Modrinth worden gepubliceerd, worden niet beoordeeld."
   },
+  "content.diff-modal.sandbox-and-install": {
+    "defaultMessage": "Sandbox en installeer"
+  },
   "content.diff-modal.unknown-content-body": {
     "defaultMessage": "Sommige inhoud op je server kon niet worden geanalyseerd en kan door deze wijziging worden beïnvloed."
   },
@@ -563,17 +641,41 @@
   "content.diff-modal.updated-count": {
     "defaultMessage": "{count} bijgewerkt"
   },
-  "content.filter.disabled": {
-    "defaultMessage": "Uitgeschakeld"
+  "content.enabled-for.description": {
+    "defaultMessage": "Kies waar deze inhoud is ingeschakeld. Gebruik de Acties schakelaar om deze volledig in te schakelen of uit te schakelen."
   },
-  "content.filter.enabled": {
-    "defaultMessage": "Ingeschakeld"
+  "content.enabled-for.label": {
+    "defaultMessage": "Ingeschakeld voor"
   },
-  "content.filter.updates": {
-    "defaultMessage": "Updates"
+  "content.enabled-for.not-supported-here": {
+    "defaultMessage": "Deze inhoud is niet ontworpen om hier te worden ingeschakeld."
   },
-  "content.filter.warnings": {
-    "defaultMessage": "Waarschuwingen"
+  "content.enabled-for.player": {
+    "defaultMessage": "Speler"
+  },
+  "content.enabled-for.player-only-filter": {
+    "defaultMessage": "Alleen Speler"
+  },
+  "content.enabled-for.player-tooltip": {
+    "defaultMessage": "Deze inhoud opnemen in de gedeelde instantie of .mrpack die spelers downloaden."
+  },
+  "content.enabled-for.please-wait": {
+    "defaultMessage": "Een ogenblik geduld"
+  },
+  "content.enabled-for.required-here": {
+    "defaultMessage": "Deze inhoud moet hier worden ingeschakeld om correct te werken."
+  },
+  "content.enabled-for.server": {
+    "defaultMessage": "Server"
+  },
+  "content.enabled-for.server-and-player": {
+    "defaultMessage": "Server en speler"
+  },
+  "content.enabled-for.server-only-filter": {
+    "defaultMessage": "Alleen server"
+  },
+  "content.enabled-for.server-tooltip": {
+    "defaultMessage": "Installeer deze inhoud op uw server."
   },
   "content.inline-backup.backing-up": {
     "defaultMessage": "Backup aan het maken..."
@@ -674,23 +776,26 @@
   "content.metadata-filter.warning.client-only": {
     "defaultMessage": "Inhoud exclusief voor klanten"
   },
+  "content.metadata-filter.warning.client-only-dependency-on-server": {
+    "defaultMessage": "Client-only mod op server"
+  },
+  "content.metadata-filter.warning.compatibility-unknown": {
+    "defaultMessage": "Compatibiliteit onbekend"
+  },
+  "content.metadata-filter.warning.requires-client-only-dependency": {
+    "defaultMessage": "Heeft client-only mod nodig"
+  },
+  "content.metadata-filter.warning.server-only": {
+    "defaultMessage": "Uitsluitend server-inhoud"
+  },
   "content.metadata-filter.warnings": {
     "defaultMessage": "Waarschuwingen"
   },
   "content.page-layout.additional-content": {
     "defaultMessage": "Extra inhoud"
   },
-  "content.page-layout.browse-content": {
-    "defaultMessage": "Inhoud doorbladeren"
-  },
   "content.page-layout.busy-description": {
     "defaultMessage": "Wacht alsjeblieft tot de bewerking is voltooid voordat je de inhoud bewerkt."
-  },
-  "content.page-layout.empty.hint": {
-    "defaultMessage": "Blader door of upload {contentType} om aan de slag te gaan"
-  },
-  "content.page-layout.empty.modpack-hint": {
-    "defaultMessage": "Voeg extra inhoud toe aan dit modpack"
   },
   "content.page-layout.empty.no-content-installed": {
     "defaultMessage": "Geen inhoud geïnstalleerd"
@@ -701,17 +806,8 @@
   "content.page-layout.failed-to-load": {
     "defaultMessage": "Laden van inhoud is mislukt"
   },
-  "content.page-layout.failed-to-load-changelog": {
-    "defaultMessage": "Fout bij het laden van de changelog"
-  },
   "content.page-layout.failed-to-load-updates": {
     "defaultMessage": "Fout bij het laden van beschikbare updates"
-  },
-  "content.page-layout.filter.add": {
-    "defaultMessage": "Filter"
-  },
-  "content.page-layout.loading": {
-    "defaultMessage": "Inhoud aan het laden..."
   },
   "content.page-layout.no-content-found": {
     "defaultMessage": "Geen inhoud gevonden."
@@ -722,41 +818,8 @@
   "content.page-layout.search-placeholder": {
     "defaultMessage": "{count, number} {contentType} zoeken..."
   },
-  "content.page-layout.share.file-names": {
-    "defaultMessage": "Bestandsnamen"
-  },
-  "content.page-layout.share.label": {
-    "defaultMessage": "Deel"
-  },
-  "content.page-layout.share.markdown-links": {
-    "defaultMessage": "Link insluiten"
-  },
-  "content.page-layout.share.project-links": {
-    "defaultMessage": "Project links"
-  },
-  "content.page-layout.share.project-names": {
-    "defaultMessage": "Projectnamen"
-  },
-  "content.page-layout.sort.alphabetical-ascending": {
-    "defaultMessage": "Naam (A-Z)"
-  },
-  "content.page-layout.sort.alphabetical-descending": {
-    "defaultMessage": "Naam (Z-A)"
-  },
-  "content.page-layout.sort.date-added-newest": {
-    "defaultMessage": "Nieuwste eerst"
-  },
-  "content.page-layout.sort.date-added-oldest": {
-    "defaultMessage": "Oudste eerst"
-  },
-  "content.page-layout.sort.label": {
-    "defaultMessage": "Sorteer op {mode}"
-  },
   "content.page-layout.update-all": {
     "defaultMessage": "Werk alles bij"
-  },
-  "content.page-layout.upload-files": {
-    "defaultMessage": "Upload bestanden"
   },
   "content.selection-bar.all-already-disabled": {
     "defaultMessage": "Alle geselecteerde inhoud is al uitgeschakeld"
@@ -800,9 +863,6 @@
   "content.selection-bar.bulk.updating-waiting": {
     "defaultMessage": "{contentType} aan het bijwerken..."
   },
-  "content.selection-bar.selected-count": {
-    "defaultMessage": "{count, number} {contentType} geselecteerd"
-  },
   "content.selection-bar.selected-count-simple": {
     "defaultMessage": "{count, number} geselecteerd"
   },
@@ -824,6 +884,72 @@
   "creation-flow.button.setup-server": {
     "defaultMessage": "Stel server in"
   },
+  "creation-flow.curseforge.change-button": {
+    "defaultMessage": "Wijzig"
+  },
+  "creation-flow.curseforge.checking-server-pack": {
+    "defaultMessage": "Controleren op een serverpakket..."
+  },
+  "creation-flow.curseforge.description": {
+    "defaultMessage": "Gebruik een modpack dat niet beschikbaar is op Modrinth."
+  },
+  "creation-flow.curseforge.file-description": {
+    "defaultMessage": "U heeft het normale modpack bestand nodig en kunt optioneel een server pack toevoegen daarna als we er geen kunnen vinden."
+  },
+  "creation-flow.curseforge.file-label": {
+    "defaultMessage": "CurseForge modpack installeren"
+  },
+  "creation-flow.curseforge.ftb-installer": {
+    "defaultMessage": "Deze versie bevat een FTB's server-installatie, die we zullen gebruiken om de server in te stellen."
+  },
+  "creation-flow.curseforge.invalid-link": {
+    "defaultMessage": "Voer een CurseForge Minecraft modpack of modpack versie link in."
+  },
+  "creation-flow.curseforge.link-description": {
+    "defaultMessage": "U kunt een link naar een modpack of een specifieke modpack versie gebruiken."
+  },
+  "creation-flow.curseforge.lookup-failed": {
+    "defaultMessage": "We konden CurseForge niet bereiken. Probeer het opnieuw."
+  },
+  "creation-flow.curseforge.minecraft-version": {
+    "defaultMessage": "Minecraft {version}"
+  },
+  "creation-flow.curseforge.not-found": {
+    "defaultMessage": "We konden dit modpack op CurseForge niet vinden."
+  },
+  "creation-flow.curseforge.or-upload": {
+    "defaultMessage": "Of zelf uploaden"
+  },
+  "creation-flow.curseforge.processing-file": {
+    "defaultMessage": "Verwerking..."
+  },
+  "creation-flow.curseforge.remove-file": {
+    "defaultMessage": "Verwijder {filename}"
+  },
+  "creation-flow.curseforge.selected-file-label": {
+    "defaultMessage": "Naam van modpack"
+  },
+  "creation-flow.curseforge.server-pack-available": {
+    "defaultMessage": "Er is een serverpakket beschikbaar voor deze versie. We zullen {filename} installeren op de server."
+  },
+  "creation-flow.curseforge.server-pack-closest": {
+    "defaultMessage": "Voor deze versie is geen serverpakket beschikbaar. De versie die hier het dichtst bij ligt en wel een serverpakket heeft, is <link>{version}</link>."
+  },
+  "creation-flow.curseforge.server-pack-description": {
+    "defaultMessage": "Je kunt optioneel een serverpakket toevoegen om het makkelijker te maken om te bepalen wat er op de server moet worden geïnstalleerd."
+  },
+  "creation-flow.curseforge.server-pack-label": {
+    "defaultMessage": "Serverpakket <optional>(optioneel)</optional>"
+  },
+  "creation-flow.curseforge.server-pack-none": {
+    "defaultMessage": "We konden geen serverpakket vinden voor enige versie van dit project. We raden u aan om een ander pakket te kiezen of het serverpakket handmatig te uploaden."
+  },
+  "creation-flow.curseforge.title": {
+    "defaultMessage": "Installeer een CurseForge modpack"
+  },
+  "creation-flow.curseforge.upload-prompt": {
+    "defaultMessage": "Slepen en neerzetten van bestand of klik om te bladeren"
+  },
   "creation-flow.modal.custom-setup.build-number.label": {
     "defaultMessage": "Bouw nummer"
   },
@@ -838,9 +964,6 @@
   },
   "creation-flow.modal.custom-setup.game-version.placeholder": {
     "defaultMessage": "Selecteer game versie"
-  },
-  "creation-flow.modal.custom-setup.game-version.search-placeholder": {
-    "defaultMessage": "Spelversie zoeken..."
   },
   "creation-flow.modal.custom-setup.icon.customize": {
     "defaultMessage": "Aanpassen"
@@ -877,9 +1000,6 @@
   },
   "creation-flow.modal.custom-setup.name.placeholder": {
     "defaultMessage": "Naam van instantie invoeren"
-  },
-  "creation-flow.modal.custom-setup.options.no-versions-available": {
-    "defaultMessage": "Geen versies beschikbaar"
   },
   "creation-flow.modal.final-config.additional-settings.title": {
     "defaultMessage": "Extra instellingen"
@@ -1007,9 +1127,6 @@
   "creation-flow.modal.import-instance.search.placeholder": {
     "defaultMessage": "Op naam van instantie zoeken"
   },
-  "creation-flow.modal.import-instance.selection.clear-all": {
-    "defaultMessage": "Alles wissen"
-  },
   "creation-flow.modal.modpack.action.browse": {
     "defaultMessage": "Modpacks bekijken"
   },
@@ -1018,9 +1135,6 @@
   },
   "creation-flow.modal.modpack.known-modpack.prompt": {
     "defaultMessage": "Weet je al welk modpack je wilt installeren?"
-  },
-  "creation-flow.modal.modpack.search.no-results": {
-    "defaultMessage": "Geen resultaten gevonden"
   },
   "creation-flow.modal.modpack.search.placeholder": {
     "defaultMessage": "Modpack zoeken"
@@ -1033,9 +1147,6 @@
   },
   "creation-flow.modal.project.search.install-modpack": {
     "defaultMessage": "Modpack installeren"
-  },
-  "creation-flow.modal.project.search.no-results": {
-    "defaultMessage": "Geen resultaten gevonden"
   },
   "creation-flow.modal.project.search.placeholder": {
     "defaultMessage": "Zoek naar mods, modpacks, en meer..."
@@ -1078,6 +1189,9 @@
   },
   "creation-flow.modal.setup-type.title.world": {
     "defaultMessage": "Wereldtype selecteren"
+  },
+  "creation-flow.modal.uploading.mrpack-file-label": {
+    "defaultMessage": ".naam van modpack"
   },
   "creation-flow.title.create-instance": {
     "defaultMessage": "Instantie aanmaken"
@@ -1583,9 +1697,6 @@
   "files.layout.extraction-started-title": {
     "defaultMessage": "Begonnen met uitpakken"
   },
-  "files.layout.selected-count": {
-    "defaultMessage": "{count} Geselecteerd"
-  },
   "files.layout.unsaved-changes": {
     "defaultMessage": "Er zijn wijzigingen die nog niet zijn opgeslagen."
   },
@@ -1607,9 +1718,6 @@
   "files.navbar.breadcrumb-navigation": {
     "defaultMessage": "Broodkruimelnavigatie"
   },
-  "files.navbar.create-new": {
-    "defaultMessage": "Nieuw aanmaken..."
-  },
   "files.navbar.file-navigation": {
     "defaultMessage": "Bestandsnavigatie"
   },
@@ -1630,12 +1738,6 @@
   },
   "files.navbar.share-to-mclogs": {
     "defaultMessage": "Delen op mclo.gs"
-  },
-  "files.navbar.upload-file": {
-    "defaultMessage": "Bestand uploaden"
-  },
-  "files.navbar.upload-from-zip": {
-    "defaultMessage": "Uploaden vanuit een .zip-bestand"
   },
   "files.navbar.upload-from-zip-url": {
     "defaultMessage": "Uploaden via een .zip-URL"
@@ -1675,9 +1777,6 @@
   },
   "files.row.create-zip": {
     "defaultMessage": "ZIP maken"
-  },
-  "files.row.item-count": {
-    "defaultMessage": "{count, plural, one {# item} other {# items}}"
   },
   "files.row.parent-folder": {
     "defaultMessage": "Bovenliggende map"
@@ -1747,6 +1846,9 @@
   },
   "files.validation.name-required": {
     "defaultMessage": "De naam is verplicht."
+  },
+  "files.zip-url-modal.backup-name": {
+    "defaultMessage": "Voor .zip URL uploaden"
   },
   "files.zip-url-modal.error-url-invalid": {
     "defaultMessage": "De URL moet geldig zijn."
@@ -1910,6 +2012,24 @@
   "header.category.resolutions": {
     "defaultMessage": "Resolutie"
   },
+  "hosting.content.enabled-for.client-only-on-server-warning": {
+    "defaultMessage": "Deze content is alleen beschikbaar op de server en kan voorkomen dat de server opstart."
+  },
+  "hosting.content.enabled-for.compatibility-unknown-warning": {
+    "defaultMessage": "We konden niet bepalen of deze inhoud werkt op de server, voor spelers of beide."
+  },
+  "hosting.content.enabled-for.resource-pack-lock": {
+    "defaultMessage": "Hulpbronpakketten kunnen alleen voor spelers ingeschakeld worden."
+  },
+  "hosting.content.enabled-for.server-only-for-players-warning": {
+    "defaultMessage": "Deze server-only content is opgenomen voor spelers en kan problemen veroorzaken wanneer ze het spel starten."
+  },
+  "hosting.content.enabled-for.shader-lock": {
+    "defaultMessage": "Hulpbronpakketten kunnen alleen voor spelers ingeschakeld worden."
+  },
+  "hosting.content.enabled-for.singleplayer-only-on-server-warning": {
+    "defaultMessage": "Deze alleen-speler-inhoud is ingeschakeld op de server en kan voorkomen dat de server opstart."
+  },
   "hosting.content.failed-to-bulk-delete": {
     "defaultMessage": "Het verwijderen van inhoud is mislukt"
   },
@@ -1922,11 +2042,14 @@
   "hosting.content.failed-to-load-modpack-content": {
     "defaultMessage": "Het laden van de modpack-inhoud is mislukt"
   },
-  "hosting.content.failed-to-load-versions": {
-    "defaultMessage": "Het laden van versies is mislukt"
-  },
   "hosting.content.failed-to-remove": {
     "defaultMessage": "Het verwijderen van inhoud is mislukt"
+  },
+  "hosting.content.failed-to-set-enabled-for": {
+    "defaultMessage": "Wijzigen waar {name} is ingeschakeld mislukt"
+  },
+  "hosting.content.failed-to-toggle": {
+    "defaultMessage": "In- of uitschakelen van {name} mislukt"
   },
   "hosting.content.failed-to-unlink": {
     "defaultMessage": "Het ontkoppelen van het modpack is mislukt"
@@ -1942,9 +2065,6 @@
   },
   "hosting.loader.failed-to-change-version": {
     "defaultMessage": "Het is niet gelukt om de versie van het modpack te wijzigen"
-  },
-  "hosting.loader.failed-to-load-versions": {
-    "defaultMessage": "Kan versies niet laden"
   },
   "hosting.loader.failed-to-reinstall": {
     "defaultMessage": "Het opnieuw installeren van het modpack is mislukt"
@@ -1973,6 +2093,9 @@
   "hosting.loader.reset-server": {
     "defaultMessage": "Server resetten"
   },
+  "hosting.loader.reset-server-description": {
+    "defaultMessage": "Verwijdert alle gegevens op jouw server, inclusief jouw werelden en mods en configuratiebestanden. Back-ups zullen blijven en kunnen worden hersteld. Uitgenodigde spelers zullen hun toegang behouden."
+  },
   "hosting.loader.reset-to-onboarding-button": {
     "defaultMessage": "Terug naar de onboarding"
   },
@@ -1994,11 +2117,47 @@
   "hosting.save-banner.saved": {
     "defaultMessage": "Bewaard"
   },
+  "hosting.settings.auto-restart-on-crash.description": {
+    "defaultMessage": "Herstart de server automatisch wanneer het crasht na het starten."
+  },
+  "hosting.settings.auto-restart-on-crash.title": {
+    "defaultMessage": "Herstart bij crash"
+  },
   "hosting.settings.properties.motd-profanity": {
     "defaultMessage": "Vanwege de gebruiksrichtlijnen van Minecraft mag de MOTD van je server geen ongepast taalgebruik bevatten. Gedetecteerd: “{value}”."
   },
   "hosting.settings.properties.motd-profanity-save-error": {
     "defaultMessage": "Vanwege de gebruiksrichtlijnen van Minecraft mag de MOTD van je server geen ongepast taalgebruik bevatten. Gedetecteerd: “{value}”"
+  },
+  "hosting.settings.update-channel": {
+    "defaultMessage": "Updatekanaal"
+  },
+  "hosting.settings.update-channel.alpha": {
+    "defaultMessage": "Transparantie"
+  },
+  "hosting.settings.update-channel.alpha.description": {
+    "defaultMessage": "Release- en alpha-versies worden weergegeven als beschikbare updates."
+  },
+  "hosting.settings.update-channel.beta": {
+    "defaultMessage": "Beta"
+  },
+  "hosting.settings.update-channel.beta.description": {
+    "defaultMessage": "Release en beta versies worden weergegeven als beschikbare updates."
+  },
+  "hosting.settings.update-channel.release": {
+    "defaultMessage": "Uitgave"
+  },
+  "hosting.settings.update-channel.release.description": {
+    "defaultMessage": "Alleen releaseversies worden als beschikbare updates weergegeven."
+  },
+  "hosting.settings.update-channel.select": {
+    "defaultMessage": "Selecteer updatekanaal"
+  },
+  "hosting.settings.warn-environment-changes.description": {
+    "defaultMessage": "Vraag om bevestiging voordat u inhoud aan een niet-ondersteunde kant inschakelt of aan een vereiste kant uitschakelt."
+  },
+  "hosting.settings.warn-environment-changes.title": {
+    "defaultMessage": "Waarschuwen over incompatibele of vereiste inhoud"
   },
   "hosting.specs.burst": {
     "defaultMessage": "Burst tot {cpus} CPU's"
@@ -2213,6 +2372,12 @@
   "installation-settings.platform-lock-tooltip": {
     "defaultMessage": "Je moet je server resetten om van loader te wisselen."
   },
+  "installation-settings.reinstall-modpack.description": {
+    "defaultMessage": "Als je het modpack opnieuw installeert, wordt de {type} inhoud teruggezet naar de oorspronkelijke staat, waarbij alle mods of inhoud die je hebt toegevoegd, worden verwijderd."
+  },
+  "installation-settings.reinstall-modpack.title": {
+    "defaultMessage": "Modpack opnieuw installeren"
+  },
   "installation-settings.reinstalling-modpack": {
     "defaultMessage": "Modpack opnieuw installeren"
   },
@@ -2234,8 +2399,14 @@
   "installation-settings.saving": {
     "defaultMessage": "Aan het opslaan..."
   },
-  "installation-settings.search-game-version": {
-    "defaultMessage": "Zoek de spelversie..."
+  "installation-settings.shared-instance.title": {
+    "defaultMessage": "Instantie terugtrekken"
+  },
+  "installation-settings.shared-instance.unpublish-button": {
+    "defaultMessage": "Gedeelde instantie terugtrekken"
+  },
+  "installation-settings.shared-instance.unpublishing-button": {
+    "defaultMessage": "Terugtrekken..."
   },
   "installation-settings.type.instance": {
     "defaultMessage": "instantie"
@@ -2254,6 +2425,12 @@
   },
   "installation-settings.unlink.description": {
     "defaultMessage": "Door de koppeling ongedaan te maken, wordt dit {type} definitief losgekoppeld van het {projectType} project. Hierdoor kun je de loader en de Minecraft-versie wijzigen, maar ontvang je geen toekomstige updates meer."
+  },
+  "installation-settings.unpublish-shared-instance.modal.admonition-header": {
+    "defaultMessage": "Gedeelde instantie terugtrekken"
+  },
+  "installation-settings.unpublish-shared-instance.modal.header": {
+    "defaultMessage": "Gedeelde instantie terugtrekken"
   },
   "installation-settings.verifying": {
     "defaultMessage": "Bezig met controleren..."
@@ -2458,6 +2635,9 @@
   },
   "instance.icon-editor.symbol.redstone-block": {
     "defaultMessage": "Redstoneblok"
+  },
+  "instance.icon-editor.symbol.sculk-sensor": {
+    "defaultMessage": "Sculk sensor"
   },
   "instance.worlds.game_mode.adventure": {
     "defaultMessage": "Avontuurmodus"
@@ -4277,9 +4457,6 @@
   "project.versions.filter.channel": {
     "defaultMessage": "Kanaal"
   },
-  "project.versions.filter.selected-count": {
-    "defaultMessage": "{count, number} geselecteerd"
-  },
   "project.versions.filter.toggle-tooltip": {
     "defaultMessage": "Filter voor {filter} in- of uitschakelen"
   },
@@ -4364,38 +4541,20 @@
   "s.bg": {
     "defaultMessage": "Achtergrondtaak wordt uitgevoerd"
   },
-  "search.filter.dependency_type.any": {
-    "defaultMessage": "Elk type afhankelijkheid"
-  },
   "search.filter.dependency_type.embedded": {
     "defaultMessage": "Ingesloten"
   },
   "search.filter.dependency_type.optional": {
     "defaultMessage": "Optioneel"
   },
-  "search.filter.dependency_type.optional_or_embedded": {
-    "defaultMessage": "Optioneel of ingesloten"
-  },
   "search.filter.dependency_type.required": {
     "defaultMessage": "Vereist"
-  },
-  "search.filter.dependency_type.required_or_embedded": {
-    "defaultMessage": "Vereist of ingesloten"
-  },
-  "search.filter.dependency_type.required_or_optional": {
-    "defaultMessage": "Vereist of optioneel"
-  },
-  "search.filter.dependent_project": {
-    "defaultMessage": "Afhankelijk van {project}"
   },
   "search.filter.dependent_project.clear": {
     "defaultMessage": "Afhankelijke filter wissen"
   },
   "search.filter.dependent_project.search_placeholder": {
     "defaultMessage": "Zoek naar een project..."
-  },
-  "search.filter.excluded_projects": {
-    "defaultMessage": "Exclusief: {projects}"
   },
   "search.filter.included_content.exclude": {
     "defaultMessage": "Uitsluiten"
@@ -4411,9 +4570,6 @@
   },
   "search.filter.included_content.search_placeholder": {
     "defaultMessage": "Inhoud zoeken..."
-  },
-  "search.filter.included_projects": {
-    "defaultMessage": "Exclusief: {projects}"
   },
   "search.filter.locked.default": {
     "defaultMessage": "Filter vergrendeld"
@@ -4450,9 +4606,6 @@
   },
   "search.filter.option.sub_options.expand.tooltip": {
     "defaultMessage": "Toon meer opties"
-  },
-  "search.filter_type.advanced": {
-    "defaultMessage": "Geavanceerde uitsluitingen"
   },
   "search.filter_type.advanced.disclosure.advertisements": {
     "defaultMessage": "Advertenties"
@@ -4504,12 +4657,6 @@
   },
   "search.filter_type.included_content": {
     "defaultMessage": "Inbegrepen inhoud"
-  },
-  "search.filter_type.license": {
-    "defaultMessage": "Licentie"
-  },
-  "search.filter_type.license.open_source": {
-    "defaultMessage": "Open source"
   },
   "search.filter_type.mod_loader": {
     "defaultMessage": "Lader"
@@ -4715,9 +4862,6 @@
   "servers.access-page.activity-log-filter.action.user-removed": {
     "defaultMessage": "Toegang ingetrokken"
   },
-  "servers.access-page.activity-log-filter.add": {
-    "defaultMessage": "Filter toevoegen"
-  },
   "servers.access-page.activity-log-filter.clear": {
     "defaultMessage": "Filters verwijderen"
   },
@@ -4786,12 +4930,6 @@
   },
   "servers.access-page.notification.role-update-failed.title": {
     "defaultMessage": "Rol kon niet worden bijgewerkt"
-  },
-  "servers.access-page.role-filter.all": {
-    "defaultMessage": "Alle"
-  },
-  "servers.access-page.role-filter.selected": {
-    "defaultMessage": "Rol: {role}"
   },
   "servers.access-page.role.editor": {
     "defaultMessage": "Redacteur"
@@ -5294,9 +5432,6 @@
   "servers.grant-access-modal.target.placeholder": {
     "defaultMessage": "Voer Modrinth-gebruikersnaam in"
   },
-  "servers.grant-access-modal.target.searching": {
-    "defaultMessage": "Bezig met zoeken..."
-  },
   "servers.installing-banner.description.applying": {
     "defaultMessage": "Je installatiewijzigingen toepassen..."
   },
@@ -5495,9 +5630,6 @@
   "servers.manage.no-owned-servers-found": {
     "defaultMessage": "Geen servers in je bezit voldoen aan je zoekopdracht."
   },
-  "servers.manage.no-servers-found": {
-    "defaultMessage": "Er zijn geen servers gevonden."
-  },
   "servers.manage.no-shared-servers-found": {
     "defaultMessage": "Geen gedeelde servers voldoen aan je zoekopdracht."
   },
@@ -5533,12 +5665,6 @@
   },
   "servers.manage.servers-title": {
     "defaultMessage": "Modrinth Hosting"
-  },
-  "servers.manage.shared-servers-title": {
-    "defaultMessage": "Gedeelde servers"
-  },
-  "servers.manage.your-servers-title": {
-    "defaultMessage": "Jouw servers"
   },
   "servers.medal-listing.countdown.remaining": {
     "defaultMessage": "<days-count>{days}</days-count> {days, plural, one {day} other {days}} <hours-count>{hours}</hours-count> {hours, plural, one {hour} other {hours}} <minutes-count>{minutes}</minutes-count> {minutes, plural, one {minute} other {minutes}} <seconds-count>{seconds}</seconds-count> {seconds, plural, one {second} other {seconds}} Resterend..."
@@ -6176,9 +6302,6 @@
   "sharing.invite-players-modal.search-placeholder": {
     "defaultMessage": "Voer Modrinth-gebruikersnaam in"
   },
-  "sharing.invite-players-modal.searching": {
-    "defaultMessage": "Bezig met zoeken..."
-  },
   "sharing.invite-players-modal.update-invite-link-failed-title": {
     "defaultMessage": "Het bijwerken van de uitnodigingslink is mislukt"
   },
@@ -6742,9 +6865,6 @@
   },
   "ui.stacked-admonitions.dismiss-all": {
     "defaultMessage": "Alles sluiten"
-  },
-  "unknown-file-warning-modal.dont-install": {
-    "defaultMessage": "Niet installeren"
   },
   "unknown-file-warning-modal.dont-show-again": {
     "defaultMessage": "Deze waarschuwing niet meer weergeven"

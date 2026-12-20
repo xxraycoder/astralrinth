@@ -46,7 +46,7 @@
 				</span>
 				<span
 					v-else-if="backup.automated"
-					class="inline-flex h-7 items-center rounded-full border border-solid border-blue bg-highlight-blue px-2.5 text-sm font-semibold text-blue"
+					class="inline-flex h-7 items-center rounded-full border border-blue bg-highlight-blue px-2.5 text-sm font-semibold text-blue"
 				>
 					{{ formatMessage(messages.autoBadge) }}
 				</span>
@@ -56,6 +56,7 @@
 				<div class="flex items-center justify-end gap-1">
 					<Button
 						v-tooltip="restoreDisabled"
+						class="!text-secondary [&>svg]:!text-secondary"
 						:disabled="!!restoreDisabled"
 						@click="emit('restore', backup)"
 					>
@@ -87,7 +88,7 @@
 			<div
 				v-for="backup in rows"
 				:key="backup.id"
-				class="flex min-w-0 flex-col gap-3 rounded-2xl border border-solid border-surface-4 bg-surface-2 p-4"
+				class="card-surface flex min-w-0 flex-col gap-3 bg-surface-2 p-4"
 				:class="rowClass(backup)"
 			>
 				<div class="flex min-w-0 items-center gap-3">
@@ -141,6 +142,7 @@
 							v-tooltip="restoreDisabled ?? formatMessage(messages.restore)"
 							:label="formatMessage(messages.restore)"
 							:circular="false"
+							class="[&>svg]:!text-secondary"
 							:disabled="!!restoreDisabled"
 							@click="emit('restore', backup)"
 						>
@@ -162,7 +164,7 @@
 		</div>
 		<div
 			v-else
-			class="flex h-40 items-center justify-center rounded-2xl border border-solid border-surface-4 text-secondary @[44rem]:hidden"
+			class="card-surface flex h-40 items-center justify-center bg-transparent text-secondary @[44rem]:hidden"
 		>
 			{{ formatMessage(messages.noResults) }}
 		</div>

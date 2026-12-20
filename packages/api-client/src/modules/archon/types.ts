@@ -138,6 +138,7 @@ export namespace Archon {
 				| 'server_stopped'
 				| 'server_restarted'
 				| 'server_killed'
+				| 'server_crash_restarted'
 				| 'port_allocation_added'
 				| 'port_allocation_removed'
 				| 'loader_version_edited'
@@ -418,6 +419,39 @@ export namespace Archon {
 				version: AddonVersion | null
 				owner: ContentOwner | null
 				icon_url: string | null
+				/** The content group the addon is in. */
+				group_id?: string | null
+			}
+
+			/** A named group of a world's addons of one kind. Addons reference their group with their `group_id`. */
+			export type WorldContentGroup = {
+				id: string
+				content_type: AddonKind
+				name: string
+			}
+
+			export type CreateWorldContentGroupRequest = {
+				content_type: AddonKind
+				name: string
+				/** The filenames of the addons to move into the group. */
+				filenames?: string[]
+			}
+
+			export type RenameWorldContentGroupRequest = {
+				name: string
+			}
+
+			export type SetWorldContentGroupOrderRequest = {
+				content_type: AddonKind
+				group_ids: string[]
+			}
+
+			export type SetWorldContentGroupMembershipsRequest = {
+				content_type: AddonKind
+				/** The filenames of the addons to move. */
+				filenames: string[]
+				/** The group to move the addons into, or `null` to take them out of their groups. */
+				group_id?: string | null
 			}
 
 			export type Addons = {
@@ -934,6 +968,8 @@ export namespace Archon {
 				 * server-incompatible files, and its content is never disabled on the server.
 				 */
 				drop_client_mods: boolean
+				/** Whether the server is restarted when it crashes after it finished starting, at most 3 times an hour. */
+				auto_restart_on_crash: boolean
 				location: ServerLocation
 				icon: Icons.v1.ServerIcon | null
 				worlds: WorldFull[]
@@ -969,6 +1005,10 @@ export namespace Archon {
 				  }
 
 			export type ReleaseChannel = 'release' | 'beta' | 'alpha'
+
+			export type PatchServer = {
+				auto_restart_on_crash?: boolean
+			}
 
 			export type PatchWorld = {
 				name?: string
@@ -1501,6 +1541,8 @@ export namespace Archon {
 				owner: Archon.Content.v1.ContentOwner | null
 				has_update: string | null
 				icon_url: string | null
+				/** The content group the item is in. */
+				group_id?: string | null
 			}
 			export type WorldContentUpdateEvent = {
 				type: 'world.content.update'
@@ -1526,6 +1568,12 @@ export namespace Archon {
 				parent_directory: 'mods' | 'plugins' | 'datapacks' | 'resourcepacks' | 'shaderpacks'
 				filename: string
 				locked: boolean
+			}
+
+			export type WorldContentGroupsUpdateEvent = {
+				type: 'world.content.groups.update'
+				world_id: string
+				groups: Archon.Content.v1.WorldContentGroup[]
 			}
 
 			export type WorldSharedInstanceUpdateEvent = {
@@ -1564,6 +1612,7 @@ export namespace Archon {
 				| WorldContentUpdateEvent
 				| WorldContentFileSideEvent
 				| WorldContentFileSideLockEvent
+				| WorldContentGroupsUpdateEvent
 				| WorldSharedInstanceUpdateEvent
 				| WorldSharedInstanceDeleteEvent
 		}

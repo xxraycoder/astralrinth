@@ -20,8 +20,8 @@
   "app.action-bar.install.dismiss": {
     "message": "Ignoră"
   },
-  "app.action-bar.install.open-instance": {
-    "message": "Instanța nouă"
+  "app.action-bar.install.inspect-details": {
+    "message": "Verifică detaliile"
   },
   "app.action-bar.install.retry": {
     "message": "Reîncearcă"
@@ -188,6 +188,18 @@
   "app.behavior-settings.content.title": {
     "message": "Acasă și conținut"
   },
+  "app.behavior-settings.hidden-instances.description": {
+    "message": "Instanțele pe care le-ați ascuns din biblioteca dvs. de pe acest dispozitiv. Instanțele ascunse nu sunt sincronizate cu contul dvs. Modrinth."
+  },
+  "app.behavior-settings.hidden-instances.empty": {
+    "message": "Nu ai ascuns încă nici-o intanță."
+  },
+  "app.behavior-settings.hidden-instances.more-options": {
+    "message": "Mai multe opțiuni"
+  },
+  "app.behavior-settings.hidden-instances.not-installed": {
+    "message": "Nu este instalat"
+  },
   "app.behavior-settings.refocus-on-game-close.description": {
     "message": "Afișează aplicația Modrinth în prim-plan la închiderea Minecraft."
   },
@@ -263,9 +275,6 @@
   "app.browse.server-instance-content-warning": {
     "message": "Adăugarea de conținut poate împiedica conectarea la acest server. Orice conținut adăugat va fi eliminat atunci când conținutul serverului gestionat este actualizat."
   },
-  "app.browse.server.installing": {
-    "message": "Se instalează"
-  },
   "app.content-install.no-compatible-versions": {
     "message": "Nicio versiune disponibilă nu corespunde cu {compatibilityLabel}. Selectați o versiune pentru a o instala oricum. Dependențele nu vor fi instalate automat."
   },
@@ -311,9 +320,6 @@
   "app.download-manager.canceling": {
     "message": "Se anulează instalarea..."
   },
-  "app.download-manager.clear-all": {
-    "message": "Șterge tot"
-  },
   "app.download-manager.clear-completed": {
     "message": "Șterge toate sarcinile finalizate"
   },
@@ -340,9 +346,6 @@
   },
   "app.download-manager.modpack-installation": {
     "message": "Instalarea unui modpack"
-  },
-  "app.download-manager.new-instance": {
-    "message": "Instanță nouă"
   },
   "app.download-manager.pause": {
     "message": "Întrerupe instalarea"
@@ -392,9 +395,6 @@
   "app.export-modal.modpack-name-placeholder": {
     "message": "Numele modpack-ului"
   },
-  "app.export-modal.version-number-label": {
-    "message": "Numărul versiunii"
-  },
   "app.export-modal.version-number-placeholder": {
     "message": "1.0.0"
   },
@@ -434,9 +434,6 @@
   "app.features-settings.show-skin-selector.title": {
     "message": "Afișează selectorul de teme în bara laterală"
   },
-  "app.features-settings.show-worlds-tab.title": {
-    "message": "Arată tab-ul Worlds în instanțe"
-  },
   "app.features-settings.sidebar.title": {
     "message": "Bară laterală"
   },
@@ -464,17 +461,11 @@
   "app.home.jump-back-in.never-played": {
     "message": "Niciodată jucat"
   },
-  "app.home.jump-back-in.new-instance": {
-    "message": "Instanță nouă"
-  },
   "app.home.jump-back-in.resize": {
     "message": "Trageți pentru a modifica dimensiunea"
   },
   "app.home.jump-back-in.title": {
     "message": "Dă-i drumul!"
-  },
-  "app.home.jump-back-in.view-instance": {
-    "message": "Vizualizează instanța"
   },
   "app.hosting.update-required.description": {
     "message": "Trebuie să efectuați o actualizare pentru a putea utiliza serviciul Modrinth Hosting prin intermediul aplicației Modrinth"
@@ -539,17 +530,8 @@
   "app.install.phase.running_loader_processors": {
     "message": "Executarea procesoarelor de încărcare"
   },
-  "app.instance.action.add-content": {
-    "message": "Adaugă conținut"
-  },
-  "app.instance.action.copy-path": {
-    "message": "Copiază calea"
-  },
   "app.instance.action.edit": {
     "message": "Editează"
-  },
-  "app.instance.action.open-folder": {
-    "message": "Deschide folder-ul"
   },
   "app.instance.action.play": {
     "message": "Joacă"
@@ -590,6 +572,9 @@
   "app.instance.admonitions.shared-instance.changes-header": {
     "message": "Modificările dvs. nu au fost încă partajate"
   },
+  "app.instance.admonitions.shared-instance.owner-update-body": {
+    "message": "Ați împins o actualizare la această instanță partajată din altă instalare a aplicației Modrinth. Descărcați cele mai recente modificări pentru a o gestiona în continuare."
+  },
   "app.instance.admonitions.shared-instance.publish-button": {
     "message": "Actualizare push"
   },
@@ -598,6 +583,9 @@
   },
   "app.instance.admonitions.shared-instance.removed-label": {
     "message": "Eliminat"
+  },
+  "app.instance.admonitions.shared-instance.restored-body": {
+    "message": "Această instanță a fost restaurată de la ultima versiune pe care ați apăsat-o. Orice nu te-ai împins încă, cum ar fi modificările de configurare sau conținutul de pe cealaltă instalare, nu este inclus."
   },
   "app.instance.admonitions.shared-instance.review-admonition-header": {
     "message": "Actualizare push"
@@ -671,9 +659,6 @@
   "app.instance.modpack-already-installed.instance": {
     "message": "Instanță"
   },
-  "app.instance.mods.content-type-project": {
-    "message": "proiect"
-  },
   "app.instance.mods.freeze-content": {
     "message": "Îngheață versiunea"
   },
@@ -686,12 +671,6 @@
   "app.instance.mods.projects-were-added": {
     "message": "{count} proiecte au fost adăugate"
   },
-  "app.instance.mods.share-text": {
-    "message": "Uită-te la proiectele pe care le folosesc în modpack-ul meu!"
-  },
-  "app.instance.mods.share-title": {
-    "message": "Partajare conținut modpack"
-  },
   "app.instance.mods.successfully-uploaded": {
     "message": "Încărcat cu succes"
   },
@@ -700,6 +679,9 @@
   },
   "app.instance.navigation.back-to-instance": {
     "message": "Înapoi la instanță"
+  },
+  "app.instance.server.offline.description": {
+    "message": "Acest server este momentan offline. Încă puteți lansa Minecraft, dar este posibil să nu vă puteți conecta."
   },
   "app.instance.share.empty.description": {
     "message": "Poți distribui această instanță prietenilor tăi!"
@@ -716,17 +698,32 @@
   "app.instance.share.invite-modal.user-limit-reached": {
     "message": "Această instanță a atins limita de utilizatori {limit}."
   },
+  "app.instance.share.remove-user-modal.warning-body": {
+    "message": "Dacă revocați accesul lui {username} la acest exemplu partajat, va trebui să îl invitați din nou înainte de a primi actualizări."
+  },
   "app.instance.share.sign-in.button": {
     "message": "Conectează-te"
   },
+  "app.instance.share.unable-to-connect.description": {
+    "message": "Serviciul de instanțe partajate nu este accesibil momentan, vă rugăm să încercați din nou mai târziu"
+  },
+  "app.instance.shared-instance-already-installed.body": {
+    "message": "Această instanță partajată este deja instalată ca <bold>{instanceName}</bold>. Sigur doriți să instalați o altă copie?"
+  },
   "app.instance.shared-instance-already-installed.instance": {
     "message": "Instanță"
+  },
+  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
+    "message": "pentru a gestiona această instanță partajată. Nu veți putea să împingeți actualizările către utilizatori."
   },
   "app.instance.worlds.delete-world-modal.delete-button": {
     "message": "Șterge lumea"
   },
   "app.instance.worlds.delete-world-modal.title": {
     "message": "Șterge lumea"
+  },
+  "app.instance.worlds.delete-world-modal.warning-body": {
+    "message": "Această lume va fi ștearsă definitiv din această instanță. Această acțiune nu poate fi anulată."
   },
   "app.instance.worlds.delete-world-modal.warning-header": {
     "message": "Se șterge {name}"
@@ -740,8 +737,11 @@
   "app.instance.worlds.filter-vanilla": {
     "message": "Vanilla"
   },
-  "app.instance.worlds.refreshing": {
-    "message": "Se reîmprospătează..."
+  "app.instance.worlds.remove-server-modal.synced-description": {
+    "message": "Îl puteți elimina doar din această instanță sau din toate cazurile sincronizate. Eliminarea acesteia doar din această instanță va permite suprascrieri, iar această instanță nu va mai primi modificări de server sincronizate."
+  },
+  "app.instance.worlds.remove-server-modal.warning-body": {
+    "message": "Acest server va fi eliminat din lista ta de servere şi din lista de servere în joc. Îl puteți adăuga din nou mai târziu dacă știți adresa."
   },
   "app.java-detection.cancel": {
     "message": "Anulează"
@@ -812,29 +812,11 @@
   "app.update.complete-toast.title": {
     "message": "Versiunea {version} a fost instalată cu succes!"
   },
-  "app.world.server-modal.select-an-option": {
-    "message": "Selectează o opțiune"
-  },
   "friends.action.add-friend": {
     "message": "Adaugă un prieten"
   },
-  "friends.action.view-friend-requests": {
-    "message": "{count} prieten {count, plural,one {cerere} other {cerere}}"
-  },
-  "friends.add-friend.submit": {
-    "message": "Trimite cerere de prietenie"
-  },
   "friends.add-friend.title": {
     "message": "Adăugarea unui prieten"
-  },
-  "friends.add-friend.username.description": {
-    "message": "Poate fi diferit de numele lor de utilizator Minecraft!"
-  },
-  "friends.add-friend.username.placeholder": {
-    "message": "Introduceți numele de utilizator Modrinth..."
-  },
-  "friends.add-friend.username.title": {
-    "message": "Care este numele de utilizator Modrinth al prietenului tău?"
   },
   "friends.add-friends-to-share": {
     "message": "<link>Adaugă prieteni</link> pentru a vedea ce joacă!"
@@ -871,9 +853,6 @@
   },
   "friends.search-friends-placeholder": {
     "message": "Caută prieteni..."
-  },
-  "friends.section.heading": {
-    "message": "{title} - {count}"
   },
   "friends.sign-in-to-add-friends": {
     "message": "<link>Conectează-te la un cont Modrinth</link> pentru a adăuga prieteni și a vedea ce joacă!"
@@ -946,9 +925,6 @@
   },
   "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
     "message": "Nu se poate duplica în timp ce se instalează."
-  },
-  "instance.settings.tabs.general.duplicate-instance": {
-    "message": "Duplică instanța"
   },
   "instance.settings.tabs.general.duplicate-instance.description": {
     "message": "Creează o copie a acestei instanțe, incluzând lumi, configurații, moduri, etc."

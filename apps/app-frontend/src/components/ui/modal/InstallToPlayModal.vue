@@ -19,7 +19,7 @@
 					</Button>
 				</div>
 
-				<div class="flex items-center gap-3 rounded-2xl bg-surface-2 p-3">
+				<div class="card-surface flex items-center gap-3 border-0 bg-surface-2 p-3 shadow-none">
 					<Avatar
 						:src="requiredContentProject.icon_url"
 						:alt="requiredContentProject.title"
@@ -48,62 +48,34 @@
 
 			<Admonition
 				v-if="hasExternalFiles"
+				class="shadow-none"
 				type="warning"
 				:header="formatMessage(messages.unknownFilesWarning)"
 			>
 				{{ formatMessage(messages.unknownFilesDescription) }}
 			</Admonition>
 
-			<div v-if="hasExternalFiles" class="relative w-full">
-				<div
-					ref="externalFileTable"
-					class="max-h-[242px] overflow-y-auto rounded-2xl"
-					@scroll="checkTableScrollState"
+			<ScrollFade v-if="hasExternalFiles" class="max-h-[242px] w-full rounded-2xl" size="0.5rem">
+				<Table
+					:columns="externalFileColumns"
+					:data="externalFileRows"
+					row-key="id"
+					virtualized
+					:virtual-row-height="48"
+					class="shadow-none"
 				>
-					<Table
-						:columns="externalFileColumns"
-						:data="externalFileRows"
-						row-key="id"
-						virtualized
-						:virtual-row-height="48"
-						class="shadow-sm"
-					>
-						<template #cell-name="{ value }">
-							<span class="block truncate" :title="String(value)">{{ value }}</span>
-						</template>
-					</Table>
-				</div>
-				<Transition
-					enter-active-class="transition-all duration-200 ease-out"
-					enter-from-class="opacity-0 max-h-0"
-					enter-to-class="opacity-100 max-h-2"
-					leave-active-class="transition-all duration-200 ease-in"
-					leave-from-class="opacity-100 max-h-2"
-					leave-to-class="opacity-0 max-h-0"
-				>
-					<div
-						v-if="showTableTopFade"
-						class="pointer-events-none absolute left-0 right-0 top-0 z-10 h-2 bg-gradient-to-b from-bg-raised to-transparent"
-					/>
-				</Transition>
-				<Transition
-					enter-active-class="transition-all duration-200 ease-out"
-					enter-from-class="opacity-0 max-h-0"
-					enter-to-class="opacity-100 max-h-2"
-					leave-active-class="transition-all duration-200 ease-in"
-					leave-from-class="opacity-100 max-h-2"
-					leave-to-class="opacity-0 max-h-0"
-				>
-					<div
-						v-if="showTableBottomFade"
-						class="pointer-events-none absolute bottom-0 left-0 right-0 z-10 h-2 bg-gradient-to-t from-bg-raised to-transparent"
-					/>
-				</Transition>
-			</div>
+					<template #cell-name="{ value }">
+						<span class="block truncate" :title="String(value)">{{ value }}</span>
+					</template>
+				</Table>
+			</ScrollFade>
 
-			<p v-if="hasExternalFiles" class="m-0 text-primary">
-				{{ formatMessage(messages.reviewedFiles) }}
-			</p>
+			<template v-if="hasExternalFiles">
+				<UnknownFileSandboxNotice v-if="offerSandbox" />
+				<p v-else class="m-0 text-primary">
+					{{ formatMessage(messages.reviewedFiles) }}
+				</p>
+			</template>
 
 			<div class="flex w-full items-center justify-between gap-2">
 				<Button type="quiet" color="red" @click="handleReport">
@@ -113,10 +85,18 @@
 
 				<div class="flex items-center gap-2">
 					<template v-if="hasExternalFiles">
-						<Button type="quiet" color="orange" @click="handleAccept">
+						<Button
+							type="quiet"
+							:color="offerSandbox ? undefined : 'orange'"
+							@click="handleAccept(false)"
+						>
 							{{ formatMessage(messages.installAnyway) }}
 						</Button>
-						<Button type="colored" color="brand" @click="handleDecline">
+						<Button v-if="offerSandbox" type="colored" color="brand" @click="handleAccept(true)">
+							<ShieldCheckIcon />
+							{{ formatMessage(messages.sandboxAndInstall) }}
+						</Button>
+						<Button v-else type="colored" color="brand" @click="handleDecline">
 							<BanIcon />
 							{{ formatMessage(messages.dontInstall) }}
 						</Button>
@@ -126,7 +106,7 @@
 							<XIcon />
 							{{ formatMessage(commonMessages.cancelButton) }}
 						</Button>
-						<Button type="colored" color="brand" @click="handleAccept">
+						<Button type="colored" color="brand" @click="handleAccept(false)">
 							<DownloadIcon />
 							{{ formatMessage(messages.installButton) }}
 						</Button>
@@ -135,7 +115,11 @@
 			</div>
 		</div>
 		<div v-else class="flex w-full flex-col gap-6">
-			<Admonition type="critical" :header="formatMessage(messages.unavailableHeader)">
+			<Admonition
+				class="shadow-none"
+				type="critical"
+				:header="formatMessage(messages.unavailableHeader)"
+			>
 				{{ formatMessage(messages.unavailableDescription) }}
 			</Admonition>
 
@@ -162,7 +146,14 @@
 
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import { BanIcon, DownloadIcon, EyeIcon, ReportIcon, XIcon } from '@modrinth/assets'
+import {
+	BanIcon,
+	DownloadIcon,
+	EyeIcon,
+	ReportIcon,
+	ShieldCheckIcon,
+	XIcon,
+} from '@modrinth/assets'
 import { Button } from '@modrinth/ui'
 import {
 	Admonition,
@@ -173,14 +164,16 @@ import {
 	formatLoader,
 	ManagedContentModal,
 	NewModal,
+	ScrollFade,
 	Table,
 	type TableColumn,
-	useScrollIndicator,
+	UnknownFileSandboxNotice,
 	useVIntl,
 } from '@modrinth/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 
+import { useOfferSandbox } from '@/features/sandbox/use-offer-sandbox'
 import { get_project, get_project_many, get_version, get_version_many } from '@/helpers/cache.js'
 import { injectServerInstall } from '@/providers/server-install'
 
@@ -196,21 +189,15 @@ const modpackVersion = ref<Labrinth.Versions.v2.Version | null>(null)
 const project = ref<Labrinth.Projects.v3.Project | null>(null)
 const requiredContentProject = ref<Labrinth.Projects.v2.Project | null>(null)
 const externalFiles = ref<string[]>([])
-const externalFileTable = ref<HTMLElement | null>(null)
 const onInstallComplete = ref<() => void>(() => {})
 const { formatMessage } = useVIntl()
+const offerSandbox = useOfferSandbox()
 
 const props = defineProps<{
 	showExternalWarnings?: boolean
 }>()
 
 const { installServerProject, startInstallingServer, stopInstallingServer } = injectServerInstall()
-const {
-	showTopFade: showTableTopFade,
-	showBottomFade: showTableBottomFade,
-	checkScrollState: checkTableScrollState,
-	forceCheck: forceCheckTableScroll,
-} = useScrollIndicator(externalFileTable)
 
 const usingCustomModpack = computed(() => {
 	return requiredContentProject.value?.id === project.value?.id
@@ -261,13 +248,13 @@ async function fetchData(versionId: string) {
 	}
 }
 
-async function handleAccept() {
+async function handleAccept(sandbox: boolean) {
+	hide()
 	const serverProjectId = project.value?.id
 	if (!serverProjectId) return
-	hide()
 	startInstallingServer(serverProjectId)
 	try {
-		await installServerProject(serverProjectId)
+		await installServerProject(serverProjectId, { sandbox })
 		onInstallComplete.value()
 	} catch (error) {
 		console.error('Failed to install server project from InstallToPlayModal:', error)
@@ -381,8 +368,6 @@ async function show(
 	}
 
 	modal.value?.show(e)
-	await nextTick()
-	forceCheckTableScroll()
 }
 
 function hide() {
@@ -438,6 +423,10 @@ const messages = defineMessages({
 	dontInstall: {
 		id: 'app.modal.install-to-play.external-files-dont-install',
 		defaultMessage: "Don't install",
+	},
+	sandboxAndInstall: {
+		id: 'app.modal.install-to-play.sandbox-and-install',
+		defaultMessage: 'Sandbox and install',
 	},
 	unavailableHeader: {
 		id: 'app.modal.install-to-play.unavailable-header',

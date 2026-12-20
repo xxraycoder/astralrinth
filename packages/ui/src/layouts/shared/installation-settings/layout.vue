@@ -4,8 +4,6 @@ import {
 	ArrowLeftRightIcon,
 	CircleAlertIcon,
 	DownloadIcon,
-	EyeIcon,
-	EyeOffIcon,
 	HammerIcon,
 	PencilIcon,
 	SaveIcon,
@@ -21,9 +19,10 @@ import AutoLink from '#ui/components/base/AutoLink.vue'
 import Avatar from '#ui/components/base/Avatar.vue'
 import BulletDivider from '#ui/components/base/BulletDivider.vue'
 import { Button } from '#ui/components/base/buttons'
-import Chips from '#ui/components/base/Chips.vue'
 import Combobox from '#ui/components/base/Combobox.vue'
+import ComboboxSnapshotToggle from '#ui/components/base/ComboboxSnapshotToggle.vue'
 import PaperChannelBadge from '#ui/components/base/PaperChannelBadge.vue'
+import SegmentedControl from '#ui/components/base/tabs/SegmentedControl.vue'
 import ConfirmLeaveModal from '#ui/components/modal/ConfirmLeaveModal.vue'
 import { useDebugLogger } from '#ui/composables/debug-logger'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
@@ -527,10 +526,6 @@ const messages = defineMessages({
 		id: 'installation-settings.loader-version',
 		defaultMessage: '{loader} version',
 	},
-	searchGameVersionPlaceholder: {
-		id: 'installation-settings.search-game-version',
-		defaultMessage: 'Search game version...',
-	},
 	savingLabel: {
 		id: 'installation-settings.saving',
 		defaultMessage: 'Saving...',
@@ -596,8 +591,8 @@ const messages = defineMessages({
 					{{ formatMessage(commonMessages.installationInfoTitle) }}
 				</span>
 				<div
-					class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4"
-					:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+					class="card-surface flex flex-col gap-2.5 rounded-[20px] border-surface-5 p-4"
+					:class="{ 'bg-surface-2': !ctx.isApp, 'shadow-none': ctx.isApp }"
 				>
 					<div
 						v-for="row in ctx.installationInfo.value"
@@ -623,8 +618,8 @@ const messages = defineMessages({
 					</span>
 					<div
 						v-if="ctx.modpack.value"
-						class="flex items-center gap-2.5 rounded-[20px] border border-solid border-surface-5 p-3"
-						:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+						class="card-surface flex items-center gap-2.5 rounded-[20px] border-surface-5 p-3"
+						:class="{ 'bg-surface-2': !ctx.isApp, 'shadow-none': ctx.isApp }"
 					>
 						<AutoLink
 							:to="ctx.modpack.value.link"
@@ -720,6 +715,7 @@ const messages = defineMessages({
 					</div>
 					<Admonition
 						v-if="isManagedModpack && (showModpackVersionActions || isLocalFile)"
+						:class="{ 'shadow-none': ctx.isApp }"
 						type="warning"
 						:header="ctx.managedModpackWarning?.value.admonitionHeader"
 					>
@@ -842,16 +838,18 @@ const messages = defineMessages({
 					<span class="text-lg font-semibold text-contrast">
 						{{ formatMessage(messages.editInstallationTitle) }}
 					</span>
-					<div class="flex flex-col gap-3 rounded-[20px] border border-solid border-surface-5 p-4">
+					<div
+						class="card-surface flex flex-col gap-3 rounded-[20px] border-surface-5 bg-transparent p-4"
+						:class="{ 'shadow-none': ctx.isApp }"
+					>
 						<div class="flex flex-col gap-2.5">
 							<span class="font-semibold text-contrast">
 								{{ formatMessage(commonMessages.platformLabel) }}
 							</span>
-							<Chips
+							<SegmentedControl
 								v-model="form.selectedPlatform.value"
 								:items="availablePlatforms"
 								:format-label="formatLoaderLabel"
-								:capitalize="false"
 								:disabled-items="platformDisabledItems"
 								:disabled-tooltip="platformDisabledTooltip"
 								:aria-label="formatMessage(messages.selectPlatformAriaLabel)"
@@ -869,7 +867,7 @@ const messages = defineMessages({
 								searchable
 								sync-with-selection
 								:placeholder="formatMessage(commonMessages.selectVersionPlaceholder)"
-								:search-placeholder="formatMessage(messages.searchGameVersionPlaceholder)"
+								:search-placeholder="formatMessage(commonMessages.searchGameVersionPlaceholder)"
 								:display-value="
 									form.selectedGameVersion.value ||
 									formatMessage(commonMessages.selectVersionPlaceholder)
@@ -879,21 +877,11 @@ const messages = defineMessages({
 								@option-hover="ctx.onGameVersionHover?.($event)"
 							>
 								<template v-if="form.hasSnapshots.value" #dropdown-footer>
-									<button
+									<ComboboxSnapshotToggle
+										v-model="form.showSnapshots.value"
 										v-tooltip="ctx.isBusy.value ? ctx.busyMessage?.value : undefined"
-										class="flex w-full cursor-pointer items-center justify-center gap-1.5 border-0 border-t border-solid border-surface-5 bg-transparent py-3 text-center text-sm font-semibold text-secondary transition-colors hover:text-contrast"
 										:disabled="ctx.isBusy.value"
-										@mousedown.prevent
-										@click="form.showSnapshots.value = !form.showSnapshots.value"
-									>
-										<EyeOffIcon v-if="form.showSnapshots.value" class="size-4" />
-										<EyeIcon v-else class="size-4" />
-										{{
-											form.showSnapshots.value
-												? formatMessage(commonMessages.hideSnapshotsButton)
-												: formatMessage(commonMessages.showAllVersionsButton)
-										}}
-									</button>
+									/>
 								</template>
 							</Combobox>
 						</div>
@@ -996,8 +984,8 @@ const messages = defineMessages({
 						{{ formatMessage(commonMessages.installationInfoTitle) }}
 					</span>
 					<div
-						class="flex flex-col gap-2.5 rounded-[20px] border border-solid border-surface-5 p-4"
-						:class="ctx.isApp ? 'bg-surface-3' : 'bg-surface-2'"
+						class="card-surface flex flex-col gap-2.5 rounded-[20px] border-surface-5 p-4"
+						:class="{ 'bg-surface-2': !ctx.isApp, 'shadow-none': ctx.isApp }"
 					>
 						<div
 							v-for="row in ctx.installationInfo.value"

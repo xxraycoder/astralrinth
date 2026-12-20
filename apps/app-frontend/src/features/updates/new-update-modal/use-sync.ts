@@ -2,6 +2,7 @@ import { injectNotificationManager } from '@modrinth/ui'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, ref, watch } from 'vue'
 
+import { instanceKeys, instanceListQueryOptions } from '@/features/instances/queries'
 import { gameSettingsKeys } from '@/helpers/game-options'
 import { isSyncedOptionAvailable, set_global_synced_option } from '@/helpers/instance'
 import {
@@ -11,7 +12,6 @@ import {
 	syncedOptionsKeys,
 } from '@/helpers/synced-options'
 import { syncedPackKeys } from '@/helpers/synced-packs'
-import { instanceKeys, instanceListQueryOptions } from '@/pages/instance/query-options'
 
 export const syncUpdateOptions = (
 	[

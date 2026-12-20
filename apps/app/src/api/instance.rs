@@ -3,7 +3,7 @@ use anyhow::Context;
 use dashmap::DashMap;
 use path_util::SafeRelativeUtf8UnixPathBuf;
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager, Runtime};
 use tauri_plugin_fs::FsExt;
@@ -46,6 +46,14 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             instance_get_dependencies_as_content_items,
             instance_get_linked_modpack_info,
             instance_get_linked_modpack_content,
+            instance_get_linked_modpack_content_counts,
+            instance_get_content_list,
+            instance_list_content_groups,
+            instance_create_content_group,
+            instance_rename_content_group,
+            instance_delete_content_group,
+            instance_set_content_group_order,
+            instance_set_content_group_memberships,
             instance_get_optimal_jre_key,
             instance_get_recommended_java_version,
             instance_get_full_path,
@@ -174,6 +182,7 @@ pub struct Instance {
     pub force_fullscreen: Option<bool>,
     pub game_resolution: Option<WindowSize>,
     pub hooks: Hooks,
+    pub sandbox: SandboxOverrides,
     pub visible_tabs: InstanceTabVisibility,
 }
 
@@ -317,6 +326,7 @@ pub struct EditInstance {
     )]
     pub game_resolution: Option<Option<WindowSize>>,
     pub hooks: Option<Hooks>,
+    pub sandbox: Option<SandboxOverrides>,
     pub visible_tabs: Option<InstanceTabVisibility>,
 }
 
@@ -358,6 +368,7 @@ impl From<InstanceMetadata> for Instance {
             force_fullscreen: metadata.launch_overrides.force_fullscreen,
             game_resolution: metadata.launch_overrides.game_resolution,
             hooks: metadata.launch_overrides.hooks,
+            sandbox: metadata.launch_overrides.sandbox,
             visible_tabs: metadata.launch_overrides.visible_tabs,
         }
     }
@@ -517,9 +528,13 @@ fn edit_to_core(edit_instance: EditInstance) -> Result<CoreEditInstance> {
             force_fullscreen: edit_instance.force_fullscreen,
             game_resolution: edit_instance.game_resolution,
             hooks: edit_instance.hooks,
+            sandbox: edit_instance.sandbox,
             visible_tabs: edit_instance.visible_tabs,
         }),
-        content_set_patch: Some(AppliedContentSetPatch {
+        content_set_patch: (edit_instance.game_version.is_some()
+            || edit_instance.loader.is_some()
+            || edit_instance.loader_version.is_some())
+        .then_some(AppliedContentSetPatch {
             source_kind: None,
             game_version: edit_instance.game_version,
             protocol_version: Some(None),
@@ -702,6 +717,24 @@ pub async fn instance_get_linked_modpack_content(
 }
 
 #[tauri::command]
+pub async fn instance_get_linked_modpack_content_counts(
+    instance_id: &str,
+) -> Result<HashMap<ProjectType, u32>> {
+    Ok(
+        theseus::instance::get_linked_modpack_content_counts(instance_id)
+            .await?,
+    )
+}
+
+#[tauri::command]
+pub async fn instance_get_content_list(
+    instance_id: &str,
+    options: theseus::instance::ContentListOptions,
+) -> Result<String> {
+    Ok(theseus::instance::get_content_list(instance_id, options).await?)
+}
+
+#[tauri::command]
 pub async fn instance_get_full_path(instance_id: &str) -> Result<PathBuf> {
     Ok(theseus::instance::get_full_path(instance_id).await?)
 }
@@ -749,6 +782,72 @@ pub async fn instance_save_edited_screenshot<R: Runtime>(
     let screenshot =
         theseus::instance::save_edited_screenshot(key, png_bytes, mode).await?;
     serialize_screenshot(&app_handle, screenshot)
+}
+
+#[tauri::command]
+pub async fn instance_list_content_groups(
+    instance_id: String,
+) -> Result<Vec<theseus::instance::InstanceContentGroup>> {
+    Ok(theseus::instance::list_content_groups(instance_id).await?)
+}
+
+#[tauri::command]
+pub async fn instance_create_content_group(
+    instance_id: String,
+    content_type: String,
+    name: String,
+    item_keys: Vec<String>,
+) -> Result<theseus::instance::InstanceContentGroup> {
+    Ok(theseus::instance::create_content_group(
+        instance_id,
+        content_type,
+        name,
+        item_keys,
+    )
+    .await?)
+}
+
+#[tauri::command]
+pub async fn instance_rename_content_group(
+    id: String,
+    new_name: String,
+) -> Result<()> {
+    Ok(theseus::instance::rename_content_group(id, new_name).await?)
+}
+
+#[tauri::command]
+pub async fn instance_delete_content_group(id: String) -> Result<()> {
+    Ok(theseus::instance::delete_content_group(id).await?)
+}
+
+#[tauri::command]
+pub async fn instance_set_content_group_order(
+    instance_id: String,
+    content_type: String,
+    group_ids: Vec<String>,
+) -> Result<()> {
+    Ok(theseus::instance::set_content_group_order(
+        instance_id,
+        content_type,
+        group_ids,
+    )
+    .await?)
+}
+
+#[tauri::command]
+pub async fn instance_set_content_group_memberships(
+    instance_id: String,
+    content_type: String,
+    item_keys: Vec<String>,
+    group_id: Option<String>,
+) -> Result<()> {
+    Ok(theseus::instance::set_content_group_memberships(
+        instance_id,
+        content_type,
+        item_keys,
+        group_id,
+    )
+    .await?)
 }
 
 #[tauri::command]

@@ -31,7 +31,7 @@ const instanceLink = computed(() => {
 </script>
 
 <template>
-	<div class="flex justify-between items-center border-0 border-b border-solid border-divider pb-4">
+	<div class="flex justify-between items-center border-0 border-b border-divider pb-4">
 		<router-link :to="instanceLink" tabindex="-1" class="flex flex-col gap-4 text-primary">
 			<span class="flex items-center gap-2">
 				<Avatar
@@ -58,4 +58,4 @@ const instanceLink = computed(() => {
 	</div>
 </template>
 
-<style scoped lang="scss"></style>
+<style scoped></style>

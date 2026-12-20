@@ -1,9 +1,10 @@
 [tools]
 cmake = "latest"
+java = "21"
 node = "24.15.0"
 pnpm = "12.11.2"
 rust = "1.95.0"
-turbo = "2.11.5"
+turbo = "2.11.14"
 
 [env]
 ASTRALRINTH_APP_SHORT_COMMIT = "{{ exec(command='git rev-parse --short HEAD') }}"

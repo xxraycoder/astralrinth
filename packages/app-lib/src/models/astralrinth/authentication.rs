@@ -10,7 +10,6 @@ use chrono::{DateTime, Duration as ChronoDuration, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::time::Duration;
-use tokio::process::Command;
 use url::Url;
 use uuid::Uuid;
 
@@ -494,16 +493,16 @@ async fn persist_external_account(
 
 /// Applies account-specific JVM launch settings before Minecraft starts.
 pub async fn configure_minecraft_launch(
-    command: &mut Command,
+    jvm_args: &mut Vec<String>,
     credentials: &Credentials,
     version_jar: &str,
 ) -> Result<()> {
     if credentials.account_type == OFFLINE_ACCOUNT_TYPE {
-        configure_offline_launch(command, version_jar).await;
+        configure_offline_launch(jvm_args, version_jar).await;
     } else if let Some(provider) =
         external_auth_provider(&credentials.account_type)
     {
-        configure_external_launch(command, provider, credentials, version_jar)
+        configure_external_launch(jvm_args, provider, credentials, version_jar)
             .await?;
     }
 
@@ -511,7 +510,7 @@ pub async fn configure_minecraft_launch(
 }
 
 /// Restores multiplayer endpoints for offline accounts on affected vanilla versions.
-async fn configure_offline_launch(command: &mut Command, version_jar: &str) {
+async fn configure_offline_launch(jvm_args: &mut Vec<String>, version_jar: &str) {
     if version_jar != "1.16.4" && version_jar != "1.16.5" {
         return;
     }
@@ -521,16 +520,16 @@ async fn configure_offline_launch(command: &mut Command, version_jar: &str) {
 		"[AR] Detected launch of {version_jar} on the offline account. Applying vanilla 1.16.4/5 multiplayer fixes.",
 	))
 	.await;
-    command.arg("-Dminecraft.api.env=custom");
-    command.arg(format!("-Dminecraft.api.auth.host={invalid_url}"));
-    command.arg(format!("-Dminecraft.api.account.host={invalid_url}"));
-    command.arg(format!("-Dminecraft.api.session.host={invalid_url}"));
-    command.arg(format!("-Dminecraft.api.services.host={invalid_url}"));
+    jvm_args.push("-Dminecraft.api.env=custom".to_string());
+    jvm_args.push(format!("-Dminecraft.api.auth.host={invalid_url}"));
+    jvm_args.push(format!("-Dminecraft.api.account.host={invalid_url}"));
+    jvm_args.push(format!("-Dminecraft.api.session.host={invalid_url}"));
+    jvm_args.push(format!("-Dminecraft.api.services.host={invalid_url}"));
 }
 
 /// Validates an external account and injects its provider library into Minecraft.
 async fn configure_external_launch(
-    command: &mut Command,
+    jvm_args: &mut Vec<String>,
     provider: ExternalAuthProvider,
     credentials: &Credentials,
     version_jar: &str,
@@ -584,7 +583,7 @@ async fn configure_external_launch(
         path.display(),
     ))
     .await;
-    command.arg(format!("-javaagent:{}={}", path.display(), library.server));
+    jvm_args.push(format!("-javaagent:{}={}", path.display(), library.server));
 
     Ok(())
 }

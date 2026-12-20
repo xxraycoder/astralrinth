@@ -11,14 +11,355 @@ export type VersionEntry = {
 
 const VERSIONS: VersionEntry[] = [
 	{
-		date: `2026-11-18T20:04:02+00:00`,
+		date: `2026-12-18T18:39:21+00:00`,
+		product: 'app',
+		version: '0.25.0',
+		body: `## Added
+- Added separate tabs for each content type on the Content tab: Mods, Resource packs, Data packs and Shaders.
+	- Vanilla instances only show the Resource packs and Data packs tabs.
+	- Search, filters and sorting only apply to the open tab.
+	- Sorts and filters save separately for each tab.
+	- "Update all" updates every tab.
+- Added custom groups to the Content tab, so you can sort your content into your own sections.
+	- Select some content and click "Group" to make a group from it.
+	- Drag one or more selected items between groups.
+	- Rename, reorder, collapse or delete groups from their header.
+	- Groups work for every content type except resource packs, we plan to do some exciting things in the new year for resource packs, stay tuned!
+- Added a "Group by" menu to the Content tab toolbar, with None, Custom groups and Environment options.
+	- Your choice is remembered for each instance and content type.
+- Added Ctrl/Cmd-click to quickly select a row on the Content tab.
+- Added a Troubleshooting tab to instance settings.
+	- "Copy content list" uploads a list of your installed content to paste.modrinth.com and copies the link to your clipboard.
+	- The "Copy content list" dropdown can also copy the list as project names, file names or project links.
+	- "Export debug info" saves a zip with the instance's logs, crash reports, configs and content list, with account details, IPs, usernames and passwords redacted.
+- Added bulk install for Cloud instances on the Library page.
+	- Select several and click "Install" to install them one by one.
+- Added ascending and descending order to every sort option on the Library page.
+- Added an empty state with a "New instance" button to the Library page when you have no instances.
+- Added a transition when opening the Discover page from an instance or server.
+- Added a "Choose version" option to the "Install" button's dropdown on Discover page results.
+- Added sort direction to the Screenshots page, so you can sort by name from Z to A.
+- Added a search box to the Skins page.
+- Added an "Activity status" setting to Social settings to control who can see when you're online and what you're playing.
+- Added user search to the friends sidebar, so you can find people by username and send several friend requests at once.
+- Added a profile card when you hover a friend in the friends sidebar, showing their bio, join date, friends since date and when they were last online.
+
+## Changed
+- Redesigned the Content tab toolbar.
+	- Replaced the "Upload files" and "Browse content" buttons with a single "Add content" button, with "Upload files" in its dropdown.
+	- Moved "Update all" next to "Add content".
+	- Moved filters to a row below the toolbar, with "Updates" and "Disabled" always shown next to an "Add filter" button.
+	- Moved "Refresh" next to the sort menu as an icon button.
+	- Sorting now works by name, author, last updated or date added, with a separate toggle for direction.
+- Made the "Update all", update and switch version modals on the Content tab open faster.
+- Moved installed content list sharing from the Content tab selection bar to the new Troubleshooting tab in instance settings.
+- Debug info exports in the download manager now show the instance's name and icon, and open the file's folder when clicked.
+- Moved "Relink shared instance" out of the Advanced section in the Installation tab of instance settings.
+- Updated the instance settings title and icon picker to match the app settings and create instance modals.
+- Made modal sizes more consistent across the app, including instance settings and the "Update all" modal.
+- Redesigned the Files tab toolbar to match the new Content tab.
+	- Moved "New file" and "New folder" into the "Upload files" dropdown.
+	- Moved search and the refresh button below the folder path.
+- The folder path on the Files tab now starts with the instance folder name, which takes you back to the top folder.
+- The back button on the Files tab now goes to the previous folder, or closes the open file.
+- Redesigned the empty folder and error states on the Files tab.
+- Renamed the Worlds tab to Quickplay and split it into Servers and Worlds sub-tabs.
+	- Moved "Browse servers" and "Add server" next to the tabs, and the refresh button next to the search bar.
+- Renamed the "Show Worlds tab" setting to "Show Quickplay tab".
+- Highlighted worlds on the Quickplay tab now have a green outline instead of a glow.
+- Hiding a world with "Don't show on Home" now removes it from Home straight away.
+- Split the Library page into Installed and Cloud tabs, replacing the install status filter.
+- Redesigned the Library page toolbar to match the Content tab, with filters on their own row below search.
+- Changes to groups on the Library page, and deleting or leaving instances, now show up straight away.
+- The "Install to play" modal now closes as soon as you click "Install", the Library card will now also show "Pending install" until the download starts.
+- The welcome screen is now skipped when you have cloud instances waiting to be installed.
+- The onboarding checklist in the sidebar now collapses when you leave the Library page and opens again when you come back.
+- The divider below the instance list in the left sidebar now shows a grip when you can drag it.
+- Redesigned the Discover page toolbar with project type tabs, a smaller search bar and page size and sort buttons that match the Content tab.
+- Updated the Discover page header to match the instance and server headers, showing details like game version, loader and playtime.
+- Browsing content for an instance now highlights that instance in the sidebar instead of Home.
+- Made switching project type tabs on the Discover page faster.
+- Redesigned the filters sidebar on the Discover page.
+	- You can now include or exclude each filter option.
+	- The game version filter now shows versions in a grid with a search box, with snapshots behind a "Show all versions" toggle available in the search combobox.
+	- You can shift-click to select a range of game versions.
+	- Filters that are locked are much cleaner than before.
+- The "Depends on" filter on the Discover page now accepts more than one project.
+- Loader tags on Discover page results now stay visible when you filter by loader.
+- Browsing resource packs for an instance now correctly only shows results for the locked game version filter, additionally shaders are no longer locked to a specific game version.
+- Server results on the Discover page no longer show the add to instance button if your server list syncs across all instances.
+- Redesigned the toolbar on the project Versions tab.
+	- Added a search box for version names and numbers, and a sort menu for date, downloads or version number.
+	- Added a refresh button.
+- "Switch version" on a project page now opens a version picker instead of taking you to the Versions tab.
+- Hid the "Switch version" button on the project Versions tab, instead of showing a disabled "Installed" button.
+- The install project modal now lists every possibly supported loader when creating a new instance.
+- Made the "Continue" buttons in the create instance modal green and stopped its game version and loader versions dropdowns stretching to the full width on large screens.
+- Redesigned the Screenshots page toolbar to match the Content tab, with search, grouping and sort in one row.
+- Replaced the "Add skin" card on the Skins page with an "Add skin" button.
+	- The file picker now only shows PNG files.
+	- You can also drop a skin file anywhere on the skin list area.
+- Updated the Skins page heading and spacing to match other pages.
+- Signing in now uses your saved Modrinth account straight away if you only have one instead of opening the browser.
+- Friend requests now show in a Requests section of the friends sidebar with "Accept" and "Ignore" buttons, instead of a popup.
+- Renamed the Active and Pending sections in the friends sidebar to Playing and Sent.
+- Updated the "Playing as" friends and news sections of the right sidebar to share the same style.
+- Navigation tabs across the app now have bigger text and more spacing.
+- Replaced rows of option buttons with a sliding toggle, like the update channel in instance settings and the loader picker when installing a project.
+- Menus with a selected option, like sort menus, now show a checkmark on the right instead of radio buttons.
+- Colored buttons now have a solid, darker outline in light mode.
+- Changed empty states across the app, including account settings, to use an icon instead of an illustration.
+- Made the app update button animate more smoothly.
+
+## Removed
+- Removed the stack of project icons from the Content tab selection bar.
+- Removed the "Skip" option from the "Create an instance" button on the welcome screen as it's no longer needed.
+- Removed the row of filter dropdowns above Discover page results, since active filters now show in the sidebar.
+
+## Fixed
+- Fixed the back button closing a file on a server's Files tab without asking to save your changes.
+- Fixed servers that were still loading counting as offline in the Quickplay tab's Online and Offline filters.
+- Fixed "Add and play" in the add server modal trying to join a server that failed to save.
+- Fixed worlds disappearing from the Quickplay tab when deleting them failed.
+- Fixed uneven column widths and header labels moving when sorting the players table on the instance Share tab.
+- Fixed selected instances on the Library page being deselected when creating a group from them failed.
+- Fixed the "1 projects were added" message when adding a single project to an instance.
+- Fixed YouTube videos in project descriptions not playing.
+- Fixed some modals, like the create instance flow, not closing when you press Escape.
+- Fixed floating selection bars blocking clicks on the page around them.
+- Fixed the animation on the "New instance" and "Settings" buttons in the left sidebar.
+- Fixed controllers and cameras not working in sandboxed instances on macOS.
+- Fixed Discord not showing what you're playing in sandboxed instances on macOS and Linux.`,
+	},
+	{
+		date: `2026-12-18T18:39:21+00:00`,
+		product: 'web',
+		body: `## Added
+- Added an "Activity status" setting to Social settings to control who can see when you're online and what you're playing.
+
+## Changed
+- Redesigned the filters sidebar on the Discover page.
+	- You can now include or exclude each filter option.
+	- The game version filter now shows game versions in a grid with a search box with snapshots behind the "Show all versions" toggle in the search box.
+	- Shift-click to select a range of game versions.
+	- On mobile, filters open in a bottom sheet with "Clear all" and "Show results" buttons.
+- The "Depends on" filter on the Discover page now accepts more than one project.
+- Loader tags on Discover page results now stay visible when you filter by loader.
+- Made switching project type tabs on the Discover page faster.
+- Redesigned the toolbar on the project Versions & Changelog page.
+	- Added a search box for version names and numbers, and a sort menu for date, downloads or version number.
+	- Added a refresh button
+- Redesigned the filters and pagination on the project Changelog page.
+- Navigation tabs across the site now have bigger text and more spacing.
+- Replaced rows of option buttons with a sliding toggle in forms like project creation, collection visibility and payouts.
+- Menus with a selected option, like the account switcher, now show a checkmark on the right instead of radio buttons.
+- Colored buttons now have a solid, darker outline.
+- Changed empty states across the site, including account settings, to use an icon instead of an illustration.
+
+## Removed
+- Removed the row of filter dropdowns above Discover page results, since active filters now show in the sidebar.
+
+## Fixed
+- Fixed modals not closing with Escape when a search box inside them is focused.
+- Fixed floating action bars, like the one on the Projects dashboard, blocking clicks on the page around them.`,
+	},
+	{
+		date: `2026-12-18T18:39:21+00:00`,
+		product: 'hosting',
+		body: `## Added
+- Added separate tabs for each content type on the server Content tab, like Mods, Resource packs, Data packs and Shaders, or Plugins on Paper and Purpur servers.
+	- Search, filters and sorting only apply to the open tab.
+	- "Update all" updates every tab.
+- Added custom groups to the server Content tab.
+	- Create, rename, reorder, collapse and delete groups, and drag content between them.
+- Added a "Group by" menu to the server Content tab toolbar, with None, Custom groups and Environment options.
+- Added a transition when opening the Discover page from the server panel.
+
+## Changed
+- Redesigned the server Content tab toolbar to match the Modrinth App.
+	- Moved "Update all" next to "Add content", and "Upload files" into its dropdown.
+	- Moved filters to a row below the toolbar.
+- Redesigned the server Files tab toolbar to match the Content tab.
+	- Moved "New file" and "New folder" into the "Upload files" dropdown.
+	- Moved search and the refresh button below the folder path.
+- Redesigned the empty folder and error states on the server Files tab.
+- Changed empty states on the server Content and Backups pages to use an icon instead of an illustration.
+- Restore buttons on the server Backups page now use a muted gray color.
+- Made the server console buttons, like "Share" and "Expand", the same size as other buttons in the panel.
+- Updated the server settings title to match other settings modals.
+- Updated the server details in the Discover page header.
+- Moved the CurseForge option above custom setup in the server setup modal.
+- Setting up a server from a project now shows its author, type and version, and locks the loader if only one is supported.
+- Replaced rows of option buttons with a sliding toggle in server setup and the server General and Properties settings.
+- Colored buttons now have a solid, darker outline.
+
+## Removed
+- Removed the role filter from the server Access page.
+- Removed the Settings button from the server Backups page.
+
+## Fixed
+- Fixed file and folder names on the server Files tab staying highlighted after clicking them.
+- Fixed uneven column widths and header labels moving when sorting the players table on the server Play page.
+- Fixed floating action bars on the server Files and Backups pages blocking clicks on the page around them.
+- Fixed the browser back button closing a file on the server Files tab without asking to save your changes.
+- Fixed the server address, uptime and linked project not always showing in the Discover page header.
+- Fixed the Plugins tab showing on the Discover page for servers that aren't running Paper or Purpur.`,
+	},
+	{
+		date: `2026-12-11T20:07:43+00:00`,
+		product: 'app',
+		version: '0.24.2',
+		body: `## Changed
+- Allowed tabbed modals to be larger to fill more of your screen when space allows.
+- Improved consistency of instance context menus, add more options before opening an instance's page.
+- Improved the experience of duplicating instances. You can now set a new name + icon for the duplicate to help tell them apart.
+
+## Fixed
+- Improved accessing context menus with keyboard navigation. Shift+Enter will now open the context menu of the focused element. Leaving focus (ESC or Tab) will return focus to the original element.
+- Fixed many consistency issues with light mode, adding consistent shadows to cards and buttons to make them stand out more.
+- Fixed deleted shared instance notifications never going away. The notifications will now be deleted when attempting to review the content.`,
+	},
+	{
+		date: `2026-12-11T20:07:42+00:00`,
+		product: 'web',
+		body: `## Fixed
+- Fixed many consistency issues with light mode, adding consistent shadows to cards and buttons to make them stand out more.
+- Fixed "Under review" badge on unlisted project showing for non-project members and moderators.`,
+	},
+	{
+		date: `2026-12-09T20:07:11+00:00`,
+		product: 'app',
+		version: '0.24.1',
+		body: `## Fixed
+- Fixed Fabric game launches with Java 8.
+- Fixed issue where if you had played on 26.4 snapshots, installing or updating an instance 26.4 would have broken in-game assets.
+- Fixed "missing field \`access_token\` at line 3 column 1" issue that sometimes happens when the app opens.
+- Fixed issue with shared instances where sometimes a project version being unavailable blocked installs.`,
+	},
+	{
+		date: `2026-12-09T20:07:11+00:00`,
+		product: 'web',
+		body: `## Changed
+- Changed landing page search prompt from "leave" to "create"
+- Changed landing page "notifications" to use actual versions from featured projects instead of made-up versions for random projects.
+- Updated the design of the user billing settings page.
+
+## Removed
+- Removed option to change Modrinth+ billing interval since it did not work.
+
+## Fixed
+- Fixed styling of project cards on home page to match the landing page style.
+- Fixed some error edge cases with user billing.
+- Fixed the alignment of 2FA UI.`,
+	},
+	{
+		date: `2026-12-02T15:36:54+00:00`,
+		product: 'app',
+		version: '0.24.0',
+		body: `## Added
+- Sandboxing, which launches instances in an isolated environment that limits what mods can access on Windows, macOS, and Linux.
+	- The Sandboxing tab under Instance defaults in the app settings modal turns the sandbox on for all instances.
+	- Sandboxed instances can use the network and read the Downloads folder by default unless you turn these options off.
+	- Read-only access to the Documents folder and access to other folders you choose are available as toggle options.
+	- Turning off the sandbox opens a confirmation modal that lists what a malicious mod could do.
+	- Mods in a sandboxed instance can't read browser data, Discord data, SSH keys, or other launchers' account files.
+	- File pickers, links, opening folders, and dragging files into the game work in sandboxed instances.
+	- Multiplayer sign-in and Realms work in sandboxed instances, including on Minecraft 1.15 and older.
+	- [For more information, read the news article.](https://modrinth.com/news/article/sandboxing/)
+
+## Changed
+- The Java and memory, Window, Launch hooks, and Sandboxing tabs of instance settings show whether the instance uses your app defaults.
+	- Select \`Customize\` to change these settings for that instance only.
+	- Select \`Reset to app defaults\` to go back to the defaults from the Settings modal.
+	- \`App settings\` replaces \`Manage default settings\` and opens the matching tab of the Settings modal.
+- Changes in the Settings modal, instance settings, and the Game settings modal now save as soon as you make them.
+	- Removed the save and discard bar and the prompt about unsaved changes when you switch tabs or close.
+
+## Fixed
+- Fixed modpack updates failing with "Modpack data invalid" when the installed version of the modpack was deleted from Modrinth.
+- Fixed install reports in "Inspect details" naming the wrong modpack version when a version could not be found.
+- Fixed the missing apostrophe in the \`Don't install\` button of the unrecognized files warning.
+
+## Security
+- Fixed issue where drag and dropping jar files into the content tab would bypass external file warning alerts.`,
+	},
+	{
+		date: `2026-12-02T15:36:54+00:00`,
+		product: 'web',
+		body: `## Changed
+- Changes on the Display, Language, Profile, and Social settings pages now save as soon as you make them, without a save bar.`,
+	},
+	{
+		date: `2026-11-30T19:30:53+00:00`,
+		product: 'app',
+		version: '0.23.6',
+		body: `## Added
+- Added support for Minecraft 26.4 to Sync game settings.
+- Added the Improved fog and Prefer DXGI present video options to Game settings for Minecraft 26.4.
+- Added the Repeat recipe/trade keybinding to Game settings for Minecraft 26.4.
+- Added extra debug information when "Check java" action fails in java installation settings page.
+
+## Changed
+- Date formatting now shows smaller units to help show time more accurately, and no longer rounds up.
+- Changed tooltip animation max distance to be half of what it was, so tooltips don't zoom across the screen anymore.
+- Updated the Social interactions keybinding in Game settings to sync with the Other players keybinding in Minecraft 26.4.
+- Updated app analytics to use new system instead of Posthog.
+
+## Fixed
+- Fixed .mrpack exports not using the specified name.
+- Dramatically improved performance of instance content loading and checking for updates.
+- Fixed SVG files being pickable when selecting an instance icon despite not working.
+- Fixed .mrpack exports failing if the instance has invalid characters in its name.
+- Fixed instance import not working when using the app via Flatpak.
+- Fixed cache issue relating to minecraft account information.`,
+	},
+	{
+		date: `2026-11-30T19:30:53+00:00`,
+		product: 'web',
+		body: `## Changed
+- Improved API error handling on frontend to show more human-readable errors when possible.
+- Date formatting now shows smaller units to help show time more accurately, and no longer rounds up.
+- Changed the Reauthentication modal text to sound less technical.
+- Changed tooltip animation max distance to be half of what it was, so tooltips don't zoom across the screen anymore.
+
+## Fixed
+- Fixed the Two-factor authentication modal's title not displaying properly.
+- Improved Legacy Fabric and Orinthe loader detection.
+- Fixed some spacing issues on project pages above the sidebar on mobile.`,
+	},
+	{
+		date: `2026-11-24T20:34:37+00:00`,
 		product: 'app',
 		version: '0.23.5',
-		body: `## Added
+		body: `## Security
+- Modrinth App will now swap out Minecraft libraries on instance launch that don't match what is recorded by the metadata service.
+
+## Added
 - Added a section on the sidebar of Create Aeronautic's page for the Game Awards nomination.
 
 ## Changed
 - When searching for filter options, a "No results" message will now show when there are no filters available for the query.`,
+	},
+	{
+		date: `2026-11-24T20:34:37+00:00`,
+		product: 'hosting',
+		body: `## Added
+- Added feature to automatically restart servers when crashing after starting.
+
+## Changed
+- The "Memory" card now uses the more accurate Java heap memory number instead of container memory.`,
+	},
+	{
+		date: `2026-11-24T20:34:37+00:00`,
+		product: 'web',
+		body: `## Changed
+- Fixed loading spinner when re-focusing an org or collection page.`,
+	},
+	{
+		date: `2026-11-19T01:42:50+00:00`,
+		product: 'web',
+		body: `## Changed
+- Moved re-authentication prompt to before you perform actions so your state is not lost when you go to save.`,
 	},
 	{
 		date: `2026-11-18T20:04:02+00:00`,
@@ -3379,7 +3720,7 @@ const VERSIONS: VersionEntry[] = [
 		product: 'app',
 		version: '0.10.16',
 		body: `## Security fixes
-- Fixed a security vulnerability with .mrpack import zip parsing.
+- Fixed a security vulnerability with .mrpack import zip parsing. Thanks to [Thinkseal](https://github.com/Thinkseal) for reporting this.
 
 ## Improvements
 - Fixed stacking multiple instance wrapper commands.

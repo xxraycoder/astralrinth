@@ -35,6 +35,12 @@
   "nags.add-links.title": {
     "defaultMessage": "Додайте зовнішні посилання"
   },
+  "nags.add-summary.description": {
+    "defaultMessage": "Додайте короткий зміст для привабливого вступу до вашого проєкту."
+  },
+  "nags.add-summary.title": {
+    "defaultMessage": "Додайте короткий зміст"
+  },
   "nags.adjacent-headers.description": {
     "defaultMessage": "Заголовки одного рівня не повинні розташовуватися поруч один з одним."
   },
@@ -200,6 +206,9 @@
   "nags.link-validation.unverifiable": {
     "defaultMessage": "Посилання на {linkField, select, issues {систему відстеження проблем} source {вихідний код} wiki {вікі} discord {запрошення Discord} site {вебсайт} store {крамницю} license {ліцензію} description {опис} patreon {Patreon} bmac {Buy Me a Coffee} paypal {PayPal} github {GitHub Sponsors} kofi {Ko-fi} other {donation}} не вдалося підтвердити. Переконайтеся, що воно робоче й доступне."
   },
+  "nags.link-validation.unverifiable-issue-tracker": {
+    "defaultMessage": "Не вдалося перевірити посилання на вашу систему відстеження проблем. Перевірте, чи працює сайт і чи можуть користувачі створювати проблеми."
+  },
   "nags.link-validation.unverifiable.title": {
     "defaultMessage": "Перевірте доступність посилання"
   },
@@ -243,7 +252,7 @@
     "defaultMessage": "Виберіть загальнодоступну версію збірки"
   },
   "nags.multiple-resolution-tags.description": {
-    "defaultMessage": "Ви вибрали {count, plural, one {# позначку роздільности} few {# позначки роздільности} other{# позначок родільности}} ({tags}). Пакети ресурсів здебільшого мають мати тільки позначку, що збігається з їхньою роздільністю."
+    "defaultMessage": "Ви вибрали {count, plural, one {# позначку роздільности} few {# позначки роздільности} other {# позначок родільности}} ({tags}). Пакети ресурсів здебільшого мають указувати тільки позначку, яка відповідає їхній основній роздільності."
   },
   "nags.multiple-resolution-tags.title": {
     "defaultMessage": "Виберіть правильну роздільність"
@@ -459,7 +468,7 @@
     "defaultMessage": "Змінити зображення галереї"
   },
   "project-review.issue-target.modify-icon": {
-    "defaultMessage": "Змінити іконку"
+    "defaultMessage": "Змінити значок"
   },
   "project-review.issue-target.modify-license": {
     "defaultMessage": "Змінити ліцензію"
@@ -495,13 +504,13 @@
     "defaultMessage": "Видалити зображення з галереї"
   },
   "project-review.issue-target.remove-icon": {
-    "defaultMessage": "Видалити іконку"
+    "defaultMessage": "Видалити значок"
   },
   "project-review.issue-target.remove-project-disclosures": {
     "defaultMessage": "Видалити застороги"
   },
   "project-review.issue-target.remove-tags": {
-    "defaultMessage": "Видалити теги"
+    "defaultMessage": "Видалити позначки"
   },
   "project-review.issue-target.version": {
     "defaultMessage": "Змінити версію"
